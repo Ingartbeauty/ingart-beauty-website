@@ -1,0 +1,94 @@
+/* =========================================================
+   INGART Beauty – final colour weighting ("Mokka")
+   Loaded after style.css. It only re-assigns the surface variables
+   (--s-*) section by section: ivory base, warm mocha and black blocks.
+
+   To change a section's colour, move its class between the groups below:
+     BLACK   · MOCHA (warm dark brown) · CHAMPAGNE · IVORY
+   ========================================================= */
+
+/* BLACK */
+.aesthetics, .founder, .contact {
+  --s-bg: var(--black);
+  --s-fg: rgba(247,244,239,.82);
+  --s-head: var(--ivory);
+  --s-muted: rgba(247,244,239,.64);
+  --s-line: rgba(247,244,239,.16);
+  --s-card: #231F1C;
+  --s-card-fg: rgba(247,244,239,.84);
+  --s-tag: #2B2622;
+  --s-accent: var(--gold-light);
+  --s-accent-soft: var(--gold);
+  --s-frame: #2A2622;
+  --btn-bg: var(--gold);
+  --btn-fg: var(--black);
+  --btn-hover: var(--gold-light);
+  --q-bg: var(--champagne); --q-fg: var(--black); --q-accent: var(--gold-dark);
+}
+
+/* MOCHA (warm dark brown) */
+.hero, .pillars, .stats, .academy {
+  --s-bg: var(--mocha);
+  --s-fg: rgba(247,244,239,.84);
+  --s-head: var(--ivory);
+  --s-muted: rgba(247,244,239,.62);
+  --s-line: rgba(247,244,239,.16);
+  --s-card: #352C26;
+  --s-card-fg: rgba(247,244,239,.86);
+  --s-tag: #3D332C;
+  --s-accent: var(--gold-light);
+  --s-accent-soft: var(--gold);
+  --s-frame: #3A302A;
+  --btn-bg: var(--gold);
+  --btn-fg: var(--black);
+  --btn-hover: var(--gold-light);
+  --q-bg: var(--champagne); --q-fg: var(--black); --q-accent: var(--gold-dark);
+}
+
+/* CHAMPAGNE (light island) */
+.laser, .testimonials {
+  --s-bg: var(--champagne);
+  --s-fg: var(--ink);
+  --s-head: var(--black);
+  --s-muted: var(--muted);
+  --s-line: rgba(23,23,23,.1);
+  --s-card: var(--ivory);
+  --s-card-fg: var(--ink);
+  --s-tag: var(--ivory);
+  --s-accent: var(--gold-dark);
+  --s-accent-soft: var(--gold);
+  --s-frame: #DCCFBE;
+  --btn-bg: var(--black);
+  --btn-fg: var(--ivory);
+  --btn-hover: var(--gold-dark);
+  --q-bg: var(--black); --q-fg: var(--ivory); --q-accent: var(--gold-light);
+}
+
+/* IVORY (light base) – also the page itself and the header */
+body, .header, .about, .pmu, .salon, .results, .team, .gallery, .faq {
+  --s-bg: var(--ivory);
+  --s-fg: var(--ink);
+  --s-head: var(--black);
+  --s-muted: var(--muted);
+  --s-line: rgba(23,23,23,.12);
+  --s-card: var(--champagne);
+  --s-card-fg: var(--ink);
+  --s-tag: var(--champagne);
+  --s-accent: var(--gold-dark);
+  --s-accent-soft: var(--gold);
+  --s-frame: var(--champagne);
+  --btn-bg: var(--black);
+  --btn-fg: var(--ivory);
+  --btn-hover: var(--gold-dark);
+  --q-bg: var(--black); --q-fg: var(--ivory); --q-accent: var(--gold-light);
+}
+
+/* ---------- hero ---------- */
+.hero { --hero-from: var(--mocha-deep); --hero-to: var(--mocha); --wm: rgba(205,185,152,.08); --wm-blend: normal; }
+.hero .frame--arch { outline: 1px solid rgba(179,154,122,.45); outline-offset: 12px; }
+.hero__badge { background: var(--champagne); color: var(--ink); border-color: transparent; }
+.hero__badge-num { color: var(--black); }
+.hero__badge-txt { color: var(--gold-dark); }
+
+/* ---------- small touches ---------- */
+.laser-card { border: 1px solid rgba(23,23,23,.06); }
