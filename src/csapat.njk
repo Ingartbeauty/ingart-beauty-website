@@ -1,15 +1,15 @@
 ---
 layout: base.njk
 permalink: "/csapat/"
-metaTitle: "Csapatunk – sminktetoválók, Budapest | INGART Beauty"
+metaTitle: "Rólunk – INGART Beauty szalon és csapat, Budapest"
 metaDesc: "Ismerd meg az INGART Beauty csapatát: Szologhjan Inga sminktetováló mestert, Nikit és Noémit. Prémium szalon Budapest szívében, a VI. kerületben."
 crumbs:
-  - { label: "Csapatunk", url: "/csapat/" }
+  - { label: "Rólunk", url: "/csapat/" }
 ---
     <section class="page-hero page-hero--plain surface-mocha">
       <div class="container page-hero__grid">
         <div>
-          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Csapatunk</span></nav>
+          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Rólunk</span></nav>
           <p class="eyebrow">Rólunk</p>
           <h1>Több mint egy <em>szépségstúdió</em></h1>
           <p class="page-hero__lead">Az INGART Beauty filozófiája egyszerű: a szépség nem átalakítás, hanem a természetes harmónia kiemelése. Hárman dolgozunk a szalonban, ugyanazzal a szemlélettel, Budapest szívében.</p>
@@ -26,11 +26,11 @@ crumbs:
         <div class="people">
           {%- for m in team %}
           <article class="person reveal">
-            <a class="person__photo frame frame--arch-sm" href="/csapat/{{ m.slug }}/"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
-            <h3><a href="/csapat/{{ m.slug }}/">{{ m.fullName }}</a></h3>
+            <a class="person__photo frame frame--arch-sm" href="/munkaink/{{ m.slug }}/"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
+            <h3><a href="/munkaink/{{ m.slug }}/">{{ m.fullName }}</a></h3>
             <p class="person__role">{{ m.role }}</p>
             <p>{{ m.short }}</p>
-            <a class="link-arrow" href="/csapat/{{ m.slug }}/">Bemutatkozás és munkák</a>
+            <a class="link-arrow" href="{{ m.url }}">Bemutatkozás és munkák</a>
           </article>
           {%- endfor %}
         </div>

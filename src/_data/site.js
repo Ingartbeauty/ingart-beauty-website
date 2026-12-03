@@ -19,6 +19,8 @@ module.exports = {
   booking: "https://www.fresha.com/hu/a/ingart-pmu-aesthetics-budapest-rozsa-utca-64-vfjm9iuh",
   instagram: "https://www.instagram.com/ingart_beauty/",
   instagramPmu: "https://www.instagram.com/ingart_pmu/",
+  // Facebook-oldal teljes címe. Amíg üres, a Facebook-gomb nem jelenik meg.
+  facebook: "",
   mapsEmbed: "https://www.google.com/maps?q=R%C3%B3zsa+utca+64,+1064+Budapest&output=embed",
   mapsLink: "https://www.google.com/maps/search/?api=1&query=INGART+Beauty+R%C3%B3zsa+utca+64+Budapest",
   rating: { value: "5,0", count: 78, source: "Fresha" },

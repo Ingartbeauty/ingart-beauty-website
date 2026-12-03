@@ -39,7 +39,7 @@ module.exports = {
           closes: site.hours.closes,
         },
       ],
-      founder: { "@type": "Person", name: "Szologhjan Inga", url: site.url + "/csapat/szologhjan-inga/" },
+      founder: { "@type": "Person", name: "Szologhjan Inga", url: site.url + "/munkaink/szologhjan-inga/" },
       sameAs: [site.instagram, site.instagramPmu, site.booking],
       potentialAction: {
         "@type": "ReserveAction",

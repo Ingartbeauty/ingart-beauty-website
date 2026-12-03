@@ -1,5 +1,5 @@
 /* Munkáink oldal: szűrés szakember és terület szerint, keresés, nagyítás.
-   A szűrők az URL-ben is megjelennek (pl. /munkaink/?szakember=niki&terulet=szemoldok),
+   A szűrők az URL-ben is megjelennek (pl. /munkaink/osszes/?szakember=niki&terulet=szemoldok),
    így más oldalakról közvetlenül egy szűrt nézetre lehet hivatkozni. */
 (function () {
   'use strict';
@@ -96,25 +96,4 @@
   } catch (e) { /* régi böngésző: marad az "összes" nézet */ }
   render(false);
 
-  // nagyítás
-  var box = document.getElementById('lightbox');
-  if (box && typeof box.showModal === 'function') {
-    var bigImg = box.querySelector('img');
-    var cap = box.querySelector('p');
-    var open = function (el) {
-      var img = el.querySelector('img');
-      bigImg.src = img.src;
-      bigImg.alt = img.alt;
-      cap.textContent = el.getAttribute('data-title');
-      var meta = document.createElement('span');
-      meta.textContent = el.getAttribute('data-meta');
-      cap.appendChild(meta);
-      box.showModal();
-    };
-    items.forEach(function (el) {
-      el.addEventListener('click', function () { open(el); });
-      el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
-    });
-    box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('lightbox__close')) box.close(); });
-  }
 })();

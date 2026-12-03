@@ -1,4 +1,4 @@
-// Csapattagok. Minden elem külön bemutatkozó oldalt kap: /csapat/<slug>/
+// Szakemberek. Minden elem külön oldalt kap a Munkáink alatt: /munkaink/<slug>/ (kép, bemutatkozás, munkák).
 // A "works" kulcs a Munkáink oldal szűrőjével egyezik (works.json → artist).
 const team = [
   {
@@ -14,7 +14,7 @@ const team = [
     metaDesc:
       "Szologhjan Inga nemzetközi sminktetováló mester, versenybíró és oktató, az INGART Beauty alapítója. Ismerd meg a munkáit és a versenyeredményeit.",
     short:
-      "Magyarország egyik legismertebb, nemzetközileg is elismert sminktetováló mestere, az INGART Beauty alapítója.",
+      "Az INGART Beauty alapítója, nemzetközileg elismert sminktetováló mester. Versenybíró és oktató, munkáit hazai és nemzetközi versenyeken díjazták.",
     badges: ["4000+ kezelés", "100+ tanuló", "Nemzetközi versenybíró"],
     bio: `
 <p>Szologhjan Inga Magyarország egyik legismertebb és nemzetközileg is elismert sminktetováló mestere. Kifinomult esztétikai érzéke, precizitása és jellegzetes, elegáns stílusa tette meghatározó névvé a szakmában.</p>
@@ -94,9 +94,10 @@ const team = [
 ];
 
 for (const m of team) {
+  m.url = `/munkaink/${m.slug}/`;
   m.crumbs = [
-    { label: "Csapatunk", url: "/csapat/" },
-    { label: m.fullName, url: `/csapat/${m.slug}/` },
+    { label: "Munkáink", url: "/munkaink/" },
+    { label: m.fullName, url: m.url },
   ];
 }
 

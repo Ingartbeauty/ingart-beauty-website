@@ -11,6 +11,8 @@
   var onScroll = function () {
     if (!header) return;
     header.classList.toggle('is-scrolled', window.scrollY > 8);
+    var fc = document.getElementById('float-cta');
+    if (fc) fc.classList.toggle('is-visible', window.scrollY > 320);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

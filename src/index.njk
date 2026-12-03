@@ -4,7 +4,6 @@ metaTitle: "Sminktetoválás és arckezelés Budapest | INGART Beauty"
 metaDesc: "Prémium sminktetoválás, koreai mikrotűs arckezelés, Green Peel és tetoválás-eltávolítás Budapesten, a VI. kerületben. Szologhjan Inga mester szalonja."
 bodyClass: home
 ---
-
     <!-- ===== 01 HERO ===== -->
     <section class="hero">
       <span class="watermark watermark--left" aria-hidden="true">HARMONY</span>
@@ -33,7 +32,7 @@ bodyClass: home
           </p>
           <div class="hero__actions reveal">
             <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontot foglalok</a>
-            <a class="btn btn--outline" href="#services">Szolgáltatások</a>
+            <a class="btn btn--outline" href="/munkaink/">Munkáink</a>
           </div>
           <ul class="hero__facts reveal">
             <li><strong>5+ év</strong> szakmai tapasztalat</li>
@@ -59,6 +58,7 @@ bodyClass: home
             Filozófiánk egyszerű: a szépség nem átalakítás, hanem a természetes harmónia kiemelése.
             Minden kezelés személyre szabott, művészi precizitással megalkotott munka – prémium környezetben, prémium vendégélménnyel.
           </p>
+          <p><a class="link-arrow" href="/csapat/">A szalonról és a csapatról</a></p>
           <div class="about__values">
             <div><span class="about__value-num">01</span><h3>Harmónia</h3><p>Az arc arányaihoz és karakteréhez igazított tervezés.</p></div>
             <div><span class="about__value-num">02</span><h3>Elegancia</h3><p>Letisztult technikák, visszafogott és kifinomult eredmény.</p></div>
@@ -101,7 +101,7 @@ bodyClass: home
             <li>WULOP Dubai Grand Prize</li>
             <li>Etalon Mix 1. hely</li>
           </ul>
-          <p class="founder__more reveal"><a class="btn btn--gold" href="/csapat/szologhjan-inga/">Inga teljes bemutatkozása</a></p>
+          <p class="founder__more reveal"><a class="btn btn--gold" href="/munkaink/szologhjan-inga/">Inga bemutatkozása és munkái</a></p>
         </div>
       </div>
     </section>
@@ -146,147 +146,26 @@ bodyClass: home
       </div>
     </section>
 
-    <!-- ===== 03.1 PERMANENT MAKEUP ===== -->
-    <section class="pmu section" id="pmu">
+    <!-- ===== MUNKÁINK – a három szakember ===== -->
+    <section class="section" id="munkaink">
       <div class="container">
-        <div class="split reveal">
-          <div>
-            <p class="eyebrow">01 · Permanent Makeup</p>
-            <h2 class="h2">Sminktetoválás – <em>a természetes szépség művészete.</em></h2>
-          </div>
-          <div class="split__text">
-            <p>
-              Az INGART Beauty szalonban a sminktetoválás minden esetben a harmóniáról, az eleganciáról és az egyediség kiemeléséről szól.
-              Nem sablonokban gondolkodunk: minden arc más, ezért minden munka személyre szabott tervezéssel kezdődik,
-              figyelembe véve az arányokat, a karaktert és az egyéni igényeket.
-            </p>
-            <p>
-              Célunk, hogy a végeredmény ne csak szép legyen, hanem természetesen illeszkedjen viselőjéhez – mintha mindig is része lett volna.
-              Olyan tetoválásokat készítünk, amelyek finoman emelik ki az arc szépségét, és hosszú távon is letisztult, időtálló hatást biztosítanak.
-            </p>
-          </div>
+        <div class="section-head reveal">
+          <p class="eyebrow">Munkáink</p>
+          <h2 class="h2">Három szakember, <em>egy szemlélet</em></h2>
+          <p class="section-head__lead">Nézd meg Inga, Niki és Noémi munkáit külön-külön, vagy az összeset egy helyen.</p>
         </div>
-
-        <div class="cards-3">
-          <article class="card reveal">
-            <a class="card__img frame frame--arch-sm" href="/szemoldoktetovalas-budapest/"><img src="/images/works/inga-szemoldok-gyogyult.jpg" alt="Gyógyult púderes szemöldöktetoválás" loading="lazy"></a>
-            <p class="card__label">Fluffy Brows</p>
-            <h3>Szemöldöktetoválás</h3>
-            <p>
-              A szemöldök az arc harmóniájának egyik legmeghatározóbb eleme: keretet ad, kiemeli a tekintetet és fiatalosabb megjelenést kölcsönöz.
-              Púderes technikával dolgozunk, amely lágy, satírozott hatást biztosít. Ideális hiányos, aszimmetrikus szemöldök esetén –
-              a modern pigmentek nem kékülnek és nem zöldülnek, hanem természetesen kopnak.
-            </p>
-            <a href="/szemoldoktetovalas-budapest/" class="link-arrow">Részletek és árak</a>
+        <div class="people people--works">
+          {%- for m in team %}
+          <article class="person reveal">
+            <a class="person__photo frame frame--arch-sm" href="{{ m.url }}"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
+            <h3 class="person__name"><a href="{{ m.url }}">{{ m.fullName }}</a></h3>
+            <p class="person__role">{{ m.role }}</p>
+            <p>{{ m.short }}</p>
+            <div class="person__actions"><a class="btn btn--solid" href="{{ m.url }}">{{ m.name }} munkái</a></div>
           </article>
-          <article class="card reveal">
-            <a class="card__img frame frame--arch-sm" href="/ajaktetovalas-budapest/"><img src="/images/works/inga-ajak-gyogyult.jpg" alt="Gyógyult ajaktetoválás – Shik Lips" loading="lazy"></a>
-            <p class="card__label">Shik Lips</p>
-            <h3>Ajaktetoválás</h3>
-            <p>
-              Célja, hogy finoman kiemelje a száj természetes szépségét, friss, üde megjelenést adva az arcnak. A forma optikailag korrigálható,
-              így az ajkak arányosabbnak és hangsúlyosabbnak tűnhetnek. A kezelés nem növeli a volument, de vizuálisan teltebb hatás érhető el –
-              lágy akvarell technikával vagy sminkelt hatású megoldással.
-            </p>
-            <a href="/ajaktetovalas-budapest/" class="link-arrow">Részletek és árak</a>
-          </article>
-          <article class="card reveal">
-            <a class="card__img frame frame--arch-sm" href="/szemhejtetovalas-budapest/"><img src="/images/works/inga-szemhej-golden-eyeshadow.jpg" alt="Golden Eyeshadow szemhéjtetoválás" loading="lazy"></a>
-            <p class="card__label">Golden Eyeshadow · Baby Liner</p>
-            <h3>Szemhéjtetoválás</h3>
-            <p>
-              Finoman vagy hangsúlyosabban emeli ki a szem természetes szépségét. Lágy, elegáns megoldásokkal dolgozunk: barna, átmenetes
-              Golden Eyeshadow technika, szempillasűrítés és vékony tusvonal. A tetoválás nem kékül, nem mosódik el –
-              mintha egy tökéletes, lágy mindennapi smink emelné ki a tekintetet.
-            </p>
-            <a href="/szemhejtetovalas-budapest/" class="link-arrow">Részletek és árak</a>
-          </article>
+          {%- endfor %}
         </div>
-
-        <ul class="chips reveal">
-          <li><a href="/szemoldoktetovalas-budapest/">Fluffy Brows – púderes szemöldök</a></li>
-          <li><a href="/ajaktetovalas-budapest/">Shik Lips – természetes ajak</a></li>
-          <li><a href="/szemhejtetovalas-budapest/">Golden Eyeshadow – szemhéj</a></li>
-          <li><a href="/szemhejtetovalas-budapest/">Baby Liner – finom szemkiemelés</a></li>
-          <li><a href="/szempillasurites-budapest/">Szempillasűrítés</a></li>
-          <li><a href="/sminktetovalas-budapest/">Korrekció &amp; frissítés</a></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== 03.2 AESTHETIC TREATMENTS ===== -->
-    <section class="aesthetics section section--dark" id="aesthetics">
-      <div class="container">
-        <div class="section-head section-head--left reveal">
-          <p class="eyebrow">02 · Aesthetic Treatments</p>
-          <h2 class="h2">High-tech bőrápolás, <em>személyre szabva.</em></h2>
-          <p class="section-head__lead">Koreai mikrotűs technológia, 100% természetes gyógynövényes peeling és szempilla lifting – hogy a bőröd és a tekinteted is ragyogjon.</p>
-        </div>
-
-        <div class="treat-grid">
-          <div class="treat-col reveal">
-            <h3 class="treat-col__title"><a href="/koreai-mikrotus-arckezeles-budapest/">Koreai High-Tech <span>Mikrotűs kezelések</span></a></h3>
-            <dl class="treat-list">
-              <div><dt>Hydra Oasis Ritual</dt><dd>Intenzív hidratálás és nyugtatás mikrotűs technológiával, hialuronsavval és őssejtkivonatokkal. Száraz, érzékeny, irritált bőrre.</dd></div>
-              <div><dt>Clear Balance Therapy</dt><dd>Antibakteriális hatóanyagokkal nyugtat, tisztít és csökkenti a gyulladást. Zsíros, aknéra hajlamos bőrre, hegekre, tágabb pórusokra.</dd></div>
-              <div><dt>Bright-Harmony Treatment</dt><dd>Világosító szérumok és mikrotűs technológia az egységes bőrtónusért. Pigmentfoltok és napkárosodás esetén.</dd></div>
-              <div><dt>Age-Defy Therapy</dt><dd>Peptidekben gazdag hatóanyagok serkentik a kollagéntermelést, feszesítenek és simítanak. Ráncokra, fakó, tónusvesztett bőrre.</dd></div>
-            </dl>
-          </div>
-
-          <div class="treat-col reveal">
-            <h3 class="treat-col__title"><a href="/green-peel-budapest/">Green Peel <span>Gyógynövényes bőrmegújítás</span></a></h3>
-            <dl class="treat-list">
-                            <div><dt>Green Peel Fresh</dt><dd>Gyengéd, mégis látványos frissítés. Tökéletes „catch-up” kezelés az Energy kúra után a ragyogó, egészséges bőrkép fenntartásához.</dd></div>
-              <div><dt>Green Peel Energy</dt><dd>Sejtmegújító, 100% természetes gyógynövénykeverék savak és kémiai összetevők nélkül. Bőrhibákra, hegekre, pigmentfoltokra, pattanásokra.</dd></div>
-            </dl>
-          </div>
-
-          <div class="treat-col treat-col--img reveal">
-            <div class="frame frame--arch"><img src="/images/lash-2.jpg" alt="Szempilla lifting – természetesen ívelt pillák" loading="lazy"></div>
-            <h3 class="treat-col__title"><a href="/szempilla-lifting-budapest/">Szempilla <span>&amp; Szemöldök</span></a></h3>
-            <dl class="treat-list">
-              <div><dt>Koreai Szempilla Lifting</dt><dd>A saját pillákat emeli meg és formázza – egészen a tövétől –, így a tekintet nyitottabbá, frissebbé válik. Tartós, 5–6 héten át megőrzi formáját, műszempilla nélkül.</dd></div>
-              <div><dt>Szemöldök laminálás &amp; styling</dt><dd>Tartósan rendezett, dúsabb hatású szemöldök festéssel és precíz formázással – tetoválás nélkül.</dd></div>
-            </dl>
-          </div>
-        </div>
-
-        <div class="center reveal">
-          <a class="btn btn--gold" href="/arckezelesek-budapest/">Minden arckezelés</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 03.3 LASER REMOVAL ===== -->
-    <section class="laser section" id="laser">
-      <div class="container">
-        <div class="split reveal">
-          <div>
-            <p class="eyebrow">03 · Laser Removal</p>
-            <h2 class="h2">A múlt pigmentjei <em>nélkül.</em></h2>
-          </div>
-          <div class="split__text">
-            <p>Régi, elszíneződött vagy túl erős sminktetoválás? Tiszta alapot teremtünk, hogy az új forma és szín harmonikusan illeszkedjen az arcodhoz. Minden eltávolítást személyes konzultáció előz meg.</p>
-          </div>
-        </div>
-        <div class="laser__grid">
-          <article class="laser-card reveal">
-            <span class="laser-card__icon">◌</span>
-            <h3><a href="/sminktetovalas-eltavolitas-budapest/">Lézeres tetoválás-eltávolítás</a></h3>
-            <p>Célzott lézertechnológiával bontjuk le a festékpigmenteket, miközben a környező bőr és a szőrtüszők nem sérülnek. Már az első alkalom után látványos halványodás tapasztalható; a végleges eredmény több kezelés során érhető el.</p>
-          </article>
-          <article class="laser-card reveal">
-            <span class="laser-card__icon">◍</span>
-            <h3><a href="/sminktetovalas-eltavolitas-budapest/">Enzimes tetoválás-eltávolítás</a></h3>
-            <p>Kíméletes, mégis hatékony eljárás: a speciális enzimek lebontják a pigmentet, miközben támogatják a bőr regenerációját. Sárgás, zöldes vagy világos pigmenteknél, illetve lézerrel kombinálva a leghatékonyabb.</p>
-          </article>
-          <article class="laser-card reveal">
-            <span class="laser-card__icon">◎</span>
-            <h3><a href="/lezeres-szortelenites-budapest/">Lézeres szőrtelenítés</a></h3>
-            <p>Korszerű, tartós megoldás a nem kívánt szőrszálakra. A legújabb AI-technológiával működő készülékünk minden vendégnél egyedileg méri fel a bőr- és szőrtípust – személyre szabott, hatékony és kíméletes kezelés, selymes bőr.</p>
-          </article>
-        </div>
+        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/osszes/">Összes munka megtekintése</a></p>
       </div>
     </section>
 
@@ -307,120 +186,6 @@ bodyClass: home
         <div class="stat reveal"><span class="stat__num" data-count="4000">0</span><span class="stat__plus">+</span><p>sikeresen elvégzett kezelés</p></div>
         <div class="stat reveal"><span class="stat__num" data-count="100">0</span><span class="stat__plus">+</span><p>sikeresen végzett tanuló</p></div>
         <div class="stat reveal"><span class="stat__num">5.0</span><span class="stat__plus">★</span><p>értékelés · 78 vendégvélemény</p></div>
-      </div>
-    </section>
-
-    <!-- ===== 05 BEFORE / AFTER ===== -->
-    <section class="results section" id="results">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Eredmények</p>
-          <h2 class="h2">Előtte <em>&amp;</em> utána</h2>
-          <p class="section-head__lead">Gyógyult, valódi munkák – retusálás nélkül. Minden eredmény az arc karakteréhez igazított, személyre szabott tervezésből születik.</p>
-        </div>
-        <div class="cards-3 cards-3--results">
-          <figure class="result reveal">
-            <div class="result__img"><img src="/images/ba-brows.jpg" alt="Púderes szemöldöktetoválás előtte-utána, gyógyult állapot" loading="lazy"><span class="tag tag--before">Előtte</span><span class="tag tag--after">Utána</span></div>
-            <figcaption><h3>Púderes szemöldök</h3><p>Gyógyult Fluffy Brows – lágy, satírozott, természetes keret a tekintetnek.</p></figcaption>
-          </figure>
-          <figure class="result reveal">
-            <div class="result__img"><img src="/images/ba-face.jpg" alt="Szemöldök- és ajaktetoválás előtte-utána" loading="lazy"><span class="tag tag--before">Előtte</span><span class="tag tag--after">Utána</span></div>
-            <figcaption><h3>Szemöldök + ajak</h3><p>Teljes arc harmónia: púderes szemöldök és Shik Lips ajaktetoválás egy kezelés során.</p></figcaption>
-          </figure>
-          <figure class="result reveal">
-            <div class="result__img"><img src="/images/ba-brows-lips.jpg" alt="Szemöldök és ajak sminktetoválás eredménye" loading="lazy"><span class="tag tag--before">Előtte</span><span class="tag tag--after">Utána</span></div>
-            <figcaption><h3>Sminkelt hatás</h3><p>Hangsúlyosabb, mégis kifinomult eredmény – az arc arányaihoz és a vendég stílusához igazítva.</p></figcaption>
-          </figure>
-        </div>
-        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/">Összes munkánk megtekintése</a></p>
-      </div>
-    </section>
-
-    <!-- ===== 06 TEAM ===== -->
-    <section class="team section" id="team">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Csapatunk</p>
-          <h2 class="h2">Akik gondoskodnak <em>rólad.</em></h2>
-        </div>
-        <div class="team__grid">
-          {%- for m in team %}
-          <article class="member reveal">
-            <a class="member__photo frame frame--arch-sm" href="/csapat/{{ m.slug }}/"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
-            <h3><a href="/csapat/{{ m.slug }}/">{{ m.fullName }}</a></h3>
-            <p class="member__role">{{ m.role }}</p>
-            <p>{{ m.short }}</p>
-            <a class="link-arrow" href="/csapat/{{ m.slug }}/">Bemutatkozás és munkák</a>
-          </article>
-          {%- endfor %}
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 09 ACADEMY ===== -->
-    <section class="academy section section--champagne" id="academy">
-      <div class="container academy__grid">
-        <div class="academy__text reveal">
-          <p class="eyebrow">04 · INGART Academy</p>
-          <h2 class="h2">Tudás, tapasztalat, <em>szakmai fejlődés.</em></h2>
-          <p>
-            Jelenleg kizárólag továbbképzések érhetők el már gyakorló sminktetováló szakemberek számára, akik szeretnék technikájukat
-            magasabb szintre emelni és a legújabb trendek szerint fejlődni.
-          </p>
-          <p>
-            Az oktatásokat Szologhjan Inga, többszörösen díjnyertes sminktetováló mester tartja, aki a precizitást, a természetes hatást és a
-            prémium minőséget képviseli minden munkájában. A képzések mini, 2–3 fős privát csoportokban zajlanak, így biztosítva a maximális
-            figyelmet és a személyre szabott fejlődést.
-          </p>
-          <ul class="academy__facts">
-            <li><strong>1 napos</strong> modulok élő bemutatóval</li>
-            <li><strong>2–3 fős</strong> privát csoportok</li>
-            <li><strong>Modellen</strong> történő gyakorlati oktatás</li>
-            <li><strong>Havonta</strong> induló időpontok</li>
-          </ul>
-          <a class="btn btn--solid" href="/ingart-academy/">Képzések és jelentkezés</a>
-        </div>
-        <div class="academy__modules">
-          <article class="module reveal">
-            <span class="module__num">I.</span>
-            <h3>Fluffy Brows Masterclass</h3>
-            <p>Púderes szemöldök technika a tervezéstől a gyógyult eredményig.</p>
-          </article>
-          <article class="module reveal">
-            <span class="module__num">II.</span>
-            <h3>Golden Eyeshadow Masterclass</h3>
-            <p>Barna, átmenetes szemhéjtetoválás – lágy, elegáns, mindennapi hatás.</p>
-          </article>
-          <article class="module reveal">
-            <span class="module__num">III.</span>
-            <h3>Shik Lips Masterclass</h3>
-            <p>Természetes ajaktetoválás: formakorrekció, színválasztás, akvarelltechnika.</p>
-          </article>
-          <p class="module__note reveal">A gyakorló modellt a résztvevő biztosítja. Az aktuális időpontok rendszeresen frissülnek.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 07 INSTAGRAM / GALLERY ===== -->
-    <section class="gallery section" id="gallery">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Instagram</p>
-          <h2 class="h2">Kövess minket: <em>@ingart_beauty</em></h2>
-        </div>
-      </div>
-      <div class="gallery__grid">
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/lips.jpg" alt="Ajaktetoválás" loading="lazy"></a>
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/inga-hero.jpg" alt="Inga Szologhjan" loading="lazy"></a>
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/lash-1.jpg" alt="Szempilla lifting" loading="lazy"></a>
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/ba-brows-lips.jpg" alt="Szemöldök és ajak" loading="lazy"></a>
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/salon-brand.jpg" alt="INGART Beauty szalon" loading="lazy"></a>
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/inga-portrait.jpg" alt="Inga Szologhjan" loading="lazy"></a>
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/lash-2.jpg" alt="Szempilla" loading="lazy"></a>
-        <a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener" class="gallery__item reveal"><img src="/images/ba-face.jpg" alt="Előtte-utána" loading="lazy"></a>
-      </div>
-      <div class="center reveal">
-        <a class="btn btn--outline" href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener">Instagram megnyitása</a>
       </div>
     </section>
 
@@ -449,89 +214,50 @@ bodyClass: home
       </div>
     </section>
 
-    <!-- ===== 10 FAQ ===== -->
-    <section class="faq section" id="faq">
-      <div class="container faq__grid">
-        <div class="faq__intro reveal">
-          <p class="eyebrow">GYIK</p>
-          <h2 class="h2">Gyakori <em>kérdések</em></h2>
-          <p>Ha nem találod a választ, írj nekünk Instagramon vagy hívj minket – szívesen segítünk.</p>
-          <a class="btn btn--outline" href="tel:+36303593332">+36 30 359 3332</a>
-          <p style="margin-top:18px"><a class="link-arrow" href="/sminktetovalas-budapest/#gyik">Minden a sminktetoválásról</a></p>
+    <!-- ===== BLOG ===== -->
+    {%- set latest = collections.posts | limit(3) %}
+    {%- if latest.length %}
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Blog</p>
+          <h2 class="h2">Tudnivalók <em>és trendek</em></h2>
         </div>
-        <div class="faq__list">
-          <details class="faq__item reveal">
-            <summary>Szükséges előzetes konzultáció a sminktetoválás előtt?</summary>
-            <div class="faq__answer">
-              <p>Természetesen van lehetőség külön konzultációra, azonban a legtöbb esetben ez nem szükséges. Az első alkalom minden esetben egy részletes, személyre szabott tervezéssel kezdődik: közösen megtervezzük a formát és a színt, majd egy precíz előrajzolás során pontosan látni fogod, milyen végeredményre számíthatsz gyógyult állapotban is.</p>
-              <p>Csak akkor kezdjük el a tetoválást, amikor minden részletben egyetértünk, és teljesen magabiztos vagy a választásban.</p>
-            </div>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Mi a különbség a korrekció és a frissítés között?</summary>
-            <div class="faq__answer">
-              <p>A korrekció az első kezelés elengedhetetlen része, általában 6–8 héten belül történik, amikor már látjuk a teljesen begyógyult eredményt. Ekkor finomítjuk, egységesítjük és tökéletesítjük a végeredményt.</p>
-              <p>A frissítés egy későbbi, fenntartó kezelés – általában 1,5–2 éven belül ajánlott, amikor a sminktetoválás már halványodott. A meglévő forma és szín felfrissítésével visszaállítjuk az eredeti, üde hatást.</p>
-            </div>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Lehet sminktetoválást készíteni terhesség vagy szoptatás alatt?</summary>
-            <div class="faq__answer">
-              <p>Szalonunkban terhesség és szoptatás ideje alatt nem vállalunk sminktetoválást. Számunkra a vendégeink és a baba biztonsága az elsődleges szempont, emellett a hormonális változások befolyásolhatják a bőr reakcióját és a pigmentek megtapadását.</p>
-              <p>Azt javasoljuk, hogy a kezelést a szoptatás befejezése és a hormonháztartás stabilizálódása után végeztesd el – így szebb, biztonságosabb és tartósabb eredményt kapsz.</p>
-            </div>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Ha már van korábbi sminktetoválásom, lehet rá dolgozni?</summary>
-            <div class="faq__answer">
-              <p>Minden esetben szükséges először látnunk a meglévő tetoválást – ehhez elegendő, ha fotót küldesz számunkra. Ha a korábbi tetoválás elszíneződött (szürkés, pirosas) vagy túl erős, első lépésként eltávolítást ajánlunk, hogy tiszta alapra tudjunk dolgozni.</p>
-              <p>Csak így érhető el igazán szép, természetes hatású és hosszú távon is esztétikus végeredmény.</p>
-            </div>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Miért válhat a sminktetoválás idővel pirosas vagy szürkés árnyalatúvá?</summary>
-            <div class="faq__answer">
-              <p>A sminktetoválás színe az idő múlásával természetesen változik – ez minden pigment esetében normális folyamat, nem hiba. Az ásványi pigmentek melegebb, enyhén pirosas irányba kophatnak, a hibrid pigmentek hűvösebb, hamvasabb árnyalat felé halványodhatnak.</p>
-              <p>A bőr élő szövet: hormonális hatások, bőrtípus, anyagcsere, napfény, életmód és bőrápolás mind befolyásolják a kopást. A megfelelő utóápolás, a fényvédelem és az időben elvégzett frissítés segít megőrizni a szín szépségét.</p>
-            </div>
-          </details>
-          <details class="faq__item reveal">
-            <summary>Mennyi idő alatt gyógyul meg a sminktetoválás?</summary>
-            <div class="faq__answer">
-              <p><strong>Szemöldök:</strong> teljes gyógyulás 4–5 hét. Az első 7–10 napban intenzívebb szín, majd hámlás; ezután a szín átmenetileg halványul, és a 4. hét körül alakul ki a végleges árnyalat.</p>
-              <p><strong>Ajak:</strong> a hámlás 4–5 nap alatt lezajlik, a szín 2–3 hét alatt áll be teljesen.</p>
-              <p><strong>Szemhéj:</strong> kb. 4–5 hét, hasonló folyamattal.</p>
-              <p>A gyógyulás alatt a kezelt területet nem szabad áztatni, és védeni kell a külső hatásoktól, hogy a pigment szépen, egyenletesen gyógyuljon.</p>
-            </div>
-          </details>
+        <div class="posts">
+          {%- for p in latest %}
+          <a class="post-card reveal" href="{{ p.url }}">
+            <div class="post-card__img"><img src="{{ p.data.image }}" alt="{{ p.data.imageAlt or p.data.title }}" loading="lazy"></div>
+            <p class="post-card__meta">{{ p.data.category }} · {{ p.date | huDate }}</p>
+            <h3>{{ p.data.title }}</h3>
+            <p>{{ p.data.description }}</p>
+          </a>
+          {%- endfor %}
+        </div>
+        <p class="section-foot reveal"><a class="btn btn--outline" href="/blog/">Összes cikk</a></p>
+      </div>
+    </section>
+    {%- endif %}
+
+    <!-- ===== KÖVESS MINKET ===== -->
+    <section class="section follow">
+      <div class="container reveal">
+        <p class="eyebrow">Kövess minket</p>
+        <h2 class="h2">A legfrissebb munkáink <em>a közösségi oldalainkon</em></h2>
+        <div class="follow__links">
+          {% include "social.njk" %}
         </div>
       </div>
     </section>
 
-    <!-- ===== 08 BOOKING / CONTACT ===== -->
-    <section class="contact section section--dark" id="contact">
-      <div class="container contact__grid">
-        <div class="contact__text reveal">
-          <p class="eyebrow">Kapcsolat &amp; foglalás</p>
-          <h2 class="h2">Foglalj időpontot, <em>és szánj egy kis időt magadra.</em></h2>
-          <p>Az időpontfoglalás a Fresha felületén történik, azonnali megerősítéssel. Kérdésed van? Hívj minket, vagy írj Instagramon.</p>
+    <!-- ===== FOGLALÁS / KAPCSOLAT ===== -->
+    <section class="section surface-dark cta-band" id="contact">
+      <div class="container reveal">
+        <p class="eyebrow">Kapcsolat &amp; foglalás</p>
+        <h2 class="h2">Foglalj időpontot, <em>és szánj egy kis időt magadra</em></h2>
+        <p>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }} · <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a><br>{{ site.hours.text }}</p>
+        <div class="cta-band__actions">
           <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás a Freshán</a>
-
-          <dl class="contact__details">
-            <div><dt>Cím</dt><dd>1064 Budapest, Rózsa utca 64.</dd></div>
-            <div><dt>Telefon</dt><dd><a href="tel:+36303593332">+36 30 359 3332</a></dd></div>
-            <div><dt>E-mail</dt><dd><a href="mailto:ingart.beauty@gmail.com">ingart.beauty@gmail.com</a></dd></div>
-            <div><dt>Nyitvatartás</dt><dd>Bejelentkezés alapján<br>Hétköznap 9:00–19:00</dd></div>
-            <div><dt>Social</dt><dd><a href="https://www.instagram.com/ingart_beauty/" target="_blank" rel="noopener">@ingart_beauty</a> · <a href="https://www.instagram.com/ingart_pmu/" target="_blank" rel="noopener">@ingart_pmu</a></dd></div>
-          </dl>
-        </div>
-        <div class="contact__map reveal">
-          <iframe
-            title="INGART Beauty térkép"
-            src="https://www.google.com/maps?q=R%C3%B3zsa+utca+64,+1064+Budapest&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen></iframe>
+          <a class="btn btn--outline" href="/kapcsolat/">Kapcsolat és térkép</a>
         </div>
       </div>
     </section>

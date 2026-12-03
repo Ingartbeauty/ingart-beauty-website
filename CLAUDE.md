@@ -8,7 +8,7 @@ Többoldalas weboldal, Eleventy (11ty) sablonrendszerrel. A forrás a `src/` map
 
 | Mit akarsz módosítani | Melyik fájl |
 |---|---|
-| Telefon, cím, nyitvatartás, Fresha link, Instagram | `src/_data/site.js` (egy helyen, mindenhol frissül) |
+| Telefon, cím, nyitvatartás, Fresha link, Instagram, Facebook | `src/_data/site.js` (egy helyen, mindenhol frissül) |
 | Szolgáltatás-aloldalak szövege, árak, GYIK, Google-cím és -leírás | `src/_data/services.js` |
 | Csapattagok bemutatkozása, díjak, fotó | `src/_data/team.js` |
 | Munkáink képei | `src/_data/works.json` + kép az `src/images/works/` mappába |
@@ -25,7 +25,9 @@ Az oldalak címei:
 - `/sminktetovalas-budapest/`, `/szemoldoktetovalas-budapest/`, `/ajaktetovalas-budapest/`, `/szemhejtetovalas-budapest/`, `/szempillasurites-budapest/`
 - `/arckezelesek-budapest/`, `/koreai-mikrotus-arckezeles-budapest/`, `/green-peel-budapest/`, `/szempilla-lifting-budapest/`
 - `/sminktetovalas-eltavolitas-budapest/`, `/lezeres-szortelenites-budapest/`, `/ingart-academy/`
-- `/munkaink/`, `/csapat/`, `/csapat/szologhjan-inga/`, `/csapat/niki/`, `/csapat/noemi/`
+- `/munkaink/` (a három szakember), `/munkaink/osszes/` (minden kép, szűrővel)
+- `/munkaink/szologhjan-inga/`, `/munkaink/niki/`, `/munkaink/noemi/` (kép, bemutatkozás, munkák)
+- `/csapat/` (Rólunk)
 - `/blog/`, `/kapcsolat/`
 
 Egy aloldal címét (slug) ne írd át, mert a Google már azon a címen ismeri. Ha mégis muszáj, a `netlify.toml`-ba átirányítás kell a régi címről.
@@ -45,7 +47,7 @@ Egy aloldal címét (slug) ne írd át, mert a Google már azon a címen ismeri.
 - `cats`: `szemoldok`, `ajak`, `szemhej`, `szempillasurites` (több is lehet)
 - `tags`: szavak, amelyekre a keresőmező rátalál
 
-A kép automatikusan megjelenik a Munkáink oldalon, a szakember bemutatkozó oldalán és a megfelelő szolgáltatásoldalon.
+A kép automatikusan megjelenik az Összes munka oldalon, a szakember saját oldalán és a megfelelő szolgáltatásoldalon.
 
 **Ár vagy szöveg átírása egy kezelésnél:** `src/_data/services.js`, a kezelés blokkjában. Az ár három helyen szerepelhet: `facts`, `aside.rows` és `priceFromHuf` (ez utóbbi csak szám, a Google-nek).
 

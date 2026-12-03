@@ -1,8 +1,8 @@
 {
   "artists": [
-    { "key": "inga", "label": "Inga", "url": "/csapat/szologhjan-inga/" },
-    { "key": "niki", "label": "Niki", "url": "/csapat/niki/" },
-    { "key": "noemi", "label": "Noémi", "url": "/csapat/noemi/" }
+    { "key": "inga", "label": "Inga", "url": "/munkaink/szologhjan-inga/" },
+    { "key": "niki", "label": "Niki", "url": "/munkaink/niki/" },
+    { "key": "noemi", "label": "Noémi", "url": "/munkaink/noemi/" }
   ],
   "artistLabels": { "inga": "Inga", "niki": "Niki", "noemi": "Noémi", "ingart": "INGART stúdió" },
   "cats": [

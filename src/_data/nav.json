@@ -1,5 +1,15 @@
 [
   {
+    "label": "Munkáink",
+    "url": "/munkaink/",
+    "children": [
+      { "label": "Szologhjan Inga", "url": "/munkaink/szologhjan-inga/" },
+      { "label": "Niki", "url": "/munkaink/niki/" },
+      { "label": "Noémi", "url": "/munkaink/noemi/" },
+      { "label": "Összes munka", "url": "/munkaink/osszes/" }
+    ]
+  },
+  {
     "label": "Permanent Makeup",
     "url": "/sminktetovalas-budapest/",
     "children": [
@@ -27,17 +37,7 @@
     ]
   },
   { "label": "Academy", "url": "/ingart-academy/" },
-  { "label": "Munkáink", "url": "/munkaink/" },
-  {
-    "label": "Rólunk",
-    "url": "/csapat/",
-    "children": [
-      { "label": "Csapatunk", "url": "/csapat/" },
-      { "label": "Szologhjan Inga", "url": "/csapat/szologhjan-inga/" },
-      { "label": "Niki", "url": "/csapat/niki/" },
-      { "label": "Noémi", "url": "/csapat/noemi/" }
-    ]
-  },
+  { "label": "Rólunk", "url": "/csapat/" },
   { "label": "Blog", "url": "/blog/" },
   { "label": "Kapcsolat", "url": "/kapcsolat/" }
 ]

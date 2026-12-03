@@ -34,7 +34,7 @@ const services = [
     body: `
 <h2>Olyan, mintha mindig is a tiéd lett volna</h2>
 <p>Célunk, hogy a végeredmény szép legyen, és illjen is ahhoz, aki viseli. Olyan sminktetoválást készítünk, amely finoman emeli ki az arc szépségét, és évek múlva is letisztult, időtálló hatást ad. Ehhez az arányaidat, a karakteredet és a mindennapi stílusodat is figyelembe vesszük.</p>
-<p>A szalont <a href="/csapat/szologhjan-inga/">Szologhjan Inga</a> nemzetközi sminktetováló mester vezeti, aki versenybíróként és oktatóként is dolgozik. A csapat tagjai, <a href="/csapat/niki/">Niki</a> és <a href="/csapat/noemi/">Noémi</a>, az ő szemléletét és technikáit követik.</p>
+<p>A szalont <a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> nemzetközi sminktetováló mester vezeti, aki versenybíróként és oktatóként is dolgozik. A csapat tagjai, <a href="/munkaink/niki/">Niki</a> és <a href="/munkaink/noemi/">Noémi</a>, az ő szemléletét és technikáit követik.</p>
 
 <h2>Mennyi ideig szép a sminktetoválás?</h2>
 <p>Az első kezelést 6–8 hét múlva korrekció követi. Ekkorra a bőr teljesen begyógyul, így látjuk, hol kell finomítani a formán vagy a színen. A korrekció az első kezelés része, nem külön szolgáltatás.</p>
@@ -140,7 +140,7 @@ const services = [
 <p>A gyógyulás alatt ne áztasd a kezelt területet, és védd a külső hatásoktól, hogy a pigment szépen, egyenletesen tapadjon meg.</p>
 
 <h2>Ki készíti a szemöldöködet?</h2>
-<p><a href="/csapat/szologhjan-inga/">Szologhjan Inga</a> a 2024-es magyar Etalon Mix bajnokságon első helyezést ért el Powder Brows kategóriában. <a href="/csapat/niki/">Niki</a> kedvenc területe szintén a szemöldök, és ő is első helyezett lett Powder Brows kategóriában. Foglaláskor te választod ki, kihez szeretnél jönni.</p>`,
+<p><a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> a 2024-es magyar Etalon Mix bajnokságon első helyezést ért el Powder Brows kategóriában. <a href="/munkaink/niki/">Niki</a> kedvenc területe szintén a szemöldök, és ő is első helyezett lett Powder Brows kategóriában. Foglaláskor te választod ki, kihez szeretnél jönni.</p>`,
     faq: [
       {
         q: "Mennyi ideig tart a szemöldöktetoválás?",
@@ -214,7 +214,7 @@ const services = [
 <p>Az ajak felszíne gyorsan gyógyul: a hámlás általában 4–5 nap alatt lezajlik. A szín ezután még változik, és 2–3 hét kell, mire teljesen beáll. Az első kezelést 6–8 hét múlva korrekció követi.</p>
 
 <h2>Ki készíti az ajaktetoválásodat?</h2>
-<p><a href="/csapat/noemi/">Noémi</a> kifejezetten az ajaktetoválásra specializálódott. <a href="/csapat/szologhjan-inga/">Szologhjan Inga</a> a WULOP dubaji versenyén Lipstick effect kategóriában harmadik helyezést ért el. Foglaláskor kiválaszthatod, kihez szeretnél jönni.</p>`,
+<p><a href="/munkaink/noemi/">Noémi</a> kifejezetten az ajaktetoválásra specializálódott. <a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> a WULOP dubaji versenyén Lipstick effect kategóriában harmadik helyezést ért el. Foglaláskor kiválaszthatod, kihez szeretnél jönni.</p>`,
     faq: [
       {
         q: "Nagyobb lesz a szám az ajaktetoválástól?",
@@ -284,7 +284,7 @@ const services = [
 <p>A szemhéj teljes gyógyulása körülbelül 4–5 hét. Az első napokban a szín erősebb, ezt követi a hámlás, majd a pigment fokozatosan visszaerősödik. A gyógyulás alatt ne áztasd a területet, és óvd a külső hatásoktól. A korrekcióra 6–8 hét múlva kerül sor.</p>
 
 <h2>Díjnyertes technika</h2>
-<p><a href="/csapat/szologhjan-inga/">Szologhjan Inga</a> a WULOP dubaji versenyén Eyeshadow kategóriában második helyezést ért el. A Golden Eyeshadow technikát az <a href="/ingart-academy/">INGART Academy</a> masterclassán gyakorló sminktetoválóknak is tanítja.</p>`,
+<p><a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> a WULOP dubaji versenyén Eyeshadow kategóriában második helyezést ért el. A Golden Eyeshadow technikát az <a href="/ingart-academy/">INGART Academy</a> masterclassán gyakorló sminktetoválóknak is tanítja.</p>`,
     faq: [
       {
         q: "Mi a különbség a Golden Eyeshadow, a Baby Liner és a tusvonal között?",
@@ -352,7 +352,7 @@ const services = [
 <h2>Gyógyulás és korrekció</h2>
 <p>A szemhéj területe körülbelül 4–5 hét alatt gyógyul meg teljesen. Az első napokban a szín erősebb, a hámlás után pedig fokozatosan áll be a végleges árnyalat. A korrekción ellenőrizzük a pigment megtapadását, és szükség esetén finomítunk.</p>
 
-<p><a href="/csapat/niki/">Niki</a> egyik kedvenc kezelése a szempillasűrítés, amelynél természetes, harmonikus eredményre törekszik.</p>`,
+<p><a href="/munkaink/niki/">Niki</a> egyik kedvenc kezelése a szempillasűrítés, amelynél természetes, harmonikus eredményre törekszik.</p>`,
     faq: [
       {
         q: "Látszani fog, hogy tetoválás?",
@@ -396,7 +396,7 @@ const services = [
     body: `
 <h2>Az egészséges bőr a legszebb alap</h2>
 <p>Az INGART Aesthetics kezeléseinél a bőr egészsége és természetes szépsége az első. Nem ígérünk csodát egyetlen alkalomtól. Felmérjük a bőröd állapotát, és olyan kezelést javaslunk, amely a te problémádra ad választ: szárazságra, pattanásokra, pigmentfoltokra vagy a feszesség csökkenésére.</p>
-<p>Az arckezeléseket <a href="/csapat/niki/">Niki</a> végzi, aki mikrotűs és hámlasztó kezelésekkel dolgozik, mindig a vendég igényeire szabva.</p>
+<p>Az arckezeléseket <a href="/munkaink/niki/">Niki</a> végzi, aki mikrotűs és hámlasztó kezelésekkel dolgozik, mindig a vendég igényeire szabva.</p>
 
 <h2>Melyik kezelést válaszd?</h2>
 <ul>
@@ -692,7 +692,7 @@ const services = [
 <h2>Hány kezelés kell?</h2>
 <p>A kezelések száma minden esetben egyéni. Függ a tetoválás típusától, színétől és mélységétől, valamint attól, hogyan reagál a bőröd. Ezért kérünk előre fotót: így már a foglalás előtt reális képet tudunk adni arról, mire számíthatsz.</p>
 
-<p>Az eltávolító kezeléseket <a href="/csapat/niki/">Niki</a> végzi.</p>`,
+<p>Az eltávolító kezeléseket <a href="/munkaink/niki/">Niki</a> végzi.</p>`,
     faq: [
       {
         q: "Hány kezelés kell a sminktetoválás eltávolításához?",
@@ -813,7 +813,7 @@ const services = [
 <p>A képzések mini, 2–3 fős privát csoportokban zajlanak. Így mindenkire jut figyelem, és a nap a te szintedhez, a te kérdéseidhez igazodik.</p>
 
 <h2>Ki tanít?</h2>
-<p><a href="/csapat/szologhjan-inga/">Szologhjan Inga</a> International Permanent Makeup Master, tréner, nemzetközi versenybíró és előadó. A precizitást, a természetes hatást és a prémium minőséget képviseli minden munkájában, és eddig több mint 100 tanulót képzett.</p>
+<p><a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> International Permanent Makeup Master, tréner, nemzetközi versenybíró és előadó. A precizitást, a természetes hatást és a prémium minőséget képviseli minden munkájában, és eddig több mint 100 tanulót képzett.</p>
 
 <h2>Időpontok és jelentkezés</h2>
 <p>A képzések folyamatosan, havi rendszerességgel indulnak, az aktuális időpontokat rendszeresen frissítjük. Ha kérdésed van, vagy jelentkeznél, írj nekünk e-mailben.</p>`,
