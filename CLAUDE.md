@@ -1,37 +1,84 @@
 # INGART Beauty weboldal – szerkesztési útmutató
 
-Ez egy egyoldalas, statikus weboldal (sima HTML + CSS + JS, nincs build lépés).
-A Netlify minden GitHub-push után automatikusan frissíti az élő oldalt (kb. 1 perc).
+Többoldalas weboldal, Eleventy (11ty) sablonrendszerrel. A forrás a `src/` mappában van, ebből készül el a kész oldal. A Netlify minden GitHub-push után magától újraépíti és kiteszi (kb. 1 perc).
 
-## Fájlok
+**Fontos:** a `_site/` mappát soha ne szerkeszd, az automatikusan készül. Mindig a `src/` alatt dolgozz.
+
+## Mit hol találsz
 
 | Mit akarsz módosítani | Melyik fájl |
 |---|---|
-| Szövegek, árak, GYIK, csapat, nyitvatartás, elérhetőségek | `index.html` |
-| Színek (melyik szekció sötét/világos) | `css/theme.css` |
-| Betűk, elrendezés, méretek | `css/style.css` |
-| Képek | `images/` (a fájlnevet tartsd meg, vagy írd át az `index.html`-ben is) |
+| Telefon, cím, nyitvatartás, Fresha link, Instagram | `src/_data/site.js` (egy helyen, mindenhol frissül) |
+| Szolgáltatás-aloldalak szövege, árak, GYIK, Google-cím és -leírás | `src/_data/services.js` |
+| Csapattagok bemutatkozása, díjak, fotó | `src/_data/team.js` |
+| Munkáink képei | `src/_data/works.json` + kép az `src/images/works/` mappába |
+| Menüpontok | `src/_data/nav.json` |
+| Kezdőlap szövegei | `src/index.njk` |
+| Blogcikkek | `src/blog/*.md` (cikkenként egy fájl) |
+| Színek (melyik szekció sötét/világos) | `src/css/theme.css` |
+| Fejléc, lábléc, közös keret | `src/_includes/base.njk` |
+| Aloldalak kinézete | `src/css/pages.css` |
+
+Az oldalak címei:
+
+- `/` kezdőlap
+- `/sminktetovalas-budapest/`, `/szemoldoktetovalas-budapest/`, `/ajaktetovalas-budapest/`, `/szemhejtetovalas-budapest/`, `/szempillasurites-budapest/`
+- `/arckezelesek-budapest/`, `/koreai-mikrotus-arckezeles-budapest/`, `/green-peel-budapest/`, `/szempilla-lifting-budapest/`
+- `/sminktetovalas-eltavolitas-budapest/`, `/lezeres-szortelenites-budapest/`, `/ingart-academy/`
+- `/munkaink/`, `/csapat/`, `/csapat/szologhjan-inga/`, `/csapat/niki/`, `/csapat/noemi/`
+- `/blog/`, `/kapcsolat/`
+
+Egy aloldal címét (slug) ne írd át, mert a Google már azon a címen ismeri. Ha mégis muszáj, a `netlify.toml`-ba átirányítás kell a régi címről.
 
 ## Gyakori kérések
 
-- **Szöveg átírása:** keresd meg a mondatot az `index.html`-ben, írd át, a HTML-jelölést (`<p>`, `<h3>` stb.) hagyd.
-- **Új kép:** tölts fel egy `.jpg` fájlt az `images/` mappába (max. ~300 KB, lehetőleg 1600 px szélesség), majd írd át a megfelelő `<img src="images/...">` sort.
-- **Új GYIK kérdés:** másold le egy meglévő `<details class="faq__item reveal">` blokkot, és írd át.
-- **Új csapattag:** másold le egy `<article class="member reveal">` blokkot a `team` szekcióban. Fotóhoz a `member__photo--placeholder` div helyére `<img>` kerül.
-- **Szekció színe:** a `css/theme.css`-ben a szekció osztályát (pl. `.laser`) tedd át a BLACK / MOCHA / CHAMPAGNE / IVORY csoportok egyikébe.
-- **Időpontfoglalás link:** a Fresha cím (`fresha.com/hu/a/ingart-pmu-aesthetics-...`) több helyen szerepel az `index.html`-ben, keresd rá, és mindet cseréld.
+**Új munka a Munkáink oldalra**
 
-## Állandó adatok
+1. Tedd a képet az `src/images/works/` mappába. Fájlnév: `szakember-terulet-leiras.jpg`, ékezet nélkül, pl. `noemi-ajak-akvarell.jpg`. Legfeljebb kb. 300 KB, 1200 px széles.
+2. Adj hozzá egy sort a `src/_data/works.json` fájlhoz:
 
-- Márkanév: INGART Beauty – PMU & Aesthetics, cégnév: Ingart Beauty Kft
-- Cím: 1064 Budapest, Rózsa utca 64.
-- Telefon: +36 30 359 3332 · E-mail: ingart.beauty@gmail.com
-- Instagram: @ingart_beauty, @ingart_pmu
-- Színek: Black `#171717`, Champagne `#E8DED1`, Ivory `#F7F4EF`, Soft Gold `#B39A7A`
+```json
+{ "img": "/images/works/noemi-ajak-akvarell.jpg", "title": "Akvarell ajaktetoválás", "artist": "noemi", "cats": ["ajak"], "tags": "gyógyult természetes" }
+```
+
+- `artist`: `inga`, `niki`, `noemi` (ha nem tudni, ki készítette: `ingart`)
+- `cats`: `szemoldok`, `ajak`, `szemhej`, `szempillasurites` (több is lehet)
+- `tags`: szavak, amelyekre a keresőmező rátalál
+
+A kép automatikusan megjelenik a Munkáink oldalon, a szakember bemutatkozó oldalán és a megfelelő szolgáltatásoldalon.
+
+**Ár vagy szöveg átírása egy kezelésnél:** `src/_data/services.js`, a kezelés blokkjában. Az ár három helyen szerepelhet: `facts`, `aside.rows` és `priceFromHuf` (ez utóbbi csak szám, a Google-nek).
+
+**Új GYIK kérdés:** a kezelés `faq` listájába új `{ q: "...", a: "..." }` elem.
+
+**Új csapattag:** új blokk a `src/_data/team.js` fájlban, fotó az `src/images/team/` mappába, és új sor a `src/_data/nav.json` „Rólunk” almenüjébe, valamint a `src/_data/worksMeta.json` fájlba.
+
+**Blogcikk közzététele:** a cikk elején a `draft: true` sort írd át `draft: false`-ra. A piszkozat az éles oldalon nem látszik, csak az előnézeti linken.
+
+**Blogcikk írása:** kövesd a `docs/blog-iro.md` teljes folyamatát (kutatás, szerkesztő, korrektor, végső nyelvtani ellenőrzés). Témák: `docs/blog-temak.md`.
+
+## Helyben kipróbálni
+
+```bash
+npm install
+npm start
+```
+
+Ezután a böngészőben: http://localhost:8765
 
 ## Szabályok
 
-- A stílus: elegáns, minimalista, természetes. Ne adj hozzá harsány színeket vagy új betűtípusokat.
-- Minden szöveg magyarul van; az angol verzió még nincs kész.
-- Módosítás után nézd meg mobilon is (a menü és a nagy képek ott a legérzékenyebbek).
-- Nagy módosítás előtt készíts külön ágat (branch), és a Netlify deploy preview-n ellenőrizd.
+- **Stílus:** elegáns, minimalista, természetes. Ne adj hozzá harsány színeket vagy új betűtípusokat. Márkaszínek: Black `#171717`, Champagne `#E8DED1`, Ivory `#F7F4EF`, Soft Gold `#B39A7A`.
+- **Hang:** tegezés, nyugodt és magabiztos, túlzás és felkiáltójelek nélkül.
+- **Tények:** ne írj ki olyan árat, díjat, eredményt vagy vendégvéleményt, amit Inga nem erősített meg. Egészségügyi ígéret nem szerepelhet.
+- **SEO:** minden oldalon egyetlen főcím (H1) van. A Google-cím (`metaTitle`) legfeljebb kb. 60, a leírás (`metaDesc`) 140–155 karakter.
+- **Helyesírás:** sminktetoválás, szemöldöktetoválás, szempillasűrítés egybe; tartomány nagykötőjellel (4–5 hét); ár szóközzel tagolva (115 000 Ft).
+- **Ellenőrzés:** módosítás után futtasd le: `npm run build`. Ha hiba nélkül lefut, mehet a commit. Nézd meg mobilon is.
+- Nagyobb módosításnál dolgozz külön ágon, és a Netlify előnézeti linkjén ellenőrizd az eredményt, mielőtt a `main` ágra kerül.
+
+## Állandó adatok
+
+- INGART Beauty – PMU & Aesthetics, cégnév: Ingart Beauty Kft
+- 1064 Budapest, Rózsa utca 64. · +36 30 359 3332 · ingart.beauty@gmail.com
+- Instagram: @ingart_beauty, @ingart_pmu
+- Csapat: Szologhjan Inga (tulajdonos, mester, oktató), Niki, Noémi

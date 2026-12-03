@@ -1,0 +1,20 @@
+[
+  { "img": "/images/works/inga-szemoldok-fluffy-brows.jpg", "title": "Fluffy Brows púderes szemöldök", "artist": "inga", "cats": ["szemoldok"], "tags": "púderes powder brows gyógyult" },
+  { "img": "/images/works/inga-ajak-gyogyult.jpg", "title": "Gyógyult ajaktetoválás", "artist": "inga", "cats": ["ajak"], "tags": "shik lips száj szájtetoválás healed" },
+  { "img": "/images/works/inga-szemhej-golden-eyeshadow.jpg", "title": "Golden Eyeshadow szemhéjtetoválás", "artist": "inga", "cats": ["szemhej"], "tags": "szemhéj árnyékolás barna átmenetes" },
+  { "img": "/images/works/niki-szemoldok-puderes.jpg", "title": "Púderes szemöldök", "artist": "niki", "cats": ["szemoldok"], "tags": "powder brows természetes" },
+  { "img": "/images/works/inga-szemoldok-elotte-utana.jpg", "title": "Szemöldöktetoválás – előtte és utána", "artist": "inga", "cats": ["szemoldok"], "tags": "before after púderes fluffy brows" },
+  { "img": "/images/works/inga-ajak-shik-lips.jpg", "title": "Shik Lips – friss és gyógyult", "artist": "inga", "cats": ["ajak"], "tags": "száj szájtetoválás rúzsozott healed" },
+  { "img": "/images/works/ingart-szemhej-tusvonal.jpg", "title": "Szemhéjtetoválás tusvonallal", "artist": "ingart", "cats": ["szemhej"], "tags": "tusvonal eyeliner árnyékolás" },
+  { "img": "/images/works/niki-szemoldok-gyogyult.jpg", "title": "Gyógyult púderes szemöldök", "artist": "niki", "cats": ["szemoldok"], "tags": "healed powder brows" },
+  { "img": "/images/works/inga-szemhej-golden-eyeshadow-gyogyult.jpg", "title": "Gyógyult Golden Eyeshadow", "artist": "inga", "cats": ["szemhej"], "tags": "szemhéj healed barna árnyékolás" },
+  { "img": "/images/works/inga-szemoldok-friss-gyogyult.jpg", "title": "Púderes szemöldök – friss és gyógyult", "artist": "inga", "cats": ["szemoldok"], "tags": "fresh healed fluffy brows" },
+  { "img": "/images/works/ingart-ajak-elotte-utana.jpg", "title": "Ajaktetoválás – előtte és utána", "artist": "ingart", "cats": ["ajak"], "tags": "száj szájtetoválás before after" },
+  { "img": "/images/works/niki-szemoldok-ajak.jpg", "title": "Szemöldök és ajak", "artist": "niki", "cats": ["szemoldok", "ajak"], "tags": "púderes természetes" },
+  { "img": "/images/works/inga-szemoldok-gyogyult.jpg", "title": "Gyógyult púderes szemöldök", "artist": "inga", "cats": ["szemoldok"], "tags": "healed fluffy brows szeplős bőr" },
+  { "img": "/images/works/inga-ajak-keszites.jpg", "title": "Ajaktetoválás készítés közben", "artist": "inga", "cats": ["ajak"], "tags": "száj folyamat" },
+  { "img": "/images/works/ingart-szemoldok-ajak-elotte-utana.jpg", "title": "Szemöldök és ajak – előtte és utána", "artist": "ingart", "cats": ["szemoldok", "ajak"], "tags": "before after teljes arc" },
+  { "img": "/images/works/ingart-szemoldok-ajak-1.jpg", "title": "Szemöldök- és ajaktetoválás", "artist": "ingart", "cats": ["szemoldok", "ajak"], "tags": "sminkelt hatás" },
+  { "img": "/images/works/ingart-szemoldok-ajak-2.jpg", "title": "Szemöldök és ajak egy kezelésben", "artist": "ingart", "cats": ["szemoldok", "ajak"], "tags": "before after teljes arc" },
+  { "img": "/images/works/ingart-szemoldok-ajak-3.jpg", "title": "Sminkelt hatású szemöldök és ajak", "artist": "ingart", "cats": ["szemoldok", "ajak"], "tags": "hangsúlyos" }
+]

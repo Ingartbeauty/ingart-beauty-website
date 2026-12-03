@@ -1,0 +1,22 @@
+---
+layout: base.njk
+permalink: "/impresszum/"
+metaTitle: "Impresszum | INGART Beauty"
+metaDesc: "Az INGART Beauty weboldal üzemeltetőjének adatai."
+noindex: true
+---
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid"><div><p class="eyebrow">Jogi információk</p><h1>Impresszum</h1></div></div>
+    </section>
+    <section class="section">
+      <div class="container prose">
+        <h2>A weboldal üzemeltetője</h2>
+        <table>
+          <tr><th>Cégnév</th><td>{{ site.legalName }}</td></tr>
+          <tr><th>Székhely / szalon</th><td>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}</td></tr>
+          <tr><th>Telefon</th><td>{{ site.phoneDisplay }}</td></tr>
+          <tr><th>E-mail</th><td>{{ site.email }}</td></tr>
+        </table>
+        <p>A cégjegyzékszám, az adószám és a tárhelyszolgáltató adatai feltöltés alatt állnak.</p>
+      </div>
+    </section>

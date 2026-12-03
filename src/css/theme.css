@@ -46,7 +46,7 @@
 }
 
 /* CHAMPAGNE (light island) */
-.laser, .testimonials {
+.laser, .team, .testimonials {
   --s-bg: var(--champagne);
   --s-fg: var(--ink);
   --s-head: var(--black);
@@ -65,7 +65,7 @@
 }
 
 /* IVORY (light base) – also the page itself and the header */
-body, .header, .about, .pmu, .salon, .results, .team, .gallery, .faq {
+body, .header, .about, .pmu, .salon, .results, .gallery, .faq {
   --s-bg: var(--ivory);
   --s-fg: var(--ink);
   --s-head: var(--black);

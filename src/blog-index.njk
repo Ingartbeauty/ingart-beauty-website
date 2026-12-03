@@ -1,0 +1,40 @@
+---
+layout: base.njk
+permalink: "/blog/"
+metaTitle: "Blog – sminktetoválás, bőrápolás, trendek | INGART Beauty"
+metaDesc: "Hasznos cikkek a sminktetoválásról, a gyógyulásról, az arckezelésekről és a legújabb szépségtrendekről az INGART Beauty budapesti szalonjától."
+crumbs:
+  - { label: "Blog", url: "/blog/" }
+---
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Blog</span></nav>
+          <p class="eyebrow">INGART Blog</p>
+          <h1>Sminktetoválás, bőrápolás, <em>trendek</em></h1>
+          <p class="page-hero__lead">Hetente új cikk arról, amit a vendégeink a leggyakrabban kérdeznek: technikák, gyógyulás, árak mögötti különbségek és a nemzetközi trendek.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        {%- if collections.posts.length %}
+        <div class="posts">
+          {%- for p in collections.posts %}
+          <a class="post-card{% if loop.first %} post-card--lead{% endif %} reveal" href="{{ p.url }}">
+            <div class="post-card__img"><img src="{{ p.data.image }}" alt="{{ p.data.imageAlt or p.data.title }}"{% if not loop.first %} loading="lazy"{% endif %}></div>
+            <div>
+              <p class="post-card__meta">{{ p.data.category }} · {{ p.date | huDate }}{% if p.data.draft %}<span class="draft-flag">Piszkozat</span>{% endif %}</p>
+              <h2>{{ p.data.title }}</h2>
+              <p>{{ p.data.description }}</p>
+              <span class="link-arrow">Elolvasom</span>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+        {%- else %}
+        <div class="works-empty"><h3>Az első cikk hamarosan érkezik</h3><p>Addig is nézd meg a munkáinkat.</p><a class="btn btn--outline" href="/munkaink/">Munkáink</a></div>
+        {%- endif %}
+      </div>
+    </section>

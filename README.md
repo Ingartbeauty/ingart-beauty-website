@@ -1,52 +1,61 @@
-# INGART Beauty – PMU & Aesthetics · website
+# INGART Beauty – PMU & Aesthetics · weboldal
 
-Static site (plain HTML / CSS / JS, no build step). Hosted on GitHub + Netlify.
+Többoldalas statikus weboldal [Eleventy](https://www.11ty.dev/) sablonrendszerrel. GitHub + Netlify.
 
-## Structure
+## Felépítés
 
 ```
-site/
-├── index.html        # one-page site, Hungarian (EN planned)
-├── css/style.css     # design system + layout
-├── css/theme.css     # final "Mokka" colour weighting per section
-├── CLAUDE.md         # editing guide for Claude / the owner
-├── 404.html
-├── js/main.js        # nav, reveal animations, counters, FAQ
-├── images/           # photos (currently Instagram-resolution previews)
-├── netlify.toml      # publish dir + cache headers
-└── README.md
+├── src/                     forrás (ezt szerkesztjük)
+│   ├── _data/               tartalom és beállítások
+│   │   ├── site.js          cím, telefon, nyitvatartás, linkek
+│   │   ├── services.js      12 szolgáltatás-aloldal szövege, ára, GYIK-je
+│   │   ├── team.js          csapattagok
+│   │   ├── works.json       Munkáink képei
+│   │   ├── nav.json         menü
+│   │   └── eleventyComputed.js   strukturált adatok (schema.org)
+│   ├── _includes/           közös keret (fejléc, lábléc), blogsablon
+│   ├── blog/                blogcikkek (.md)
+│   ├── css/  js/  images/
+│   ├── index.njk            kezdőlap
+│   ├── services.njk         szolgáltatás-aloldal sablon
+│   ├── team.njk, csapat.njk csapat
+│   ├── munkaink.njk         szűrhető portfólió
+│   └── sitemap.njk, robots.njk, feed.njk
+├── docs/
+│   ├── blog-iro.md          a heti AI-blogíró teljes folyamata
+│   ├── blog-temak.md        témasor és kulcsszóterv
+│   └── google-cegprofil-es-search-console.md
+├── CLAUDE.md                szerkesztési útmutató (Claude-nak és a tulajdonosnak)
+├── eleventy.config.js
+├── netlify.toml             build: npm run build → _site
+└── package.json
 ```
 
-## Brand
-
-| Token      | Hex       | Use                               |
-|------------|-----------|-----------------------------------|
-| Black      | `#171717` | text, dark sections, buttons      |
-| Champagne  | `#E8DED1` | alternating section background    |
-| Ivory      | `#F7F4EF` | page background                   |
-| Soft Gold  | `#B39A7A` | accents, eyebrow lines, script    |
-
-Fonts (Google Fonts): Cormorant Garamond (headings), Jost (body), Pinyon Script (accents).
-
-## Deploy
-
-1. Push this folder (or the whole repo with `site/` as publish directory) to GitHub.
-2. In Netlify: *Add new site → Import from Git*, pick the repo.
-   - Build command: *(empty)*
-   - Publish directory: `site` (or `.` if the repo root is this folder)
-3. Add the custom domain in Netlify → Domain settings.
-
-Local preview:
+## Parancsok
 
 ```bash
-cd site && python3 -m http.server 8080
+npm install      # egyszer
+npm start        # helyi előnézet: http://localhost:8765
+npm run build    # kész oldal a _site mappába
 ```
 
-## Open items (content)
+## Közzététel
 
-- High-resolution photos (hero, founder, team portraits, before/after) – current images are 640px Instagram previews.
-- Team: copy brief lists Niki + Zsuzsi, concept brief lists Niki + Noémi, Fresha shows Noémi + Nikolett. All three are on the page as placeholders; confirm final roster + portraits.
-- Stats: concept brief says 4000+ treatments, copy brief says 3000+. Page uses 4000+.
-- Before/after: brief asks for the top-3 works by filename; page uses three Instagram posts as placeholders.
-- English version, GDPR / Adatkezelési tájékoztató page, Impresszum.
-- Google reviews widget (currently Fresha 5.0 / 78 reviews is shown statically).
+A Netlify a `main` ágra érkező minden push után lefuttatja az `npm run build` parancsot, és a `_site` mappát teszi ki. Pull requesthez előnézeti linket készít; a blog piszkozatai (`draft: true`) csak ott látszanak.
+
+## SEO
+
+- Szolgáltatásonként külön aloldal, kulcsszavas címmel (pl. `/szemoldoktetovalas-budapest/`).
+- Oldalanként egyedi `<title>`, leírás, egyetlen H1, canonical cím.
+- Strukturált adatok: BeautySalon (cím, nyitvatartás, koordináták), Service, FAQPage, BreadcrumbList, Person, BlogPosting.
+- `sitemap.xml` és `robots.txt` automatikusan készül. A domain a Netlify `URL` környezeti változójából jön.
+
+## Nyitott tartalmi kérdések
+
+- Nagy felbontású fotók (a mostaniak Instagram- és Fresha-előnézetek).
+- Noémi saját munkái és szempillasűrítés-képek a Munkáink oldalra.
+- A „INGART stúdió” jelölésű hat munka szakemberének megnevezése.
+- Inga versenyeredményeinek megerősítése (a nagyköveti plakátjáról olvastuk le).
+- Árak megerősítése (a Fresha oldalról származnak, 2026. novemberi állapot).
+- Adatkezelési tájékoztató és az impresszum hiányzó adatai (cégjegyzékszám, adószám, tárhelyszolgáltató).
+- Angol nyelvű változat.

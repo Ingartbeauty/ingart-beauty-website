@@ -1,0 +1,79 @@
+---
+layout: base.njk
+---
+    {#- ===== Blogcikk sablon. A cikkek a src/blog mappában vannak, .md fájlként. ===== -#}
+    <article>
+      <header class="page-hero page-hero--plain surface-mocha">
+        <div class="container page-hero__grid">
+          <div class="post-head">
+            <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><a href="/blog/">Blog</a><span aria-hidden="true">/</span><span>{{ category or "Cikk" }}</span></nav>
+            <p class="eyebrow">{{ category or "INGART Blog" }}{% if draft %}<span class="draft-flag">Piszkozat</span>{% endif %}</p>
+            <h1>{{ title }}</h1>
+            <p class="page-hero__lead">{{ description }}</p>
+            <p class="post-meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | huDate }}</time><span>{{ content | readingTime }} perc olvasás</span><span>INGART Beauty</span></p>
+          </div>
+        </div>
+      </header>
+      {%- if image %}
+      <figure class="post-cover"><img src="{{ image }}" alt="{{ imageAlt or title }}"></figure>
+      {%- endif %}
+
+      <section class="section">
+        <div class="container post-body">
+          <div class="prose">
+{{ content | safe }}
+            {%- if sources and sources.length %}
+            <div class="post-sources">
+              <h2>Források</h2>
+              <ul>
+                {%- for s in sources %}
+                <li><a href="{{ s.url }}" target="_blank" rel="noopener nofollow">{{ s.title }}</a></li>
+                {%- endfor %}
+              </ul>
+            </div>
+            {%- endif %}
+          </div>
+          <aside class="aside-card">
+            <h2>Kérdésed van?</h2>
+            <p style="font-size:15px;color:var(--muted)">Az első alkalommal közösen megtervezzük a formát és a színt. Csak akkor kezdünk, ha minden részlet tetszik.</p>
+            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+            {%- if relatedService %}
+            {%- set rs = services | bySlugs([relatedService]) | first %}
+            {%- if rs %}<p class="aside-card__note">Kapcsolódó kezelés: <a href="/{{ rs.slug }}/" style="border-bottom:1px solid var(--gold)">{{ rs.navLabel }}</a></p>{% endif %}
+            {%- endif %}
+          </aside>
+        </div>
+      </section>
+    </article>
+
+    {%- set others = [] %}
+    {%- for p in collections.posts %}{% if p.url != page.url and others.length < 3 %}{% set others = (others.push(p), others) %}{% endif %}{% endfor %}
+    {%- if others.length %}
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal"><p class="eyebrow">Blog</p><h2 class="h2">További <em>cikkek</em></h2></div>
+        <div class="posts">
+          {%- for p in others %}
+          <a class="post-card reveal" href="{{ p.url }}">
+            <div class="post-card__img"><img src="{{ p.data.image }}" alt="{{ p.data.imageAlt or p.data.title }}" loading="lazy"></div>
+            <p class="post-card__meta">{{ p.data.category }} · {{ p.date | huDate }}</p>
+            <h3>{{ p.data.title }}</h3>
+            <p>{{ p.data.description }}</p>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Időpontfoglalás</p>
+        <h2 class="h2">Tervezzük meg <em>együtt</em></h2>
+        <p>Foglalj időpontot online, azonnali visszaigazolással.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          <a class="btn btn--outline" href="/munkaink/">Munkáink</a>
+        </div>
+      </div>
+    </section>

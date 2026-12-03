@@ -1,0 +1,111 @@
+---
+layout: base.njk
+permalink: "/munkaink/"
+metaTitle: "Munkáink – sminktetoválás előtte-utána képek | INGART Beauty"
+metaDesc: "Szemöldök-, ajak- és szemhéjtetoválás, szempillasűrítés: Inga, Niki és Noémi munkái egy helyen. Szűrj szakember vagy terület szerint, keress a képek között."
+crumbs:
+  - { label: "Munkáink", url: "/munkaink/" }
+scripts:
+  - /js/works.js
+---
+    {#- ===== Munkáink. Új kép hozzáadása: src/_data/works.json (kép az images/works mappába). ===== -#}
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Munkáink</span></nav>
+          <p class="eyebrow">Portfólió</p>
+          <h1>Munkáink – <em>friss és gyógyult eredmények</em></h1>
+          <p class="page-hero__lead">Inga, Niki és Noémi sminktetoválásai egy helyen. Szűrj szakember vagy terület szerint, vagy keress rá arra, ami érdekel.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="works-bar" id="works-bar">
+          <div class="works-bar__row" role="group" aria-label="Szűrés szakember szerint">
+            <span class="works-bar__label">Szakember</span>
+            <button class="chip is-active" type="button" data-group="szakember" data-value="">Mindenki</button>
+            {%- for a in worksMeta.artists %}
+            <button class="chip" type="button" data-group="szakember" data-value="{{ a.key }}">{{ a.label }}</button>
+            {%- endfor %}
+          </div>
+          <div class="works-bar__row" role="group" aria-label="Szűrés terület szerint">
+            <span class="works-bar__label">Terület</span>
+            <button class="chip is-active" type="button" data-group="terulet" data-value="">Összes</button>
+            {%- for c in worksMeta.cats %}
+            <button class="chip" type="button" data-group="terulet" data-value="{{ c.key }}">{{ c.label }}</button>
+            {%- endfor %}
+          </div>
+          <div class="works-bar__row">
+            <span class="works-bar__label">Keresés</span>
+            <label class="works-search">
+              <span class="sr-only" style="position:absolute;left:-9999px">Keresés a munkák között</span>
+              <input type="search" id="works-q" placeholder="pl. púderes, gyógyult, előtte-utána" autocomplete="off">
+            </label>
+            <span class="works-count" id="works-count" aria-live="polite"></span>
+          </div>
+        </div>
+
+        <div class="works-grid" id="works-grid">
+          {%- for w in works %}
+          <figure class="work" tabindex="0"
+                  data-artist="{{ w.artist }}"
+                  data-cats="{{ w.cats | join(' ') }}"
+                  data-text="{{ w.title | lower }} {{ w.tags | lower }} {{ worksMeta.artistLabels[w.artist] | lower }} {% for c in w.cats %}{{ worksMeta.catLabels[c] | lower }} {% endfor %}"
+                  data-title="{{ w.title }}"
+                  data-meta="{{ worksMeta.artistLabels[w.artist] }} · {% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}">
+            <img src="{{ w.img }}" alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}, INGART Beauty Budapest" loading="lazy">
+            <figcaption>
+              <span class="work__title">{{ w.title }}</span>
+              <span class="work__meta">{{ worksMeta.artistLabels[w.artist] }} · {% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
+            </figcaption>
+          </figure>
+          {%- endfor %}
+          <div class="works-empty" id="works-empty" hidden>
+            <h3>Ehhez a szűréshez még nincs feltöltött kép</h3>
+            <p>A legfrissebb munkáinkat az Instagramon is megtalálod.</p>
+            <button class="btn btn--outline" type="button" id="works-reset">Minden munka mutatása</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Nagyított kép">
+      <button class="lightbox__close" type="button" aria-label="Bezárás">×</button>
+      <img src="" alt="">
+      <p></p>
+    </dialog>
+
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kezelések</p>
+          <h2 class="h2">Melyik <em>tetszett meg?</em></h2>
+        </div>
+        <div class="tiles">
+          {%- for c in services | bySlugs(["szemoldoktetovalas-budapest", "ajaktetovalas-budapest", "szemhejtetovalas-budapest", "szempillasurites-budapest"]) %}
+          <a class="tile reveal" href="/{{ c.slug }}/">
+            <div class="tile__body">
+              <span class="tile__label">{{ c.eyebrow }}</span>
+              <h3>{{ c.navLabel }}</h3>
+              <p>{{ c.lead | truncate(120) }}</p>
+              <span class="link-arrow">Részletek és árak</span>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Időpontfoglalás</p>
+        <h2 class="h2">A következő munkánk <em>lehetsz te</em></h2>
+        <p>Foglalj időpontot online, és az első alkalommal közösen megtervezzük a formát és a színt.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Még több munka az Instagramon</a>
+        </div>
+      </div>
+    </section>

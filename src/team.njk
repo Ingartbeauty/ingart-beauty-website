@@ -1,0 +1,132 @@
+---
+pagination:
+  data: team
+  size: 1
+  alias: member
+  addAllPagesToCollections: true
+permalink: "/csapat/{{ member.slug }}/"
+layout: base.njk
+ogType: profile
+---
+    {#- ===== Csapattag bemutatkozó oldala. A szöveg a src/_data/team.js fájlban van. ===== -#}
+    <section class="page-hero surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü">
+            <a href="/">Főoldal</a><span aria-hidden="true">/</span><a href="/csapat/">Csapatunk</a><span aria-hidden="true">/</span><span>{{ member.fullName }}</span>
+          </nav>
+          <p class="eyebrow">{{ member.tagline }}</p>
+          <h1>{{ member.fullName }} <em>– {{ member.role | lower }}</em></h1>
+          <p class="page-hero__lead">{{ member.short }}</p>
+          <ul class="member-hero__badges">
+            {%- for b in member.badges %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+          <div class="page-hero__actions">
+            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpont {{ member.name }} naptárába</a>
+            <a class="btn btn--outline" href="/munkaink/?szakember={{ member.works }}">{{ member.name }} munkái</a>
+          </div>
+        </div>
+        <div class="page-hero__media">
+          <div class="frame frame--arch"><img src="{{ member.photo }}" alt="{{ member.photoAlt }}" width="600" height="800"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-grid">
+        <div class="prose reveal">
+          <h2>Bemutatkozás</h2>
+{{ member.bio | safe }}
+          {%- if member.quote %}
+          <blockquote><p>„{{ member.quote.text }}”</p></blockquote>
+          <p><small>{{ member.quote.by }}</small></p>
+          {%- endif %}
+        </div>
+        <aside class="aside-card reveal">
+          <h2>{{ member.name }} kezelései</h2>
+          <dl>
+            {%- for s in services | bySlugs(member.services) %}
+            <div><dt><a href="/{{ s.slug }}/">{{ s.navLabel }}</a></dt><dd>→</dd></div>
+            {%- endfor %}
+          </dl>
+          <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+          <p class="aside-card__note">A foglalási oldalon a „Szakember” lépésnél választhatod ki {{ member.name }} nevét.</p>
+        </aside>
+      </div>
+    </section>
+
+    {%- if member.awards %}
+    <section class="section surface-dark">
+      <div class="container founder__grid">
+        <div class="founder__media reveal">
+          <div class="frame frame--tall frame--gold"><img src="{{ member.secondPhoto }}" alt="{{ member.secondPhotoAlt }}" loading="lazy"></div>
+        </div>
+        <div>
+          <p class="eyebrow reveal">Eredmények</p>
+          <h2 class="h2 reveal">{{ member.awardsTitle }}</h2>
+          <ul class="awards reveal" style="grid-template-columns:1fr">
+            {%- for a in member.awards %}<li>{{ a }}</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- set mine = works | where("artist", member.works) %}
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Munkáink</p>
+          <h2 class="h2">{{ member.name }} <em>munkái</em></h2>
+        </div>
+        {%- if mine.length %}
+        <div class="member-works">
+          {%- for w in mine | limit(8) %}
+          <figure class="work reveal">
+            <img src="{{ w.img }}" alt="{{ w.title }} – {{ member.fullName }}" loading="lazy">
+            <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %} · {% endif %}{% endfor %}</span></figcaption>
+          </figure>
+          {%- endfor %}
+        </div>
+        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/?szakember={{ member.works }}">{{ member.name }} összes munkája</a></p>
+        {%- else %}
+        <div class="works-empty reveal">
+          <h3>{{ member.name }} munkái hamarosan</h3>
+          <p>Addig is nézd meg a legfrissebb munkáinkat az Instagramon, vagy böngészd a stúdió többi munkáját.</p>
+          <a class="btn btn--outline" href="/munkaink/">Összes munkánk</a>
+        </div>
+        {%- endif %}
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Csapatunk</p>
+          <h2 class="h2">Ismerd meg <em>a többieket is</em></h2>
+        </div>
+        <div class="people">
+          {%- for m in team %}{% if m.slug != member.slug %}
+          <article class="person reveal">
+            <a class="person__photo frame frame--arch-sm" href="/csapat/{{ m.slug }}/"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
+            <h3><a href="/csapat/{{ m.slug }}/">{{ m.fullName }}</a></h3>
+            <p class="person__role">{{ m.role }}</p>
+            <p>{{ m.short }}</p>
+            <a class="link-arrow" href="/csapat/{{ m.slug }}/">Bemutatkozás</a>
+          </article>
+          {%- endif %}{% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Időpontfoglalás</p>
+        <h2 class="h2">Foglalj időpontot <em>{{ member.name }} naptárába</em></h2>
+        <p>Az online foglalásnál kiválaszthatod a kezelést és a szakembert, a visszaigazolás azonnal megérkezik.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          <a class="btn btn--outline" href="/kapcsolat/">Kapcsolat és térkép</a>
+        </div>
+      </div>
+    </section>

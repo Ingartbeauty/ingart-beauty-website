@@ -1,0 +1,69 @@
+---
+layout: base.njk
+permalink: "/csapat/"
+metaTitle: "Csapatunk – sminktetoválók, Budapest | INGART Beauty"
+metaDesc: "Ismerd meg az INGART Beauty csapatát: Szologhjan Inga sminktetováló mestert, Nikit és Noémit. Prémium szalon Budapest szívében, a VI. kerületben."
+crumbs:
+  - { label: "Csapatunk", url: "/csapat/" }
+---
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Csapatunk</span></nav>
+          <p class="eyebrow">Rólunk</p>
+          <h1>Több mint egy <em>szépségstúdió</em></h1>
+          <p class="page-hero__lead">Az INGART Beauty filozófiája egyszerű: a szépség nem átalakítás, hanem a természetes harmónia kiemelése. Hárman dolgozunk a szalonban, ugyanazzal a szemlélettel, Budapest szívében.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Csapatunk</p>
+          <h2 class="h2">Akik gondoskodnak <em>rólad</em></h2>
+        </div>
+        <div class="people">
+          {%- for m in team %}
+          <article class="person reveal">
+            <a class="person__photo frame frame--arch-sm" href="/csapat/{{ m.slug }}/"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
+            <h3><a href="/csapat/{{ m.slug }}/">{{ m.fullName }}</a></h3>
+            <p class="person__role">{{ m.role }}</p>
+            <p>{{ m.short }}</p>
+            <a class="link-arrow" href="/csapat/{{ m.slug }}/">Bemutatkozás és munkák</a>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="about section section--champagne">
+      <div class="container about__grid">
+        <div class="about__text reveal">
+          <p class="eyebrow">A szalon</p>
+          <h2 class="h2">Exkluzív tér <em>a VI. kerületben</em></h2>
+          <p>Az INGART Beautyban luxus, harmónia és természetes szépség vár. A szalon a Rózsa utca 64. alatt, Budapest szívében vár, modern, letisztult környezetben.</p>
+          <p>Minden kezelésünk személyre szabott, művészi precizitással megalkotott munka. Az arcod arányaihoz, a karakteredhez és a stílusodhoz igazodunk.</p>
+          <div class="about__values">
+            <div><span class="about__value-num">01</span><h3>Harmónia</h3><p>Az arc arányaihoz és karakteréhez igazított tervezés.</p></div>
+            <div><span class="about__value-num">02</span><h3>Elegancia</h3><p>Letisztult technikák, visszafogott és kifinomult eredmény.</p></div>
+            <div><span class="about__value-num">03</span><h3>Természetesség</h3><p>Mintha mindig is a tiéd lett volna, időtálló hatással.</p></div>
+          </div>
+        </div>
+        <div class="about__media reveal">
+          <div class="frame frame--tall"><img src="/images/salon-1.jpg" alt="Az INGART Beauty szalon fogadótere" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Időpontfoglalás</p>
+        <h2 class="h2">Találkozzunk <em>a szalonban</em></h2>
+        <p>Foglalj online, válaszd ki a kezelést és a szakembert, a visszaigazolás azonnal megérkezik.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          <a class="btn btn--outline" href="/munkaink/">Munkáink</a>
+        </div>
+      </div>
+    </section>

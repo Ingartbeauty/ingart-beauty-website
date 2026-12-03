@@ -1,0 +1,51 @@
+---
+layout: base.njk
+permalink: "/kapcsolat/"
+metaTitle: "Kapcsolat, időpontfoglalás – Budapest, Rózsa u. 64. | INGART"
+metaDesc: "INGART Beauty – 1064 Budapest, Rózsa utca 64. Telefon: +36 30 359 3332. Időpontfoglalás online a Fresha felületén, azonnali visszaigazolással."
+crumbs:
+  - { label: "Kapcsolat", url: "/kapcsolat/" }
+---
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Kapcsolat</span></nav>
+          <p class="eyebrow">Kapcsolat és foglalás</p>
+          <h1>Foglalj időpontot, <em>és szánj egy kis időt magadra</em></h1>
+          <p class="page-hero__lead">Az időpontfoglalás a Fresha felületén történik, azonnali visszaigazolással. Kérdésed van? Hívj minket, vagy írj Instagramon.</p>
+          <div class="page-hero__actions">
+            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás a Freshán</a>
+            <a class="btn btn--outline" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-page">
+        <div class="reveal">
+          <p class="eyebrow">Elérhetőségeink</p>
+          <h2 class="h2">INGART Beauty <em>a VI. kerületben</em></h2>
+          <dl class="contact__details">
+            <div><dt>Cím</dt><dd>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}<br><a class="link-arrow" href="{{ site.mapsLink }}" target="_blank" rel="noopener">Útvonaltervezés</a></dd></div>
+            <div><dt>Telefon</dt><dd><a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+            <div><dt>Nyitvatartás</dt><dd>Bejelentkezés alapján<br>Hétköznap 9:00–19:00</dd></div>
+            <div><dt>Instagram</dt><dd><a href="{{ site.instagram }}" target="_blank" rel="noopener">@ingart_beauty</a><br><a href="{{ site.instagramPmu }}" target="_blank" rel="noopener">@ingart_pmu</a></dd></div>
+            <div><dt>Cégnév</dt><dd>{{ site.legalName }}</dd></div>
+          </dl>
+        </div>
+        <div class="contact__map reveal">
+          <iframe title="INGART Beauty térkép" src="{{ site.mapsEmbed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="salon" aria-label="INGART Beauty szalon">
+      <div class="salon__grid">
+        <figure class="salon__item salon__item--wide reveal"><img src="/images/salon-2.jpg" alt="INGART Beauty – recepció és lépcső" loading="lazy"></figure>
+        <figure class="salon__item reveal"><img src="/images/salon-brand.jpg" alt="INGART Beauty – Budapest, Rózsa utca 64." loading="lazy"></figure>
+        <figure class="salon__item reveal"><img src="/images/salon-3.jpg" alt="INGART Beauty – kezelőszoba" loading="lazy"></figure>
+        <figure class="salon__item salon__item--wide reveal"><img src="/images/salon-1.jpg" alt="INGART Beauty – váró" loading="lazy"></figure>
+      </div>
+    </section>

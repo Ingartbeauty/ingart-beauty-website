@@ -1,0 +1,43 @@
+[
+  {
+    "label": "Permanent Makeup",
+    "url": "/sminktetovalas-budapest/",
+    "children": [
+      { "label": "Szemöldöktetoválás", "url": "/szemoldoktetovalas-budapest/" },
+      { "label": "Ajaktetoválás", "url": "/ajaktetovalas-budapest/" },
+      { "label": "Szemhéjtetoválás", "url": "/szemhejtetovalas-budapest/" },
+      { "label": "Szempillasűrítés", "url": "/szempillasurites-budapest/" }
+    ]
+  },
+  {
+    "label": "Aesthetic Treatments",
+    "url": "/arckezelesek-budapest/",
+    "children": [
+      { "label": "Koreai mikrotűs kezelések", "url": "/koreai-mikrotus-arckezeles-budapest/" },
+      { "label": "Green Peel", "url": "/green-peel-budapest/" },
+      { "label": "Szempilla lifting", "url": "/szempilla-lifting-budapest/" }
+    ]
+  },
+  {
+    "label": "Laser Removal",
+    "url": "/sminktetovalas-eltavolitas-budapest/",
+    "children": [
+      { "label": "Tetoválás-eltávolítás", "url": "/sminktetovalas-eltavolitas-budapest/" },
+      { "label": "Lézeres szőrtelenítés", "url": "/lezeres-szortelenites-budapest/" }
+    ]
+  },
+  { "label": "Academy", "url": "/ingart-academy/" },
+  { "label": "Munkáink", "url": "/munkaink/" },
+  {
+    "label": "Rólunk",
+    "url": "/csapat/",
+    "children": [
+      { "label": "Csapatunk", "url": "/csapat/" },
+      { "label": "Szologhjan Inga", "url": "/csapat/szologhjan-inga/" },
+      { "label": "Niki", "url": "/csapat/niki/" },
+      { "label": "Noémi", "url": "/csapat/noemi/" }
+    ]
+  },
+  { "label": "Blog", "url": "/blog/" },
+  { "label": "Kapcsolat", "url": "/kapcsolat/" }
+]

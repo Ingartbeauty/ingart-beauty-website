@@ -1,0 +1,15 @@
+{
+  "artists": [
+    { "key": "inga", "label": "Inga", "url": "/csapat/szologhjan-inga/" },
+    { "key": "niki", "label": "Niki", "url": "/csapat/niki/" },
+    { "key": "noemi", "label": "Noémi", "url": "/csapat/noemi/" }
+  ],
+  "artistLabels": { "inga": "Inga", "niki": "Niki", "noemi": "Noémi", "ingart": "INGART stúdió" },
+  "cats": [
+    { "key": "szemoldok", "label": "Szemöldök", "url": "/szemoldoktetovalas-budapest/" },
+    { "key": "ajak", "label": "Ajak", "url": "/ajaktetovalas-budapest/" },
+    { "key": "szemhej", "label": "Szemhéj", "url": "/szemhejtetovalas-budapest/" },
+    { "key": "szempillasurites", "label": "Szempillasűrítés", "url": "/szempillasurites-budapest/" }
+  ],
+  "catLabels": { "szemoldok": "Szemöldök", "ajak": "Ajak", "szemhej": "Szemhéj", "szempillasurites": "Szempillasűrítés" }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  {%- set pageTitle = (service.metaTitle if service) or (member.metaTitle if member) or metaTitle or title or site.name %}
+  {%- set pageDesc = (service.metaDesc if service) or (member.metaDesc if member) or metaDesc or description or site.description %}
+  {%- set canonical = site.url + page.url %}
+  {%- set shareImage = site.url + ((service.heroImage if service) or (member.photo if member) or image or site.ogImage) %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDesc }}">
+  <link rel="canonical" href="{{ canonical }}">
+  {% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
+  <meta property="og:locale" content="hu_HU">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
+  <meta property="og:site_name" content="{{ site.shortName }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDesc }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:image" content="{{ shareImage }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#2A221D">
+  <link rel="alternate" type="application/rss+xml" title="INGART Beauty blog" href="{{ site.url }}/blog/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/theme.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  {% include "schema.njk" %}
+</head>
+<body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span>{{ site.hours.text }}</span>
+      <span class="topbar__sep">|</span>
+      <span>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}</span>
+      <span class="topbar__sep">|</span>
+      <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+    </div>
+  </div>
+
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <div class="header__row">
+        <div class="lang" role="group" aria-label="Nyelv">
+          <span class="lang__btn is-active">HU</span>
+          <span class="lang__sep">/</span>
+          <span class="lang__btn" title="Hamarosan">EN</span>
+        </div>
+
+        <a href="/" class="logo" aria-label="INGART Beauty – főoldal">
+          <span class="logo__name">INGART</span>
+          <span class="logo__sub">Beauty · PMU &amp; Aesthetics</span>
+        </a>
+
+        <div class="header__right">
+          <a class="btn btn--solid header__cta" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+          <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Főmenü">
+        {%- for item in nav %}
+        <div class="nav__item{% if item.children %} has-sub{% endif %}">
+          <a class="nav__link" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {%- if item.children %}
+          <div class="nav__sub">
+            {%- for c in item.children %}
+            <a href="{{ c.url }}"{% if page.url == c.url %} aria-current="page"{% endif %}>{{ c.label }}</a>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+        {%- endfor %}
+        <a class="btn btn--solid nav__cta" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+{{ content | safe }}
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <span class="logo__name">INGART</span>
+        <span class="logo__sub">Beauty · PMU &amp; Aesthetics</span>
+        <p class="script script--footer">{{ site.slogan }}</p>
+        <p class="footer__addr">{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}<br>
+          <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
+      </div>
+      <nav class="footer__col" aria-label="Sminktetoválás">
+        <h2>Permanent Makeup</h2>
+        <a href="/sminktetovalas-budapest/">Sminktetoválás Budapest</a>
+        <a href="/szemoldoktetovalas-budapest/">Szemöldöktetoválás</a>
+        <a href="/ajaktetovalas-budapest/">Ajaktetoválás</a>
+        <a href="/szemhejtetovalas-budapest/">Szemhéjtetoválás</a>
+        <a href="/szempillasurites-budapest/">Szempillasűrítés</a>
+      </nav>
+      <nav class="footer__col" aria-label="Kezelések">
+        <h2>Kezelések</h2>
+        <a href="/koreai-mikrotus-arckezeles-budapest/">Koreai mikrotűs arckezelés</a>
+        <a href="/green-peel-budapest/">Green Peel</a>
+        <a href="/szempilla-lifting-budapest/">Szempilla lifting</a>
+        <a href="/sminktetovalas-eltavolitas-budapest/">Tetoválás-eltávolítás</a>
+        <a href="/lezeres-szortelenites-budapest/">Lézeres szőrtelenítés</a>
+      </nav>
+      <nav class="footer__col" aria-label="INGART">
+        <h2>INGART</h2>
+        <a href="/munkaink/">Munkáink</a>
+        <a href="/csapat/">Csapatunk</a>
+        <a href="/ingart-academy/">INGART Academy</a>
+        <a href="/blog/">Blog</a>
+        <a href="/kapcsolat/">Kapcsolat</a>
+        <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+    </div>
+    <div class="container footer__legal">
+      <p>© {{ site.year }} {{ site.legalName }} · Minden jog fenntartva.</p>
+      <p><a href="/adatkezeles/">Adatkezelési tájékoztató</a> · <a href="/impresszum/">Impresszum</a></p>
+    </div>
+  </footer>
+
+  <a class="sticky-cta" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+
+  <script src="/js/main.js"></script>
+  {% if scripts %}{% for s in scripts %}<script src="{{ s }}"></script>{% endfor %}{% endif %}
+</body>
+</html>

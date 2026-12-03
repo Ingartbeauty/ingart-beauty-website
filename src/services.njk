@@ -1,0 +1,206 @@
+---
+pagination:
+  data: services
+  size: 1
+  alias: service
+  addAllPagesToCollections: true
+permalink: "/{{ service.slug }}/"
+layout: base.njk
+---
+    {#- ===== Szolgáltatás-aloldal sablon. A szöveg a src/_data/services.js fájlban van. ===== -#}
+    <section class="page-hero surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü">
+            <a href="/">Főoldal</a>
+            {%- for c in service.crumbs %}
+            <span aria-hidden="true">/</span>
+            {%- if loop.last %}<span>{{ c.label }}</span>{% else %}<a href="{{ c.url }}">{{ c.label }}</a>{% endif %}
+            {%- endfor %}
+          </nav>
+          <p class="eyebrow">{{ service.eyebrow }}</p>
+          <h1>{{ service.h1 | safe }}</h1>
+          <p class="page-hero__lead">{{ service.lead }}</p>
+          <div class="page-hero__actions">
+            {%- if service.cta.mailto %}
+            <a class="btn btn--solid" href="mailto:{{ site.email }}?subject=INGART%20Academy%20jelentkez%C3%A9s">Jelentkezés e-mailben</a>
+            {%- else %}
+            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontot foglalok</a>
+            {%- endif %}
+            <a class="btn btn--outline" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          </div>
+          {%- if service.facts %}
+          <div class="page-hero__facts">
+            {%- for f in service.facts %}
+            <div><strong>{{ f.value }}</strong>{{ f.label }}</div>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+        <div class="page-hero__media">
+          <div class="frame frame--arch"><img src="{{ service.heroImage }}" alt="{{ service.heroAlt }}" width="600" height="800"></div>
+        </div>
+      </div>
+    </section>
+
+    {%- if service.children %}
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">{{ service.navLabel }}</p>
+          <h2 class="h2">{{ service.childrenTitle | safe }}</h2>
+        </div>
+        <div class="tiles{% if service.children.length == 3 %} tiles--3{% endif %}">
+          {%- for c in services | bySlugs(service.children) %}
+          <a class="tile reveal" href="/{{ c.slug }}/">
+            <div class="tile__img"><img src="{{ c.heroImage }}" alt="{{ c.heroAlt }}" loading="lazy"></div>
+            <div class="tile__body">
+              <span class="tile__label">{{ c.eyebrow }}</span>
+              <h3>{{ c.navLabel }}</h3>
+              <p>{{ c.lead | truncate(150) }}</p>
+              <span class="link-arrow">Részletek</span>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="section{% if service.children %} section--champagne{% endif %}">
+      <div class="container {% if service.aside %}content-grid{% endif %}">
+        <div class="prose reveal">
+{{ service.body | safe }}
+        </div>
+        {%- if service.aside %}
+        <aside class="aside-card reveal">
+          <h2>{{ service.aside.title }}</h2>
+          <dl>
+            {%- for r in service.aside.rows %}
+            <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
+            {%- endfor %}
+          </dl>
+          {%- if service.aside.mailto %}
+          <a class="btn btn--solid" href="mailto:{{ site.email }}?subject=INGART%20Academy%20jelentkez%C3%A9s">Jelentkezés e-mailben</a>
+          {%- else %}
+          <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+          {%- endif %}
+          <p class="aside-card__note">{{ service.aside.note }}</p>
+        </aside>
+        {%- endif %}
+      </div>
+    </section>
+
+    {%- if service.menu %}
+    <section class="section surface-dark">
+      <div class="container">
+        <div class="section-head section-head--left reveal">
+          <p class="eyebrow">{{ service.navLabel }}</p>
+          <h2 class="h2">{{ service.menuTitle }}</h2>
+        </div>
+        <dl class="menu-list reveal">
+          {%- for m in service.menu %}
+          <div>
+            <dt>{{ m.name }}</dt>
+            <dd>{{ m.text }}<span class="menu-list__for">{{ m.for }}</span></dd>
+          </div>
+          {%- endfor %}
+        </dl>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if service.steps %}
+    <section class="section surface-mocha">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">A folyamat</p>
+          <h2 class="h2">{{ service.stepsTitle | safe }}</h2>
+        </div>
+        <div class="steps">
+          {%- for s in service.steps %}
+          <div class="step reveal"><h3>{{ s.t }}</h3><p>{{ s.p }}</p></div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- set ws = works | where("cats", service.worksCat) | limit(4) if service.worksCat else [] %}
+    {%- if ws.length %}
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Munkáink</p>
+          <h2 class="h2">{{ worksMeta.catLabels[service.worksCat] }} <em>– valódi eredmények</em></h2>
+        </div>
+        <div class="member-works">
+          {%- for w in ws %}
+          <figure class="work reveal">
+            <img src="{{ w.img }}" alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}" loading="lazy">
+            <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{{ worksMeta.artistLabels[w.artist] }}</span></figcaption>
+          </figure>
+          {%- endfor %}
+        </div>
+        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/?terulet={{ service.worksCat }}">Még több {{ worksMeta.catLabels[service.worksCat] | lower }}munka</a></p>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="faq faq--page section" id="gyik">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">GYIK</p>
+          <h2 class="h2">Gyakori <em>kérdések</em></h2>
+        </div>
+        <div class="faq__list">
+          {%- for f in service.faq %}
+          <details class="faq__item reveal">
+            <summary>{{ f.q }}</summary>
+            <div class="faq__answer"><p>{{ f.a | safe }}</p></div>
+          </details>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    {%- set rel = services | bySlugs(service.related) %}
+    {%- if rel.length %}
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Kapcsolódó kezelések</p>
+          <h2 class="h2">Ez is <em>érdekelhet</em></h2>
+        </div>
+        <div class="tiles tiles--3">
+          {%- for c in rel %}
+          <a class="tile reveal" href="/{{ c.slug }}/">
+            <div class="tile__img"><img src="{{ c.heroImage }}" alt="{{ c.heroAlt }}" loading="lazy"></div>
+            <div class="tile__body">
+              <span class="tile__label">{{ c.eyebrow }}</span>
+              <h3>{{ c.navLabel }}</h3>
+              <p>{{ c.lead | truncate(130) }}</p>
+              <span class="link-arrow">Részletek</span>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Időpontfoglalás</p>
+        <h2 class="h2">{{ service.cta.title | safe }}</h2>
+        <p>{{ service.cta.text }}</p>
+        <div class="cta-band__actions">
+          {%- if service.cta.mailto %}
+          <a class="btn btn--gold" href="mailto:{{ site.email }}?subject=INGART%20Academy%20jelentkez%C3%A9s">Írok e-mailt</a>
+          {%- else %}
+          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          {%- endif %}
+          <a class="btn btn--outline" href="/kapcsolat/">Kapcsolat és térkép</a>
+        </div>
+      </div>
+    </section>
