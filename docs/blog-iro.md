@@ -1,6 +1,6 @@
 # INGART heti blogíró – működési leírás
 
-Ez a fájl a heti blogcikk elkészítésének teljes menete. A felhőben futó, ütemezett Claude-feladat minden héten ezt követi lépésről lépésre. Kézi futtatásnál ugyanez érvényes.
+Ez a fájl a heti blogcikk elkészítésének teljes menete. Az ütemezett Claude-feladat minden héten ezt követi lépésről lépésre. Kézi futtatásnál ugyanez érvényes.
 
 **Eredmény:** hetente egy új cikk a `src/blog/` mappában, piszkozatként (`draft: true`), külön ágon, pull requestben. A cikk a Netlify előnézeti linkjén elolvasható és szerkeszthető. Az éles oldalra csak a jóváhagyás (merge) után kerül ki.
 
@@ -124,8 +124,10 @@ Ellenőrzés:
 
 ---
 
-## Az ütemezett felhős feladat utasítása
+## Az ütemezett feladat
 
-> Te vagy az INGART Beauty heti blogírója. Klónozd a repót, olvasd el a `CLAUDE.md` és a `docs/blog-iro.md` fájlt, és hajtsd végre a leírt folyamatot az 1. lépéstől a 8.-ig. A 4., 5. és 6. lépést külön alügynökkel végezd, amely nem látja a te gondolatmenetedet. A cikk maradjon `draft: true`, és pull requestben add át. Ne mergelj, és a `main` ágra ne pusholj közvetlenül. Ha bármelyik lépés elakad (nincs megbízható forrás, a build hibás, a szerkesztő kétszer is újraírást kér), ne adj le gyenge cikket: nyiss egy issue-t a hiba leírásával, és állj meg.
+A blogírót egy ütemezett Claude-feladat futtatja a fejlesztő gépén („INGART heti blogcikk”), minden hétfőn reggel 7 óra körül. Csak akkor fut le, ha a Claude alkalmazás nyitva van; ha hétfőn zárva volt, a következő indításkor pótolja.
 
-Ütemezés: hetente egyszer, hétfő reggel. A cikk tervezett megjelenése az adott hét csütörtökje.
+A feladat a helyi repóban dolgozik, a fenti 1–8. lépést követi, a 4., 5. és 6. lépést külön alügynökkel végzi, és a cikket `draft: true` értékkel, pull requestben adja át. Soha nem mergel, és a `main` ágra nem pushol közvetlenül. Ha a munkakönyvtárban el nem mentett módosítás van, nem nyúl semmihez, hanem leáll és jelez.
+
+A cikk megjelenésének tervezett napja az adott hét csütörtökje.
