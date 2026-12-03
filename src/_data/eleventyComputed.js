@@ -40,7 +40,7 @@ module.exports = {
         },
       ],
       founder: { "@type": "Person", name: "Szologhjan Inga", url: site.url + "/munkaink/szologhjan-inga/" },
-      sameAs: [site.instagram, site.instagramPmu, site.booking],
+      sameAs: [site.instagram, site.instagramPmu, site.facebook, site.booking].filter(Boolean),
       potentialAction: {
         "@type": "ReserveAction",
         target: { "@type": "EntryPoint", urlTemplate: site.booking, inLanguage: "hu" },
