@@ -6,8 +6,8 @@ bodyClass: home
 ---
     <!-- ===== 01 HERO ===== -->
     <section class="hero">
-      <span class="watermark watermark--left" aria-hidden="true">HARMONY</span>
-      <span class="watermark watermark--right" aria-hidden="true">ELEGANCE</span>
+      <span class="watermark watermark--left" aria-hidden="true">HARMÓNIA</span>
+      <span class="watermark watermark--right" aria-hidden="true">ELEGANCIA</span>
       <div class="container hero__grid">
         <div class="hero__image reveal">
           <div class="frame frame--arch">
@@ -20,28 +20,62 @@ bodyClass: home
         </div>
 
         <div class="hero__content">
-          <p class="eyebrow reveal">PMU &amp; Aesthetics · Budapest</p>
-          <h1 class="hero__title reveal">
-            INGART <em>Beauty</em>
+          <p class="eyebrow reveal">Sminktetoválás és esztétika · Budapest</p>
+          <h1 class="hero__title hero__title--logo reveal">
+            <svg class="hero__logo" viewBox="0 0 660 560" role="img" aria-label="INGART by Inga Szologhjan – sminktetoválás és esztétika, Budapest">
+              <mask id="logo-mask"><image href="/images/logo-ingart-light.jpg" width="660" height="560"/></mask>
+              <rect width="660" height="560" fill="#F7F4EF" mask="url(#logo-mask)"/>
+            </svg>
             <span class="script">Where Art Meets Beauty</span>
           </h1>
-          <p class="hero__tagline reveal">Harmony. Elegance. Naturalness.</p>
+          <p class="hero__tagline reveal">{{ site.tagline }}</p>
           <p class="hero__lead reveal">
-            Az INGART Beauty – PMU &amp; Aesthetics: ahol az elegancia, a harmónia és a természetes szépség
+            INGART – PMU &amp; Aesthetics: ahol az elegancia, a harmónia és a természetes szépség
             időtálló formát ölt – hogy a kisugárzásod magabiztos, finom és megkérdőjelezhetetlen legyen.
           </p>
           <div class="hero__actions reveal">
-            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontot foglalok</a>
-            <a class="btn btn--outline" href="/munkaink/">Munkáink</a>
+            <a class="btn btn--solid" href="/kapcsolat/#foglalas">Időpontot foglalok</a>
+            <a class="btn btn--outline" href="/munkaink/szologhjan-inga/">Ismerd meg Ingát</a>
           </div>
           <ul class="hero__facts reveal">
-            <li><strong>5+ év</strong> szakmai tapasztalat</li>
-            <li><strong>4000+</strong> elvégzett kezelés</li>
-            <li><strong>100+</strong> képzett tanuló</li>
+            <li><strong>5 év</strong> tapasztalat</li>
+            <li><strong>EtalonMix</strong> nagykövet</li>
+            <li><strong>Nemzetközi</strong> oktató és előadó</li>
+            <li><strong>100+</strong> tanuló</li>
           </ul>
         </div>
       </div>
-      <a href="#about" class="scroll-hint" aria-label="Görgess lejjebb"><span>Scroll</span></a>
+      <a href="#inga" class="scroll-hint" aria-label="Görgess lejjebb"><span>Görgess</span></a>
+    </section>
+
+    <!-- ===== BEMUTATKOZÁS – INGA (közvetlenül a nyitó után) ===== -->
+    <section class="founder section section--dark" id="inga">
+      <div class="container founder__grid">
+        <a class="founder__media reveal" href="/munkaink/szologhjan-inga/" aria-label="Tudj meg többet Inga munkásságáról">
+          <div class="frame frame--tall frame--gold"><img src="/images/team/inga.jpg" alt="Szologhjan Inga – nemzetközi sminktetováló mester" loading="lazy"></div>
+          <span class="founder__media-hint">Tudj meg többet →</span>
+        </a>
+        <div class="founder__text">
+          <p class="eyebrow reveal">Bemutatkozás</p>
+          <h2 class="h2 reveal">Szologhjan <em>Inga</em><span class="script script--light">sminktetováló mester</span></h2>
+          <p class="founder__role reveal">International Permanent Makeup Master · Judge · Speaker · Educator</p>
+          <p class="reveal">
+            Üdvözöllek, Szologhjan Inga vagyok, nemzetközi sminktetováló mester, oktató és előadó, az INGART Beauty alapítója.
+            Szakmai alapjaimat Ázsiában szereztem, majd 2021-ben Magyarországon indítottam el sminktetováló karrieremet.
+          </p>
+          <p class="reveal">
+            Munkám során saját technikákat fejlesztettem ki, amelyekben a precizitás, a kifinomult esztétika és a természetes hatás találkozik.
+            Ma már nemzetközi zsűritagként, előadóként és oktatóként is jelen vagyok a szakma meghatározó eseményein.
+          </p>
+          <ul class="founder__badges reveal">
+            <li>Magyar bajnok – EtalonMix 2024, 2025</li>
+            <li>Grand Prix – WULOP Dubai</li>
+            <li>EtalonMix nagykövet</li>
+            <li>100+ tanuló</li>
+          </ul>
+          <p class="founder__more reveal"><a class="btn btn--gold" href="/munkaink/szologhjan-inga/">Tudj meg többet Inga munkásságáról</a></p>
+        </div>
+      </div>
     </section>
 
     <!-- ===== 02 ABOUT ===== -->
@@ -77,35 +111,6 @@ bodyClass: home
       </div>
     </section>
 
-    <!-- ===== 02b BEMUTATKOZÁS – INGA (közvetlenül a Rólunk alatt) ===== -->
-    <section class="founder section section--dark" id="founder">
-      <div class="container founder__grid">
-        <div class="founder__media reveal">
-          <div class="frame frame--tall frame--gold"><img src="/images/team/inga.jpg" alt="Szologhjan Inga – International Permanent Makeup Master" loading="lazy"></div>
-        </div>
-        <div class="founder__text">
-          <p class="eyebrow reveal">Bemutatkozás · Meet the Founder</p>
-          <h2 class="h2 reveal">Szologhjan <em>Inga</em><span class="script script--light">Master Artist</span></h2>
-          <p class="founder__role reveal">International Permanent Makeup Master · Trainer · Judge &amp; Speaker</p>
-          <p class="reveal">
-            Szologhjan Inga Magyarország egyik legismertebb és nemzetközileg is elismert sminktetováló mestere, akit kifinomult esztétikai érzéke,
-            precizitása és jellegzetes, elegáns stílusa tett meghatározó névvé a szakmában.
-          </p>
-          <p class="reveal">
-            Az INGART Beauty alapítójaként Budapest szívében exkluzív, modern és letisztult teret hozott létre, ahol a harmónia, a luxus és a magas szintű
-            szakmai kivitelezés találkozik. Nemzetközi versenyek díjazottja, zsűritagja és előadója, az INGART Academy oktatója.
-          </p>
-          <ul class="founder__badges reveal">
-            <li>4000+ kezelés</li>
-            <li>100+ tanuló</li>
-            <li>WULOP Dubai Grand Prize</li>
-            <li>Etalon Mix 1. hely</li>
-          </ul>
-          <p class="founder__more reveal"><a class="btn btn--gold" href="/munkaink/szologhjan-inga/">Inga bemutatkozása és munkái</a></p>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== 03 SERVICES – 4 PILLÉR ===== -->
     <section class="pillars section section--champagne" id="services">
       <div class="container">
@@ -117,29 +122,29 @@ bodyClass: home
           <a href="/sminktetovalas-budapest/" class="pillar reveal">
             <div class="pillar__img"><img src="/images/lips.jpg" alt="Ajaktetoválás – Shik Lips" loading="lazy"></div>
             <span class="pillar__num">01</span>
-            <h3>Permanent Makeup</h3>
+            <h3>Sminktetoválás</h3>
             <p>A természetes szépség művészete. Fluffy Brows, Shik Lips, Golden Eyeshadow, Baby Liner.</p>
             <span class="link-arrow">Részletek</span>
           </a>
           <a href="/arckezelesek-budapest/" class="pillar reveal">
             <div class="pillar__img"><img src="/images/salon-3.jpg" alt="Kezelőszoba – arckezelések" loading="lazy"></div>
             <span class="pillar__num">02</span>
-            <h3>Aesthetic Treatments</h3>
+            <h3>Arckezelések</h3>
             <p>High-tech bőrápolás: koreai mikrotűs kezelések, Green Peel, szempilla lifting.</p>
             <span class="link-arrow">Részletek</span>
           </a>
           <a href="/sminktetovalas-eltavolitas-budapest/" class="pillar reveal">
             <div class="pillar__img"><img src="/images/salon-2.jpg" alt="INGART Beauty recepció" loading="lazy"></div>
             <span class="pillar__num">03</span>
-            <h3>Laser Removal</h3>
-            <p>A múlt pigmentjei nélkül. Lézeres és enzimes tetoválás-eltávolítás, lézeres szőrtelenítés.</p>
+            <h3>Tetoválás-eltávolítás</h3>
+            <p>A múlt pigmentjei nélkül. Lézeres, enzimes és carbon tetoválás-eltávolítás.</p>
             <span class="link-arrow">Részletek</span>
           </a>
           <a href="/ingart-academy/" class="pillar reveal">
             <div class="pillar__img"><img src="/images/team/inga-worlds.jpg" alt="Szologhjan Inga a Worlds sminktetováló versenyen" loading="lazy"></div>
             <span class="pillar__num">04</span>
-            <h3>INGART Academy</h3>
-            <p>Tudás, tapasztalat, szakmai fejlődés. Masterclassok gyakorló sminktetoválóknak.</p>
+            <h3>Oktatás</h3>
+            <p>INGART Academy: masterclassok gyakorló sminktetoválóknak.</p>
             <span class="link-arrow">Részletek</span>
           </a>
         </div>
@@ -176,16 +181,6 @@ bodyClass: home
         <figure class="salon__item reveal"><img src="/images/salon-brand.jpg" alt="INGART Beauty – Budapest, Rózsa utca 64." loading="lazy"></figure>
         <figure class="salon__item reveal"><img src="/images/salon-3.jpg" alt="INGART Beauty – kezelőszoba" loading="lazy"></figure>
         <figure class="salon__item salon__item--wide reveal"><img src="/images/salon-1.jpg" alt="INGART Beauty – váró" loading="lazy"></figure>
-      </div>
-    </section>
-
-    <!-- ===== 04 STATS ===== -->
-    <section class="stats section--champagne">
-      <div class="container stats__grid">
-        <div class="stat reveal"><span class="stat__num" data-count="5">0</span><span class="stat__plus">+</span><p>év szakmai tapasztalat</p></div>
-        <div class="stat reveal"><span class="stat__num" data-count="4000">0</span><span class="stat__plus">+</span><p>sikeresen elvégzett kezelés</p></div>
-        <div class="stat reveal"><span class="stat__num" data-count="100">0</span><span class="stat__plus">+</span><p>sikeresen végzett tanuló</p></div>
-        <div class="stat reveal"><span class="stat__num">5.0</span><span class="stat__plus">★</span><p>értékelés · 78 vendégvélemény</p></div>
       </div>
     </section>
 
@@ -256,7 +251,7 @@ bodyClass: home
         <h2 class="h2">Foglalj időpontot, <em>és szánj egy kis időt magadra</em></h2>
         <p>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }} · <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a><br>{{ site.hours.text }}</p>
         <div class="cta-band__actions">
-          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás a Freshán</a>
+          <a class="btn btn--gold" href="/kapcsolat/#foglalas">Időpontfoglalás</a>
           <a class="btn btn--outline" href="/kapcsolat/">Kapcsolat és térkép</a>
         </div>
       </div>

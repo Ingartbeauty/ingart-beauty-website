@@ -15,17 +15,17 @@ const services = [
     group: "pmu",
     navLabel: "Sminktetoválás",
     serviceType: "Sminktetoválás (permanent makeup)",
-    eyebrow: "Permanent Makeup · Budapest VI. kerület",
+    eyebrow: "Sminktetoválás · Budapest VI. kerület",
     h1: "Sminktetoválás Budapesten – <em>a természetes szépség művészete</em>",
     metaTitle: "Sminktetoválás Budapest – természetes PMU | INGART Beauty",
     metaDesc:
       "Sminktetoválás Budapesten, a VI. kerületben: púderes szemöldök, ajak, szemhéj és szempillasűrítés személyre szabott tervezéssel. Foglalj időpontot online!",
     lead:
-      "Az INGART Beauty szalonban a sminktetoválás a harmóniáról, az eleganciáról és az egyediség kiemeléséről szól. Nem sablonokban gondolkodunk: minden arc más, ezért minden munka személyre szabott tervezéssel kezdődik.",
+      "Az INGART szalonban a sminktetoválás a harmóniáról, az eleganciáról és az egyediség kiemeléséről szól. Nem sablonokban gondolkodunk: minden arc más, ezért minden munka személyre szabott tervezéssel kezdődik.",
     heroImage: "/images/works/inga-szemoldok-fluffy-brows.jpg",
     heroAlt: "Púderes szemöldöktetoválás az INGART Beauty szalonban, Budapesten",
     facts: [
-      { value: "4000+", label: "elvégzett kezelés" },
+      { value: "5 év", label: "tapasztalat" },
       { value: "6–8 hét", label: "múlva korrekció" },
       { value: "1,5–2 év", label: "a frissítésig" },
     ],
@@ -37,13 +37,46 @@ const services = [
 <p>A szalont <a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> nemzetközi sminktetováló mester vezeti, aki versenybíróként és oktatóként is dolgozik. A csapat tagjai, <a href="/munkaink/niki/">Niki</a> és <a href="/munkaink/noemi/">Noémi</a>, az ő szemléletét és technikáit követik.</p>
 
 <h2>Mennyi ideig szép a sminktetoválás?</h2>
-<p>Az első kezelést 6–8 hét múlva korrekció követi. Ekkorra a bőr teljesen begyógyul, így látjuk, hol kell finomítani a formán vagy a színen. A korrekció az első kezelés része, nem külön szolgáltatás.</p>
-<p>A frissítés ettől eltér: ez egy későbbi, fenntartó alkalom, amelyet általában 1,5–2 éven belül ajánlunk, amikor a szín már halványodott. Hogy nálad mikor jön el ez az idő, az a bőrtípusodtól, az életmódodtól és a fényvédelemtől is függ.</p>
+<p>Az első kezelést 6–8 hét múlva korrekció követi. Ekkorra a bőr teljesen begyógyul, így látjuk, hol kell finomítani a formán vagy a színen. A korrekció ára 2 hónapon belül 10 000 Ft, 2 hónapon túl 25 000 Ft. A részleteket az <a href="/arlista/">árlistában</a> találod.</p>
+<p>A frissítés ettől eltér: ez egy későbbi, fenntartó alkalom, amelyet általában 1,5–2 éven belül ajánlunk, amikor a szín már halványodott. A 2 éven belüli frissítésre 25% kedvezményt adunk. Hogy nálad mikor jön el ez az idő, az a bőrtípusodtól, az életmódodtól és a fényvédelemtől is függ.</p>
 
 <h2>Mikor érdemes várni vele?</h2>
 <ul>
   <li><strong>Terhesség és szoptatás alatt</strong> nem vállalunk sminktetoválást. A hormonális változások a pigment megtapadását is befolyásolhatják, ezért a szoptatás befejezése után szebb és kiszámíthatóbb az eredmény.</li>
   <li><strong>Korábbi sminktetoválás esetén</strong> először látnunk kell a meglévő munkát. Küldj róla egy jól látható, smink nélküli fotót, és megmondjuk, javítható-e, vagy előbb <a href="/sminktetovalas-eltavolitas-budapest/">eltávolítás</a> szükséges.</li>
+</ul>
+
+<h2>Mire figyelj sminktetoválás előtt?</h2>
+<ul>
+  <li>A megelőző egy hétben ne napozz és ne szoláriumozz.</li>
+  <li>Ne menj hámlasztó vagy fehérítő kezelésre.</li>
+  <li>24 órával előtte ne fogyassz alkoholt.</li>
+  <li>A megelőző néhány órában nem ajánlott koffeintartalmú ital fogyasztása, valamint nyugtató vagy fájdalomcsillapító bevétele.</li>
+  <li>A megelőző 4 napban ne szedj C-vitamint.</li>
+</ul>
+<p>A területenkénti tudnivalókat a <a href="/szemoldoktetovalas-budapest/">szemöldök</a>, az <a href="/ajaktetovalas-budapest/">ajak</a> és a <a href="/szemhejtetovalas-budapest/">szemhéj</a> oldalán találod.</p>
+
+<h2>A gyógyulás napról napra</h2>
+<ol>
+  <li><strong>1. nap:</strong> a szemöldök vagy az ajak körülbelül 30%-kal sötétebbnek és erősebbnek tűnik a véglegesnél. A bőr a friss tetoválás alatt rózsaszín vagy piros, ettől a pigment is sötétebbnek látszik. Duzzanat és bőrpír is előfordulhat.</li>
+  <li><strong>2–5. nap:</strong> a terület varasodni kezd, viszkethet és húzódhat. A szemöldök sötétebbnek és vastagabbnak tűnhet.</li>
+  <li><strong>5–10. nap:</strong> a bőr elhalt sejtjei hámlani kezdenek, ez természetes folyamat. Ne kapargasd és ne piszkáld a területet, mert színvesztéshez vezethet.</li>
+  <li><strong>10–15. nap:</strong> ahogy a var magától leesik, úgy tűnhet, mintha nem lenne alatta tetoválás. Ne ijedj meg, várd ki, amíg a gyógyulás teljesen végbemegy.</li>
+  <li><strong>15–30. nap:</strong> a pigment a bőrben tovább oxidálódik, ezért a forma és a szín egyre jobban visszajön.</li>
+</ol>
+<p>A végleges színt körülbelül a 4–5. hét után látod.</p>
+
+<h2>Mit ne tegyél a kezelés után?</h2>
+<ul>
+  <li>Ne engedj közvetlen vizet a tetoválásra.</li>
+  <li>Ne menj szaunába, medencébe és gőzfürdőbe.</li>
+  <li>Ne menj szoláriumba, és kerüld az erős napsugárzást.</li>
+  <li>Ne használj arclemosót, szappant vagy krémet a tetováláson.</li>
+  <li>Az első 7 napban kerüld az izzadással járó tevékenységeket.</li>
+  <li>Ne használj rá vazelint vagy más kőolajtartalmú terméket.</li>
+  <li>2 hétig ne használj sminket a tetováláson.</li>
+  <li>30 napig ne használj hámlasztót, retinolt vagy AHA-savat a területen.</li>
+  <li>Ne menj arckezelésre, amíg a gyógyulás tart.</li>
 </ul>`,
     stepsTitle: "Így készül a <em>sminktetoválásod</em>",
     steps: [
@@ -88,7 +121,7 @@ const services = [
     parent: PMU,
     navLabel: "Szemöldöktetoválás",
     serviceType: "Púderes szemöldöktetoválás",
-    eyebrow: "Fluffy Brows · Permanent Makeup",
+    eyebrow: "Fluffy Brows · Sminktetoválás",
     h1: "Púderes szemöldöktetoválás Budapesten – <em>Fluffy Brows</em>",
     metaTitle: "Szemöldöktetoválás Budapest – púderes Fluffy Brows | INGART",
     metaDesc:
@@ -98,26 +131,30 @@ const services = [
     heroImage: "/images/works/inga-szemoldok-gyogyult.jpg",
     heroAlt: "Gyógyult púderes szemöldöktetoválás, Fluffy Brows technika",
     facts: [
-      { value: "2 óra 15 perc", label: "a kezelés ideje" },
+      { value: "1,5–2,5 óra", label: "a kezelés ideje" },
       { value: "4–5 hét", label: "teljes gyógyulás" },
-      { value: "115 000 Ft-tól", label: "indul az ára" },
+      { value: "115 000 Ft-tól", label: "szakembertől függően" },
     ],
     priceFromHuf: 115000,
     aside: {
       title: "Szemöldöktetoválás",
       rows: [
         ["Technika", "Púderes (Fluffy Brows)"],
-        ["Időtartam", "kb. 2 óra 15 perc"],
-        ["Ár", "115 000 Ft-tól"],
+        ["Ár – Inga", "155 000 Ft"],
+        ["Ár – Niki, Noémi", "115 000 Ft"],
+        ["Időtartam – Inga", "kb. 1,5 óra"],
+        ["Időtartam – Niki, Noémi", "kb. 2–2,5 óra"],
         ["Korrekció", "10 000 Ft"],
         ["Frissítés", "1,5–2 éven belül"],
       ],
-      note: "A korrekciós ár a nálunk készült tetoválásra, az elkészítéstől számított 2 hónapon belül érvényes. Az aktuális árakat a foglalási oldalon találod.",
+      note: "Ingához időpontot kizárólag telefonon vagy üzenetben lehet kérni, Nikihez és Noémihez online, a Freshán.",
     },
     worksCat: "szemoldok",
     body: `
 <h2>Mi az a púderes szemöldöktetoválás?</h2>
-<p>A púderes technika nem szálakat rajzol, hanem finom, satírozott árnyékot épít a szemöldökbe. Az eredmény olyan, mintha egy puha szemöldökpúderrel emelted volna ki a formát: lágy szélek, egyenletes tónus, éles kontúr nélkül. Minden szemöldökmunkánk ezzel a módszerrel készül.</p>
+<p>A púderes technika finom árnyékolással emeli ki a szemöldök formáját, optikailag dúsabbá teszi, és harmonikus keretet ad az arcnak.</p>
+<p>A végeredmény a teljesen természetes, visszafogott hatástól egészen a hangsúlyosabb, sminkeltebb megjelenésig alakítható, az egyéni igényekhez és az arc karakteréhez igazítva.</p>
+<p>Nagy előnye, hogy minden bőrtípuson alkalmazható, így széles körben kínál megoldást a különböző szemöldök- és bőradottságokhoz.</p>
 
 <h2>Kinek ajánljuk a Fluffy Brows technikát?</h2>
 <ul>
@@ -139,12 +176,24 @@ const services = [
 </ol>
 <p>A gyógyulás alatt ne áztasd a kezelt területet, és védd a külső hatásoktól, hogy a pigment szépen, egyenletesen tapadjon meg.</p>
 
-<h2>Ki készíti a szemöldöködet?</h2>
-<p><a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> a 2024-es magyar Etalon Mix bajnokságon első helyezést ért el Powder Brows kategóriában. <a href="/munkaink/niki/">Niki</a> kedvenc területe szintén a szemöldök, és ő is első helyezett lett Powder Brows kategóriában. Foglaláskor te választod ki, kihez szeretnél jönni.</p>`,
+<h2>Mire figyelj a szemöldöktetoválás előtt?</h2>
+<p>Ahhoz, hogy a bőröd megfelelő állapotban legyen, és a kezelés a lehető legszebb eredményt adja, kérlek, tartsd be az alábbi előkészületeket.</p>
+<ul>
+  <li><strong>Napozás és szolárium:</strong> a tetoválást megelőző 1 hétben kerüld a napozást és a szoláriumot. A nap által irritált vagy leégett bőr nem alkalmas a kezelésre.</li>
+  <li><strong>Hámlasztó és fehérítő kezelések:</strong> a tetoválás előtti időszakban ne vegyél részt hámlasztó vagy bőrfehérítő kozmetikai kezelésen, különösen a szemöldök környékén.</li>
+  <li><strong>Alkoholfogyasztás:</strong> a tetoválást megelőző 24 órában ne fogyassz alkoholt, mert fokozhatja a vérkeringést és a kezelés közbeni vérzékenységet.</li>
+  <li><strong>Koffeintartalmú italok:</strong> a kezelés előtti néhány órában lehetőleg kerüld a kávét, az energiaitalt és más koffeintartalmú italokat.</li>
+  <li><strong>Szemöldökformázás:</strong> a tetoválást megelőző 1–2 hétben ne fesd be és ne szedd ki a szemöldöködet. Így látjuk a természetes szőrnövekedést és a saját szemöldökformádat, ami segít a megfelelő forma megtervezésében.</li>
+</ul>
+<p><strong>Fontos:</strong> ha a szemöldök területén irritáció, seb vagy gyulladás található, kérlek, jelezd a kezelés előtt, mert ilyen esetben a tetoválást el kell halasztani.</p>
+
+<h2>Korrekció és frissítés</h2>
+<p>Az első kezelést korrekció követi, amelynek ára minden esetben <strong>10 000 Ft</strong>, ha 2 hónapon belül jössz vissza. 2 hónapon túl a korrekció <strong>25 000 Ft</strong>. A 2 éven belüli frissítésre 25% kedvezményt adunk. A teljes <a href="/arlista/">árlistát itt találod</a>.</p>
+`,
     faq: [
       {
         q: "Mennyi ideig tart a szemöldöktetoválás?",
-        a: "Az első alkalom körülbelül 2 óra 15 perc. Ebben benne van a közös tervezés és az előrajzolás is, a tetoválást csak a forma és a szín jóváhagyása után kezdjük el.",
+        a: "Ingánál a kezelés általában 1,5 óra, Nikinél és Noéminél 2–2,5 óra. Ebben benne van a közös tervezés és az előrajzolás is, a tetoválást csak a forma és a szín jóváhagyása után kezdjük el.",
       },
       {
         q: "Mikor látom a végleges színt?",
@@ -152,7 +201,7 @@ const services = [
       },
       {
         q: "Mennyibe kerül a korrekció?",
-        a: "A nálunk készült tetoválás korrekciója 10 000 Ft, ha az elkészítéstől számított 2 hónapon belül jössz vissza. A korrekción ellenőrizzük a pigment megtapadását, és ha kell, finomítunk a formán vagy a színen.",
+        a: "A korrekció minden esetben 10 000 Ft, ha 2 hónapon belül jössz vissza. 2 hónapon túl 25 000 Ft. A korrekción ellenőrizzük a pigment megtapadását, és ha kell, finomítunk a formán vagy a színen.",
       },
       {
         q: "Van már régi szemöldöktetoválásom. Lehet rá dolgozni?",
@@ -169,7 +218,7 @@ const services = [
     parent: PMU,
     navLabel: "Ajaktetoválás",
     serviceType: "Ajaktetoválás (szájtetoválás)",
-    eyebrow: "Shik Lips · Permanent Makeup",
+    eyebrow: "Shik Lips · Sminktetoválás",
     h1: "Ajaktetoválás Budapesten – <em>Shik Lips</em>",
     metaTitle: "Ajaktetoválás Budapest – természetes Shik Lips | INGART",
     metaDesc:
@@ -179,21 +228,23 @@ const services = [
     heroImage: "/images/works/inga-ajak-shik-lips.jpg",
     heroAlt: "Shik Lips ajaktetoválás frissen és gyógyultan",
     facts: [
-      { value: "2 óra 30 perc", label: "a kezelés ideje" },
+      { value: "1,5–2,5 óra", label: "a kezelés ideje" },
       { value: "2–3 hét", label: "alatt áll be a szín" },
-      { value: "120 000 Ft-tól", label: "indul az ára" },
+      { value: "120 000 Ft-tól", label: "szakembertől függően" },
     ],
     priceFromHuf: 120000,
     aside: {
       title: "Ajaktetoválás",
       rows: [
         ["Technika", "Akvarell vagy rúzsozott hatás"],
-        ["Időtartam", "kb. 2 óra 30 perc"],
-        ["Ár", "120 000 Ft-tól"],
+        ["Ár – Inga", "165 000 Ft"],
+        ["Ár – Niki, Noémi", "120 000 Ft"],
+        ["Időtartam – Inga", "kb. 1,5 óra"],
+        ["Időtartam – Niki, Noémi", "kb. 2–2,5 óra"],
         ["Korrekció", "10 000 Ft"],
         ["Hámlás", "4–5 nap"],
       ],
-      note: "A korrekciós ár a nálunk készült tetoválásra, az elkészítéstől számított 2 hónapon belül érvényes. Az aktuális árakat a foglalási oldalon találod.",
+      note: "Ingához időpontot kizárólag telefonon vagy üzenetben lehet kérni, Nikihez és Noémihez online, a Freshán.",
     },
     worksCat: "ajak",
     body: `
@@ -208,13 +259,29 @@ const services = [
 </ul>
 
 <h2>Mit tud korrigálni az ajaktetoválás?</h2>
-<p>Ha hiányzik a kontúr, halvány az ajak széle, vagy pigmentfolt töri meg a színt, a tetoválással gyengéden visszaépítjük a formát, és kiegyenlítjük a tónust. A szín és a forma kiválasztásánál az arcvonásaidat és a bőröd alaptónusát is figyelembe vesszük.</p>
+<p>Ha hiányzik a kontúr, halvány az ajak széle, aszimmetrikus az ajakforma, vagy pigmentfolt töri meg az egyenletes színt, az ajaktetoválással finoman korrigálhatjuk a formát, és kiegyenlíthetjük a tónust.</p>
+<p>A megfelelő technikával kisebb hegek, korábbi herpesz után visszamaradt hegek, valamint Fordyce-foltok optikai álcázására is lehetőség nyílhat.</p>
+<p>A szín és a forma kiválasztásánál mindig figyelembe vesszük az arcvonásaidat, az ajkaid adottságait és a bőröd alaptónusát, hogy harmonikus, természetes eredményt érjünk el.</p>
 
 <h2>Hogyan gyógyul az ajak?</h2>
 <p>Az ajak felszíne gyorsan gyógyul: a hámlás általában 4–5 nap alatt lezajlik. A szín ezután még változik, és 2–3 hét kell, mire teljesen beáll. Az első kezelést 6–8 hét múlva korrekció követi.</p>
 
-<h2>Ki készíti az ajaktetoválásodat?</h2>
-<p><a href="/munkaink/noemi/">Noémi</a> kifejezetten az ajaktetoválásra specializálódott. <a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> a WULOP dubaji versenyén Lipstick effect kategóriában harmadik helyezést ért el. Foglaláskor kiválaszthatod, kihez szeretnél jönni.</p>`,
+<h2>Ajaktetoválás előtti tudnivalók</h2>
+<p>Ahhoz, hogy a kezelés eredménye szép és egyenletes legyen, érdemes néhány dologra odafigyelni az ajaktetoválás előtt.</p>
+<ul>
+  <li><strong>Napozás és szolárium:</strong> a kezelés előtti egy hétben kerüld az erős napozást és a szoláriumot.</li>
+  <li><strong>Hámlasztás:</strong> a kezelés előtti napokban ne használj hámlasztó vagy bőrvilágosító készítményeket az ajkak területén.</li>
+  <li><strong>Alkoholfogyasztás:</strong> a kezelés előtti 24 órában ne fogyassz alkoholt.</li>
+  <li><strong>Koffein:</strong> lehetőleg néhány órával a kezelés előtt kerüld a kávé és az energiaital fogyasztását.</li>
+  <li><strong>Ajakápolás:</strong> már a kezelés előtti napokban is rendszeresen hidratáld az ajkaidat tápláló ajakápolóval, hogy a bőr megfelelő állapotban legyen.</li>
+  <li><strong>Érkezz smink nélkül:</strong> a kezelésre tiszta, rúzs- és sminkmentes ajkakkal érkezz.</li>
+  <li><strong>Herpeszre való hajlam esetén:</strong> ha korábban előfordult nálad ajakherpesz, mindenképpen jelezd a kezelés előtt. Az ajaktetoválás aktiválhatja a vírust, ezért megelőző vírusellenes kezelés javasolt lehet. Erre orvosi javaslatra Telviran (aciklovir) tabletta is alkalmazható. A megelőző kezelés szükségességéről, módjáról és időzítéséről mindenképpen kérd ki a kezelőorvosod véleményét.</li>
+</ul>
+<p><strong>Fontos:</strong> ha a kezelés időpontjában aktív herpesz, hólyag vagy seb található az ajkadon, a tetoválást a teljes gyógyulásig el kell halasztani.</p>
+
+<h2>Korrekció és frissítés</h2>
+<p>Az első kezelést korrekció követi, amelynek ára minden esetben <strong>10 000 Ft</strong>, ha 2 hónapon belül jössz vissza. 2 hónapon túl a korrekció <strong>25 000 Ft</strong>. A 2 éven belüli frissítésre 25% kedvezményt adunk. A teljes <a href="/arlista/">árlistát itt találod</a>.</p>
+`,
     faq: [
       {
         q: "Nagyobb lesz a szám az ajaktetoválástól?",
@@ -244,6 +311,8 @@ const services = [
     navLabel: "Szemhéjtetoválás",
     serviceType: "Szemhéjtetoválás",
     eyebrow: "Golden Eyeshadow · Baby Liner",
+    priceFromHuf: 145000,
+    bookingDirect: true,
     h1: "Szemhéjtetoválás Budapesten – <em>Golden Eyeshadow és Baby Liner</em>",
     metaTitle: "Szemhéjtetoválás Budapest – Golden Eyeshadow | INGART",
     metaDesc:
@@ -253,7 +322,7 @@ const services = [
     heroImage: "/images/works/inga-szemhej-golden-eyeshadow.jpg",
     heroAlt: "Golden Eyeshadow szemhéjtetoválás, barna átmenetes árnyékolás",
     facts: [
-      { value: "3 technika", label: "közül választhatsz" },
+      { value: "145 000 Ft", label: "a kezelés ára" },
       { value: "4–5 hét", label: "teljes gyógyulás" },
       { value: "6–8 hét", label: "múlva korrekció" },
     ],
@@ -263,9 +332,11 @@ const services = [
         ["Technikák", "Golden Eyeshadow, Baby Liner, tusvonal"],
         ["Gyógyulás", "4–5 hét"],
         ["Korrekció", "6–8 hét múlva"],
-        ["Ár", "a foglalási oldalon"],
+        ["Ár", "145 000 Ft"],
+        ["Időtartam", "kb. 1,5 óra"],
+        ["Szakember", "Szologhjan Inga"],
       ],
-      note: "A szemhéjtetoválás aktuális árát a foglalási oldalon találod.",
+      note: "A szemhéjtetoválást Inga készíti. Időpontot hozzá kizárólag telefonon vagy üzenetben lehet kérni.",
     },
     worksCat: "szemhej",
     body: `
@@ -283,8 +354,20 @@ const services = [
 <h2>Gyógyulás</h2>
 <p>A szemhéj teljes gyógyulása körülbelül 4–5 hét. Az első napokban a szín erősebb, ezt követi a hámlás, majd a pigment fokozatosan visszaerősödik. A gyógyulás alatt ne áztasd a területet, és óvd a külső hatásoktól. A korrekcióra 6–8 hét múlva kerül sor.</p>
 
-<h2>Díjnyertes technika</h2>
-<p><a href="/munkaink/szologhjan-inga/">Szologhjan Inga</a> a WULOP dubaji versenyén Eyeshadow kategóriában második helyezést ért el. A Golden Eyeshadow technikát az <a href="/ingart-academy/">INGART Academy</a> masterclassán gyakorló sminktetoválóknak is tanítja.</p>`,
+<h2>Mire figyelj a szemhéjtetoválás előtt?</h2>
+<p>Ahhoz, hogy a kezelés kényelmesen és problémamentesen történjen, kérlek, tartsd be az alábbi előkészületeket.</p>
+<ul>
+  <li><strong>Napozás és szolárium:</strong> a tetoválást megelőző 1 hétben kerüld a napozást és a szoláriumot. A leégett vagy irritált bőr nem alkalmas a kezelésre.</li>
+  <li><strong>Alkoholfogyasztás:</strong> a tetoválást megelőző 24 órában ne fogyassz alkoholt.</li>
+  <li><strong>Koffeintartalmú italok:</strong> a kezelés előtti néhány órában lehetőleg kerüld a kávét, az energiaitalt és más koffeintartalmú italokat.</li>
+  <li><strong>Műszempilla:</strong> a kezelés napján nem viselhetsz műszempillát. Kérlek, a kezelés előtt gondoskodj az eltávolításáról, mert akadályozza a precíz munkavégzést.</li>
+  <li><strong>Kontaktlencse:</strong> ha kontaktlencsét viselsz, a kezelés előtt ki kell venned. Hozz magaddal kontaktlencsetartó dobozt, és lehetőség szerint szemüveget is.</li>
+</ul>
+<p><strong>Fontos:</strong> ha a szem környékén irritáció, gyulladás vagy fertőzés található, kérlek, jelezd előre, mert ilyen esetben a kezelést el kell halasztani.</p>
+
+<h2>Korrekció és frissítés</h2>
+<p>Az első kezelést korrekció követi, amelynek ára minden esetben <strong>10 000 Ft</strong>, ha 2 hónapon belül jössz vissza. 2 hónapon túl a korrekció <strong>25 000 Ft</strong>. A 2 éven belüli frissítésre 25% kedvezményt adunk. A teljes <a href="/arlista/">árlistát itt találod</a>.</p>
+`,
     faq: [
       {
         q: "Mi a különbség a Golden Eyeshadow, a Baby Liner és a tusvonal között?",
@@ -309,30 +392,31 @@ const services = [
     parent: PMU,
     navLabel: "Szempillasűrítés",
     serviceType: "Szempillasűrítés (pillatő-tetoválás)",
-    eyebrow: "Szempillasűrítés · Permanent Makeup",
+    eyebrow: "Szempillasűrítés · Sminktetoválás",
     h1: "Szempillasűrítés Budapesten – <em>dúsabb hatású pillasor</em>",
     metaTitle: "Szempillasűrítés Budapest – tetovált pillatő | INGART",
     metaDesc:
-      "Szempillasűrítés Budapesten: finom pigmentálás a pillák tövénél, amely optikailag dúsítja a pillasort, látható tusvonal nélkül. 1 óra, 65 000 Ft.",
+      "Szempillasűrítés Budapesten: finom pigmentálás a pillák tövénél, amely optikailag dúsítja a pillasort, látható tusvonal nélkül. Ár: 65 000 Ft-tól.",
     lead:
       "Finom, természetes pigmentálás a szempillák tövénél, amely optikailag dúsabbá teszi a pillákat, és kiemeli a szemet. Tusvonal nem látszik, a szemed mégis nagyobbnak, nyitottabbnak és hangsúlyosabbnak hat.",
     heroImage: "/images/lash-2.jpg",
     heroAlt: "Közeli kép szemről és természetes hatású szempillákról",
     facts: [
-      { value: "1 óra", label: "a kezelés ideje" },
-      { value: "65 000 Ft", label: "a kezelés ára" },
+      { value: "1–1,5 óra", label: "a kezelés ideje" },
+      { value: "65 000 Ft-tól", label: "szakembertől függően" },
       { value: "4–5 hét", label: "teljes gyógyulás" },
     ],
     priceFromHuf: 65000,
     aside: {
       title: "Szempillasűrítés",
       rows: [
-        ["Időtartam", "kb. 1 óra"],
-        ["Ár", "65 000 Ft"],
+        ["Ár – Inga", "95 000 Ft"],
+        ["Ár – Niki, Noémi", "65 000 Ft"],
+        ["Időtartam", "kb. 1–1,5 óra"],
         ["Korrekció", "10 000 Ft"],
         ["Hatás", "természetes, vonal nélkül"],
       ],
-      note: "A korrekciós ár a nálunk készült tetoválásra, az elkészítéstől számított 2 hónapon belül érvényes.",
+      note: "Ingához időpontot kizárólag telefonon vagy üzenetben lehet kérni, Nikihez és Noémihez online, a Freshán.",
     },
     worksCat: "szempillasurites",
     body: `
@@ -352,7 +436,19 @@ const services = [
 <h2>Gyógyulás és korrekció</h2>
 <p>A szemhéj területe körülbelül 4–5 hét alatt gyógyul meg teljesen. Az első napokban a szín erősebb, a hámlás után pedig fokozatosan áll be a végleges árnyalat. A korrekción ellenőrizzük a pigment megtapadását, és szükség esetén finomítunk.</p>
 
-<p><a href="/munkaink/niki/">Niki</a> egyik kedvenc kezelése a szempillasűrítés, amelynél természetes, harmonikus eredményre törekszik.</p>`,
+<h2>Mire figyelj a szempillasűrítés előtt?</h2>
+<p>Ahhoz, hogy a kezelés kényelmesen és problémamentesen történjen, kérlek, tartsd be az alábbi előkészületeket.</p>
+<ul>
+  <li><strong>Napozás és szolárium:</strong> a tetoválást megelőző 1 hétben kerüld a napozást és a szoláriumot. A leégett vagy irritált bőr nem alkalmas a kezelésre.</li>
+  <li><strong>Alkoholfogyasztás:</strong> a tetoválást megelőző 24 órában ne fogyassz alkoholt.</li>
+  <li><strong>Koffeintartalmú italok:</strong> a kezelés előtti néhány órában lehetőleg kerüld a kávét, az energiaitalt és más koffeintartalmú italokat.</li>
+  <li><strong>Műszempilla:</strong> a kezelés napján nem viselhetsz műszempillát. Kérlek, a kezelés előtt gondoskodj az eltávolításáról, mert akadályozza a precíz munkavégzést.</li>
+  <li><strong>Kontaktlencse:</strong> ha kontaktlencsét viselsz, a kezelés előtt ki kell venned. Hozz magaddal kontaktlencsetartó dobozt, és lehetőség szerint szemüveget is.</li>
+</ul>
+<p><strong>Fontos:</strong> ha a szem környékén irritáció, gyulladás vagy fertőzés található, kérlek, jelezd előre, mert ilyen esetben a kezelést el kell halasztani.</p>
+
+<h2>Korrekció és frissítés</h2>
+<p>Az első kezelést korrekció követi, amelynek ára minden esetben <strong>10 000 Ft</strong>, ha 2 hónapon belül jössz vissza. 2 hónapon túl a korrekció <strong>25 000 Ft</strong>. A 2 éven belüli frissítésre 25% kedvezményt adunk. A teljes <a href="/arlista/">árlistát itt találod</a>.</p>`,
     faq: [
       {
         q: "Látszani fog, hogy tetoválás?",
@@ -360,7 +456,7 @@ const services = [
       },
       {
         q: "Mennyi ideig tart a kezelés?",
-        a: "A szempillasűrítés körülbelül 1 órát vesz igénybe.",
+        a: "A szempillasűrítés körülbelül 1–1,5 órát vesz igénybe.",
       },
       {
         q: "Miben más a szempillasűrítés, mint a tusvonal?",
@@ -377,7 +473,7 @@ const services = [
     group: "aesthetics",
     navLabel: "Arckezelések",
     serviceType: "Arckezelés",
-    eyebrow: "Aesthetic Treatments · Budapest VI. kerület",
+    eyebrow: "Arckezelések · Budapest VI. kerület",
     h1: "Arckezelések Budapesten – <em>high-tech bőrápolás, személyre szabva</em>",
     metaTitle: "Arckezelés Budapest – koreai és Green Peel | INGART",
     metaDesc:
@@ -420,7 +516,7 @@ const services = [
         a: "Az aktuális árakat és a szabad időpontokat a Fresha foglalási oldalunkon találod, ahol azonnal le is foglalhatod a kezelést.",
       },
     ],
-    related: ["sminktetovalas-budapest", "lezeres-szortelenites-budapest"],
+    related: ["sminktetovalas-budapest", "sminktetovalas-eltavolitas-budapest"],
     cta: { title: "Adj időt <em>a bőrödnek</em>", text: "Foglalj arckezelést online, azonnali visszaigazolással." },
   },
 
@@ -430,7 +526,7 @@ const services = [
     parent: AEST,
     navLabel: "Koreai mikrotűs kezelések",
     serviceType: "Koreai mikrotűs arckezelés",
-    eyebrow: "Korean High-Tech · Aesthetic Treatments",
+    eyebrow: "Koreai high-tech · Arckezelések",
     h1: "Koreai mikrotűs arckezelés Budapesten – <em>négy célzott kezelés</em>",
     metaTitle: "Koreai mikrotűs arckezelés Budapest | INGART Aesthetics",
     metaDesc:
@@ -468,8 +564,26 @@ const services = [
       },
     ],
     body: `
-<h2>Miért koreai technológia?</h2>
-<p>A koreai bőrápolás a megelőzésre és a bőr folyamatos, kíméletes támogatására épít. A mikrotűs kezeléseknél a hatóanyagok kiválasztása a lényeg: ugyanaz a technológia egészen más eredményt ad hialuronsavval, világosító szérummal vagy peptidekkel. Ezért nem egyetlen „mikrotűs kezelésünk” van, hanem négy, különböző célra.</p>
+<h2>Mi is az a koreai mikrotűs kezelés?</h2>
+<p>Prémium, kollagéntermelést serkentő bőrmegújító eljárás, amelynek alapja a mikrotűs technológia és a koreai high-tech hatóanyagok párosítása.</p>
+
+<h2>Hogyan működik?</h2>
+<ul>
+  <li>A kezelés során nagyon vékony, steril mikrotűk apró csatornákat hoznak létre a bőrben.</li>
+  <li>Ezek a mikroszúrások beindítják a szervezet öngyógyító folyamatait, és aktiválják a kollagén- és elasztintermelést.</li>
+  <li>A bőr feszesebb, rugalmasabb, élettel telibb lesz.</li>
+  <li>A mikrotűk által megnyitott „kapukon” keresztül a koncentrált koreai hatóanyagok (peptidek, növényi őssejtek, vitaminok, hialuronsav) mélyen bejutnak a bőrbe.</li>
+</ul>
+
+<h2>Milyen problémákra jó?</h2>
+<ul>
+  <li>Finom ráncok halványítása</li>
+  <li>A bőr feszesítése, a rugalmasság javítása</li>
+  <li>A pórusok méretének csökkentése</li>
+  <li>Pigmentfoltok, napkárosodás kezelése</li>
+  <li>Hegek (akné, műtéti, striák) enyhítése</li>
+  <li>Fakó, fáradt bőr újraélesztése</li>
+</ul>
 
 <h2>Hogyan választunk kezelést?</h2>
 <p>A kezelés előtt megnézzük a bőröd állapotát, és megbeszéljük, mi zavar leginkább. Ha több problémád is van, sorrendet állítunk fel: először a bőr komfortérzetét és egyensúlyát állítjuk helyre, utána jöhet a tónus és a feszesség.</p>
@@ -498,7 +612,7 @@ const services = [
     parent: AEST,
     navLabel: "Green Peel",
     serviceType: "Green Peel gyógynövényes peeling",
-    eyebrow: "Green Peel · Aesthetic Treatments",
+    eyebrow: "Green Peel · Arckezelések",
     h1: "Green Peel Budapesten – <em>gyógynövényes bőrmegújítás</em>",
     metaTitle: "Green Peel Budapest – gyógynövényes bőrmegújítás | INGART",
     metaDesc:
@@ -559,7 +673,7 @@ const services = [
     parent: AEST,
     navLabel: "Szempilla lifting",
     serviceType: "Szempilla lifting és szemöldöklaminálás",
-    eyebrow: "Lash Lifting · Brow Lamination",
+    eyebrow: "Szempilla lifting · Szemöldöklaminálás",
     h1: "Szempilla lifting Budapesten – <em>ívelt pillák műszempilla nélkül</em>",
     metaTitle: "Szempilla lifting Budapest – koreai lash lift | INGART",
     metaDesc:
@@ -640,7 +754,8 @@ const services = [
     group: "laser",
     navLabel: "Tetoválás-eltávolítás",
     serviceType: "Sminktetoválás-eltávolítás (lézeres és enzimes)",
-    eyebrow: "Laser Removal · Budapest VI. kerület",
+    eyebrow: "Tetoválás-eltávolítás · Budapest VI. kerület",
+    priceFromHuf: 25000,
     h1: "Sminktetoválás-eltávolítás Budapesten – <em>a múlt pigmentjei nélkül</em>",
     metaTitle: "Sminktetoválás-eltávolítás Budapest – lézer, enzim | INGART",
     metaDesc:
@@ -650,17 +765,17 @@ const services = [
     heroImage: "/images/eltavolitas-elotte-utana.jpg",
     heroAlt: "Lézeres sminktetoválás-eltávolítás szemöldökön: kezelés előtt és közvetlenül a kezelés után",
     facts: [
-      { value: "2 módszer", label: "lézeres és enzimes" },
+      { value: "25 000 Ft", label: "lézer, enzim, carbon" },
       { value: "Egyéni", label: "kezelésszám" },
       { value: "Fotó alapján", label: "előzetes felmérés" },
     ],
     aside: {
       title: "Eltávolítás",
       rows: [
-        ["Módszer", "Lézeres, enzimes vagy kombinált"],
+        ["Módszer", "Lézer, enzim, carbon"],
         ["Terület", "Szemöldök, ajak, szemhéj"],
         ["Kezelésszám", "egyéni"],
-        ["Ár", "a foglalási oldalon"],
+        ["Ár", "25 000 Ft"],
       ],
       note: "Foglalás előtt küldj egy jól látható fotót a tetoválásról, hogy a megfelelő módszert tudjuk javasolni.",
     },
@@ -691,8 +806,7 @@ const services = [
 
 <h2>Hány kezelés kell?</h2>
 <p>A kezelések száma minden esetben egyéni. Függ a tetoválás típusától, színétől és mélységétől, valamint attól, hogyan reagál a bőröd. Ezért kérünk előre fotót: így már a foglalás előtt reális képet tudunk adni arról, mire számíthatsz.</p>
-
-<p>Az eltávolító kezeléseket <a href="/munkaink/niki/">Niki</a> végzi.</p>`,
+`,
     faq: [
       {
         q: "Hány kezelés kell a sminktetoválás eltávolításához?",
@@ -711,69 +825,16 @@ const services = [
         a: "Igen. Küldj egy jól látható fotót a tetoválásról, és megmondjuk, melyik módszert javasoljuk, illetve hogy utána készíthető-e új sminktetoválás.",
       },
     ],
-    related: ["lezeres-szortelenites-budapest", "szemoldoktetovalas-budapest", "sminktetovalas-budapest"],
+    related: ["szemoldoktetovalas-budapest", "ajaktetovalas-budapest", "sminktetovalas-budapest"],
     cta: { title: "Kezdjük <em>tiszta lappal</em>", text: "Küldj fotót a régi tetoválásodról, vagy foglalj időpontot eltávolításra online." },
   },
 
-  {
-    slug: "lezeres-szortelenites-budapest",
-    group: "laser",
-    parent: { label: "Lézeres kezelések", url: "/sminktetovalas-eltavolitas-budapest/" },
-    navLabel: "Lézeres szőrtelenítés",
-    serviceType: "Lézeres szőrtelenítés",
-    eyebrow: "Laser · Budapest VI. kerület",
-    h1: "Lézeres szőrtelenítés Budapesten – <em>AI-technológiával</em>",
-    metaTitle: "Lézeres szőrtelenítés Budapest – AI-technológia | INGART",
-    metaDesc:
-      "Lézeres szőrtelenítés Budapesten, a VI. kerületben. AI-technológiás készülékünk egyedileg méri fel a bőr- és szőrtípust: személyre szabott, kíméletes kezelés.",
-    lead:
-      "Korszerű, tartós megoldás a nem kívánt szőrzet csökkentésére. A legújabb, AI-technológiával működő készülékünk minden vendégnél egyedileg méri fel a bőr- és szőrtípust.",
-    heroImage: "/images/salon-2.jpg",
-    heroAlt: "Az INGART Beauty szalon recepciója Budapesten",
-    facts: [
-      { value: "AI", label: "bőr- és szőrtípusfelmérés" },
-      { value: "Tartós", label: "szőrcsökkentés" },
-      { value: "Kíméletes", label: "személyre szabott kezelés" },
-    ],
-    body: `
-<h2>Hogyan működik a lézeres szőrtelenítés?</h2>
-<p>A kezelések során a szőrtüszőket célzottan kezeljük. A szőrzet alkalomról alkalomra elvékonyodik, a visszanövekedése pedig jelentősen csökken. A bőr simább, selymesebb tapintású lesz, és a benövő szőrszálak okozta kellemetlenség is megszűnik.</p>
-
-<h2>Mit ad hozzá az AI-technológia?</h2>
-<p>Nincs két egyforma bőr és szőrzet. A készülékünk ezért minden vendégnél külön felméri a bőr- és a szőrtípust, és ehhez igazítja a kezelést. Így a szőrtelenítés egyszerre hatékony és kíméletes, nem egy mindenkire ráhúzott beállítással dolgozunk.</p>
-
-<h2>Miért érdemes belevágni?</h2>
-<ul>
-  <li>Nincs többé szükség rendszeres borotválásra vagy gyantázásra.</li>
-  <li>Megszűnnek a benövő szőrszálak.</li>
-  <li>A modern technológiának köszönhetően a kezelés biztonságos, és hosszú távon is megbízható megoldást ad.</li>
-</ul>
-<p>A kezelések számát és ütemezését a felmérés után, személyre szabva beszéljük meg.</p>`,
-    faq: [
-      {
-        q: "Miben más az AI-technológiás lézeres szőrtelenítés?",
-        a: "A készülék minden vendégnél egyedileg méri fel a bőr- és szőrtípust, és ehhez igazítja a kezelést. Ezért a szőrtelenítés személyre szabott, hatékony és kíméletes.",
-      },
-      {
-        q: "Megszünteti a lézeres szőrtelenítés a benövő szőrszálakat?",
-        a: "Igen. A kezelések során a szőrzet elvékonyodik, a visszanövekedése csökken, így a benövő szőrszálak problémája megszűnik, a bőr pedig selymes tapintású lesz.",
-      },
-      {
-        q: "Hány alkalom szükséges?",
-        a: "A kezelések számát a bőr- és szőrtípus felmérése után, személyre szabva határozzuk meg.",
-      },
-    ],
-    related: ["sminktetovalas-eltavolitas-budapest", "arckezelesek-budapest"],
-    cta: { title: "Sima bőr, <em>borotva nélkül</em>", text: "Foglalj lézeres szőrtelenítést online, vagy kérdezz tőlünk telefonon." },
-  },
-
-  /* ============================ ACADEMY ============================ */
   {
     slug: "ingart-academy",
     group: "academy",
     navLabel: "INGART Academy",
     serviceType: "Sminktetováló továbbképzés",
-    eyebrow: "INGART Academy · Budapest",
+    eyebrow: "Oktatás · INGART Academy",
     h1: "INGART Academy – <em>sminktetováló továbbképzések Budapesten</em>",
     metaTitle: "Sminktetováló továbbképzés Budapest – INGART Academy",
     metaDesc:

@@ -22,6 +22,11 @@
   to = "/munkaink/noemi/"
   status = 301
 
+[[redirects]]
+  from = "/lezeres-szortelenites-budapest/"
+  to = "/sminktetovalas-eltavolitas-budapest/"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

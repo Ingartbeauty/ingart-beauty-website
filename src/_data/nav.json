@@ -1,16 +1,6 @@
 [
   {
-    "label": "Munkáink",
-    "url": "/munkaink/",
-    "children": [
-      { "label": "Szologhjan Inga", "url": "/munkaink/szologhjan-inga/" },
-      { "label": "Niki", "url": "/munkaink/niki/" },
-      { "label": "Noémi", "url": "/munkaink/noemi/" },
-      { "label": "Összes munka", "url": "/munkaink/osszes/" }
-    ]
-  },
-  {
-    "label": "Permanent Makeup",
+    "label": "Sminktetoválás",
     "url": "/sminktetovalas-budapest/",
     "children": [
       { "label": "Szemöldöktetoválás", "url": "/szemoldoktetovalas-budapest/" },
@@ -20,7 +10,7 @@
     ]
   },
   {
-    "label": "Aesthetic Treatments",
+    "label": "Arckezelések",
     "url": "/arckezelesek-budapest/",
     "children": [
       { "label": "Koreai mikrotűs kezelések", "url": "/koreai-mikrotus-arckezeles-budapest/" },
@@ -28,16 +18,27 @@
       { "label": "Szempilla lifting", "url": "/szempilla-lifting-budapest/" }
     ]
   },
+  { "label": "Eltávolítás", "url": "/sminktetovalas-eltavolitas-budapest/" },
+  { "label": "Árlista", "url": "/arlista/" },
   {
-    "label": "Laser Removal",
-    "url": "/sminktetovalas-eltavolitas-budapest/",
+    "label": "Munkáink",
+    "url": "/munkaink/",
     "children": [
-      { "label": "Tetoválás-eltávolítás", "url": "/sminktetovalas-eltavolitas-budapest/" },
-      { "label": "Lézeres szőrtelenítés", "url": "/lezeres-szortelenites-budapest/" }
+      { "label": "Szologhjan Inga", "url": "/munkaink/szologhjan-inga/" },
+      { "label": "Niki", "url": "/munkaink/niki/" },
+      { "label": "Noémi", "url": "/munkaink/noemi/" },
+      { "label": "Összes munka", "url": "/munkaink/osszes/" }
     ]
   },
-  { "label": "Academy", "url": "/ingart-academy/" },
-  { "label": "Rólunk", "url": "/csapat/" },
+  { "label": "Oktatás", "url": "/ingart-academy/" },
+  {
+    "label": "Rólunk",
+    "url": "/csapat/",
+    "children": [
+      { "label": "Az alapítóról", "url": "/munkaink/szologhjan-inga/" },
+      { "label": "A szalon és a csapat", "url": "/csapat/" }
+    ]
+  },
   { "label": "Blog", "url": "/blog/" },
   { "label": "Kapcsolat", "url": "/kapcsolat/" }
 ]

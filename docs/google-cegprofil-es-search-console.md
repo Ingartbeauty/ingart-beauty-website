@@ -16,22 +16,22 @@ A „sminktetoválás budapest” keresésnél a térképes hármas hozza a legt
 |---|---|
 | Cégnév | INGART Beauty – PMU & Aesthetics |
 | Elsődleges kategória | Sminktetováló szalon (angolul: Permanent make-up clinic) |
-| További kategóriák | Szépségszalon · Arcápoló szalon · Lézeres szőrtelenítő szolgáltatás · Tetoválás-eltávolító szolgáltatás |
+| További kategóriák | Szépségszalon · Arcápoló szalon · Tetoválás-eltávolító szolgáltatás |
 | Cím | 1064 Budapest, Rózsa utca 64. |
 | Telefon | +36 30 359 3332 |
 | Webhely | a végleges domain (pl. https://ingartbeauty.hu) |
 | Időpontfoglalás linkje | https://www.fresha.com/hu/a/ingart-pmu-aesthetics-budapest-rozsa-utca-64-vfjm9iuh |
-| Nyitvatartás | Hétfő–péntek 9:00–19:00, szombat–vasárnap zárva. Jelöld be: „Csak előzetes bejelentkezéssel”. |
+| Nyitvatartás | Minden nap 8:00–20:00. Jelöld be: „Csak előzetes bejelentkezéssel”. |
 
 A cégnévbe ne kerüljön kulcsszó (pl. „sminktetoválás Budapest”), mert a Google felfüggesztheti miatta a profilt.
 
 ### Leírás (bemásolható, 750 karakteren belül)
 
-> Az INGART Beauty – PMU & Aesthetics prémium sminktetováló és esztétikai szalon Budapest VI. kerületében. Púderes szemöldöktetoválás (Fluffy Brows), ajaktetoválás (Shik Lips), szemhéjtetoválás (Golden Eyeshadow) és szempillasűrítés személyre szabott tervezéssel és előrajzolással. Arckezeléseink: koreai mikrotűs kezelések, Green Peel gyógynövényes bőrmegújítás, szempilla lifting. Régi sminktetoválás lézeres és enzimes eltávolítását, valamint lézeres szőrtelenítést is vállalunk. A szalont Szologhjan Inga nemzetközi sminktetováló mester, versenybíró és oktató vezeti. Időpontfoglalás online, azonnali visszaigazolással.
+> Az INGART Beauty – PMU & Aesthetics prémium sminktetováló és esztétikai szalon Budapest VI. kerületében. Púderes szemöldöktetoválás (Fluffy Brows), ajaktetoválás (Shik Lips), szemhéjtetoválás (Golden Eyeshadow) és szempillasűrítés személyre szabott tervezéssel és előrajzolással. Arckezeléseink: koreai mikrotűs kezelések, Green Peel gyógynövényes bőrmegújítás, szempilla lifting. Régi sminktetoválás lézeres és enzimes eltávolítását is vállaljuk. A szalont Szologhjan Inga nemzetközi sminktetováló mester, versenybíró és oktató vezeti. Időpontfoglalás online, azonnali visszaigazolással.
 
 ### Szolgáltatások (egyenként felvéve, rövid leírással)
 
-Szemöldöktetoválás · Ajaktetoválás · Szemhéjtetoválás · Szempillasűrítés · Sminktetoválás korrekció · Koreai mikrotűs arckezelés · Green Peel · Szempilla lifting · Szemöldöklaminálás · Lézeres tetoválás-eltávolítás · Enzimes tetoválás-eltávolítás · Lézeres szőrtelenítés · Sminktetováló továbbképzés
+Szemöldöktetoválás · Ajaktetoválás · Szemhéjtetoválás · Szempillasűrítés · Sminktetoválás korrekció · Koreai mikrotűs arckezelés · Green Peel · Szempilla lifting · Szemöldöklaminálás · Lézeres tetoválás-eltávolítás · Enzimes tetoválás-eltávolítás · Sminktetováló továbbképzés
 
 A leírásokhoz a weboldal megfelelő aloldalának bevezetője használható.
 

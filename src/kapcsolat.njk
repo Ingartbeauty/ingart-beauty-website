@@ -2,7 +2,7 @@
 layout: base.njk
 permalink: "/kapcsolat/"
 metaTitle: "Kapcsolat, időpontfoglalás – Budapest, Rózsa u. 64. | INGART"
-metaDesc: "INGART Beauty – 1064 Budapest, Rózsa utca 64. Telefon: +36 30 359 3332. Időpontfoglalás online a Fresha felületén, azonnali visszaigazolással."
+metaDesc: "INGART – 1064 Budapest, Rózsa utca 64. Telefon: +36 30 359 3332. Bejelentkezés alapján minden nap 8–20 óráig. Időpont telefonon, üzenetben vagy online."
 crumbs:
   - { label: "Kapcsolat", url: "/kapcsolat/" }
 ---
@@ -12,11 +12,40 @@ crumbs:
           <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Kapcsolat</span></nav>
           <p class="eyebrow">Kapcsolat és foglalás</p>
           <h1>Foglalj időpontot, <em>és szánj egy kis időt magadra</em></h1>
-          <p class="page-hero__lead">Az időpontfoglalás a Fresha felületén történik, azonnali visszaigazolással. Kérdésed van? Hívj minket, vagy írj Instagramon.</p>
+          <p class="page-hero__lead">Ingához telefonon vagy üzenetben kérhetsz időpontot, Nikihez és Noémihez online, a Freshán. Bejelentkezés alapján minden nap 8:00–20:00 között várunk.</p>
           <div class="page-hero__actions">
-            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás a Freshán</a>
+            <a class="btn btn--solid" href="#foglalas">Hogyan foglalhatok?</a>
             <a class="btn btn--outline" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--champagne" id="foglalas">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Időpontfoglalás</p>
+          <h2 class="h2">Kihez szeretnél <em>időpontot?</em></h2>
+        </div>
+        <div class="book-grid">
+          <article class="book-card reveal">
+            <p class="tile__label">Szologhjan Inga</p>
+            <h3>Telefonon vagy üzenetben</h3>
+            <p><strong>Fontos:</strong> Inga naptárába nem lehet a Freshán keresztül foglalni. Időpontot kizárólag telefonon vagy üzenetben tudsz kérni.</p>
+            <div class="book-card__actions">
+              <a class="btn btn--solid" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+              <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Üzenet Instagramon</a>
+            </div>
+          </article>
+          <article class="book-card reveal">
+            <p class="tile__label">Niki · Noémi · arckezelések</p>
+            <h3>Online, a Freshán</h3>
+            <p>Niki és Noémi sminktetoválásaira, az arckezelésekre, a szempilla liftingre és az eltávolításra online foglalhatsz, azonnali visszaigazolással.</p>
+            <div class="book-card__actions">
+              <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+              <a class="btn btn--outline" href="/arlista/">Árlista</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -30,7 +59,7 @@ crumbs:
             <div><dt>Cím</dt><dd>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}<br><a class="link-arrow" href="{{ site.mapsLink }}" target="_blank" rel="noopener">Útvonaltervezés</a></dd></div>
             <div><dt>Telefon</dt><dd><a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a></dd></div>
             <div><dt>E-mail</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
-            <div><dt>Nyitvatartás</dt><dd>Bejelentkezés alapján<br>Hétköznap 9:00–19:00</dd></div>
+            <div><dt>Nyitvatartás</dt><dd>Bejelentkezés alapján<br>Minden nap 8:00–20:00</dd></div>
             <div><dt>Kövess minket</dt><dd><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram · @ingart_beauty</a><br><a href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Instagram · @ingart_pmu</a>{% if site.facebook %}<br><a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}</dd></div>
             <div><dt>Cégnév</dt><dd>{{ site.legalName }}</dd></div>
           </dl>

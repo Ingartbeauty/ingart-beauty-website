@@ -36,7 +36,7 @@ layout: base.njk
           <aside class="aside-card">
             <h2>Kérdésed van?</h2>
             <p style="font-size:15px;color:var(--muted)">Az első alkalommal közösen megtervezzük a formát és a színt. Csak akkor kezdünk, ha minden részlet tetszik.</p>
-            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+            <a class="btn btn--solid" href="/kapcsolat/#foglalas">Időpontfoglalás</a>
             {%- if relatedService %}
             {%- set rs = services | bySlugs([relatedService]) | first %}
             {%- if rs %}<p class="aside-card__note">Kapcsolódó kezelés: <a href="/{{ rs.slug }}/" style="border-bottom:1px solid var(--gold)">{{ rs.navLabel }}</a></p>{% endif %}
@@ -72,7 +72,7 @@ layout: base.njk
         <h2 class="h2">Tervezzük meg <em>együtt</em></h2>
         <p>Foglalj időpontot online, azonnali visszaigazolással.</p>
         <div class="cta-band__actions">
-          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          <a class="btn btn--gold" href="/kapcsolat/#foglalas">Időpontfoglalás</a>
           <a class="btn btn--outline" href="/munkaink/">Munkáink</a>
         </div>
       </div>

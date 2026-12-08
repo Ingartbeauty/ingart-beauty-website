@@ -1,0 +1,75 @@
+---
+layout: base.njk
+permalink: "/arlista/"
+metaTitle: "Sminktetoválás árak Budapest – árlista | INGART"
+metaDesc: "Sminktetoválás árak Budapesten: szemöldök-, ajak- és szemhéjtetoválás, szempillasűrítés, korrekció, frissítés és tetoválás-eltávolítás árai egy helyen."
+crumbs:
+  - { label: "Árlista", url: "/arlista/" }
+---
+    {#- ===== Árlista. Az árak ebben a fájlban vannak; a szolgáltatásoldalak árai a src/_data/services.js-ben. ===== -#}
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Árlista</span></nav>
+          <p class="eyebrow">Árlista</p>
+          <h1>Sminktetoválás árak <em>Budapesten</em></h1>
+          <p class="page-hero__lead">Az ár attól függ, melyik szakemberünkhöz jössz. A korrekció, a frissítés és a konzultáció ára mindenkinél azonos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="price-grid">
+          <article class="price-card reveal">
+            <p class="tile__label">Alapító, sminktetováló mester</p>
+            <h2>Szologhjan Inga</h2>
+            <dl class="price-list">
+              <div><dt><a href="/szemoldoktetovalas-budapest/">Szemöldöktetoválás</a></dt><dd>155 000 Ft</dd></div>
+              <div><dt><a href="/ajaktetovalas-budapest/">Ajaktetoválás</a></dt><dd>165 000 Ft</dd></div>
+              <div><dt><a href="/szemhejtetovalas-budapest/">Szemhéjtetoválás</a></dt><dd>145 000 Ft</dd></div>
+              <div><dt><a href="/szempillasurites-budapest/">Szempillasűrítés</a></dt><dd>95 000 Ft</dd></div>
+            </dl>
+            <p class="price-card__note">A kezelés általában kb. 1,5 óra. <strong>Időpont kizárólag telefonon vagy üzenetben kérhető</strong>, a Freshán nem.</p>
+            <a class="btn btn--solid" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          </article>
+
+          <article class="price-card reveal">
+            <p class="tile__label">Kozmetikus, sminktetováló</p>
+            <h2>Niki és Noémi</h2>
+            <dl class="price-list">
+              <div><dt><a href="/szemoldoktetovalas-budapest/">Szemöldöktetoválás</a></dt><dd>115 000 Ft</dd></div>
+              <div><dt><a href="/ajaktetovalas-budapest/">Ajaktetoválás</a></dt><dd>120 000 Ft</dd></div>
+              <div><dt><a href="/szempillasurites-budapest/">Szempillasűrítés</a></dt><dd>65 000 Ft</dd></div>
+            </dl>
+            <p class="price-card__note">A kezelés általában kb. 2–2,5 óra. Időpont online foglalható, azonnali visszaigazolással.</p>
+            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          </article>
+        </div>
+
+        <div class="price-card price-card--wide reveal">
+          <h2>Korrekció, frissítés, konzultáció</h2>
+          <dl class="price-list">
+            <div><dt>Korrekció – 2 hónapon belül</dt><dd>10 000 Ft</dd></div>
+            <div><dt>Korrekció – 2 hónapon túl</dt><dd>25 000 Ft</dd></div>
+            <div><dt>Frissítés – 2 éven belül</dt><dd>−25%</dd></div>
+            <div><dt>Konzultáció</dt><dd>10 000 Ft</dd></div>
+            <div><dt><a href="/sminktetovalas-eltavolitas-budapest/">Tetoválás-eltávolítás</a> – lézer, enzim, carbon</dt><dd>25 000 Ft</dd></div>
+          </dl>
+          <p class="price-card__note">Az arckezelések, a Green Peel és a szempilla lifting aktuális árait a <a href="{{ site.booking }}" target="_blank" rel="noopener">Fresha foglalási oldalon</a> találod.</p>
+          <p class="price-card__note">Az árak tájékoztató jellegűek, az árváltozás jogát fenntartjuk.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Időpontfoglalás</p>
+        <h2 class="h2">Kihez szeretnél <em>időpontot?</em></h2>
+        <p>Ingához telefonon vagy üzenetben, Nikihez és Noémihez online kérhetsz időpontot.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="/kapcsolat/#foglalas">Időpontfoglalás</a>
+          <a class="btn btn--outline" href="/munkaink/">Munkáink</a>
+        </div>
+      </div>
+    </section>

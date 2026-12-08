@@ -11,6 +11,7 @@ Többoldalas weboldal, Eleventy (11ty) sablonrendszerrel. A forrás a `src/` map
 | Telefon, cím, nyitvatartás, Fresha link, Instagram, Facebook | `src/_data/site.js` (egy helyen, mindenhol frissül) |
 | Szolgáltatás-aloldalak szövege, árak, GYIK, Google-cím és -leírás | `src/_data/services.js` |
 | Csapattagok bemutatkozása, díjak, fotó | `src/_data/team.js` |
+| Árlista oldal | `src/arlista.njk` (a kezelésoldalak árai a `services.js`-ben is szerepelnek) |
 | Munkáink képei | `src/_data/works.json` + kép az `src/images/works/` mappába |
 | Menüpontok | `src/_data/nav.json` |
 | Kezdőlap szövegei | `src/index.njk` |
@@ -24,11 +25,11 @@ Az oldalak címei:
 - `/` kezdőlap
 - `/sminktetovalas-budapest/`, `/szemoldoktetovalas-budapest/`, `/ajaktetovalas-budapest/`, `/szemhejtetovalas-budapest/`, `/szempillasurites-budapest/`
 - `/arckezelesek-budapest/`, `/koreai-mikrotus-arckezeles-budapest/`, `/green-peel-budapest/`, `/szempilla-lifting-budapest/`
-- `/sminktetovalas-eltavolitas-budapest/`, `/lezeres-szortelenites-budapest/`, `/ingart-academy/`
+- `/sminktetovalas-eltavolitas-budapest/`, `/ingart-academy/`
 - `/munkaink/` (a három szakember), `/munkaink/osszes/` (minden kép, szűrővel)
 - `/munkaink/szologhjan-inga/`, `/munkaink/niki/`, `/munkaink/noemi/` (kép, bemutatkozás, munkák)
 - `/csapat/` (Rólunk)
-- `/blog/`, `/kapcsolat/`
+- `/arlista/`, `/blog/`, `/kapcsolat/`
 
 Egy aloldal címét (slug) ne írd át, mert a Google már azon a címen ismeri. Ha mégis muszáj, a `netlify.toml`-ba átirányítás kell a régi címről.
 
@@ -83,4 +84,6 @@ Ezután a böngészőben: http://localhost:8765
 - INGART Beauty – PMU & Aesthetics, cégnév: Ingart Beauty Kft
 - 1064 Budapest, Rózsa utca 64. · +36 30 359 3332 · ingart.beauty@gmail.com
 - Instagram: @ingart_beauty, @ingart_pmu
-- Csapat: Szologhjan Inga (tulajdonos, mester, oktató), Niki, Noémi
+- Csapat: Szologhjan Inga (alapító, mester, oktató), Niki, Noémi
+- Nyitvatartás: bejelentkezés alapján, minden nap 8:00–20:00
+- Ingához NEM lehet a Freshán foglalni, csak telefonon vagy üzenetben. Lézeres szőrtelenítés nincs.

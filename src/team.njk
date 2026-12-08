@@ -24,7 +24,12 @@ scripts:
             {%- for b in member.badges %}<li>{{ b }}</li>{% endfor %}
           </ul>
           <div class="page-hero__actions">
+            {%- if member.bookingDirect %}
+            <a class="btn btn--solid" href="tel:{{ site.phone }}">Időpont telefonon: {{ site.phoneDisplay }}</a>
+            <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Üzenet Instagramon</a>
+            {%- else %}
             <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpont {{ member.name }} naptárába</a>
+            {%- endif %}
             <a class="btn btn--outline" href="#munkai">{{ member.name }} munkái</a>
           </div>
         </div>
@@ -43,7 +48,7 @@ scripts:
           <blockquote><p>„{{ member.quote.text }}”</p></blockquote>
           <p><small>{{ member.quote.by }}</small></p>
           {%- endif %}
-          {%- if member.awards %}
+          {%- if member.awards and not member.awardGroups %}
           <h2>{{ member.awardsTitle }}</h2>
           <ul>
             {%- for a in member.awards %}<li>{{ a }}</li>{% endfor %}
@@ -57,11 +62,44 @@ scripts:
             <div><dt><a href="/{{ s.slug }}/">{{ s.navLabel }}</a></dt><dd>→</dd></div>
             {%- endfor %}
           </dl>
+          {%- if member.bookingDirect %}
+          <a class="btn btn--solid" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          <p class="aside-card__note"><strong>Fontos:</strong> {{ member.name }} naptárába nem lehet a Freshán keresztül foglalni. Időpontot kizárólag telefonon vagy üzenetben tudsz kérni.</p>
+          {%- else %}
           <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
           <p class="aside-card__note">A foglalási oldalon a „Szakember” lépésnél választhatod ki {{ member.name }} nevét.</p>
+          {%- endif %}
         </aside>
       </div>
     </section>
+
+    {%- if member.awardGroups %}
+    <section class="section surface-dark" id="eredmenyek">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Eredmények</p>
+          <h2 class="h2">{{ member.awardsTitle }}</h2>
+        </div>
+        {%- if member.gallery %}
+        <div class="award-photos reveal">
+          {%- for g in member.gallery %}
+          <figure class="work" data-title="{{ g.alt }}" data-meta="{{ member.fullName }}"><img src="{{ g.img }}" alt="{{ g.alt }}" loading="lazy"></figure>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        <div class="award-groups">
+          {%- for g in member.awardGroups %}
+          <div class="award-group reveal">
+            <h3>{{ g.title }}</h3>
+            <ul class="awards" style="grid-template-columns:1fr">
+              {%- for a in g.items %}<li>{{ a }}</li>{% endfor %}
+            </ul>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
 
     {%- set mine = works | where("artist", member.works) %}
     <section class="section section--champagne" id="munkai">
@@ -96,11 +134,20 @@ scripts:
     <section class="section surface-dark cta-band">
       <div class="container reveal">
         <p class="eyebrow">Időpontfoglalás</p>
+        {%- if member.bookingDirect %}
+        <h2 class="h2">Időpont {{ member.name }} naptárába <em>telefonon vagy üzenetben</em></h2>
+        <p>{{ member.name }} naptárába nem lehet a Freshán keresztül foglalni. Hívj, vagy írj üzenetet, és egyeztetünk időpontot.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Üzenet Instagramon</a>
+        </div>
+        {%- else %}
         <h2 class="h2">Foglalj időpontot <em>{{ member.name }} naptárába</em></h2>
         <p>Az online foglalásnál kiválaszthatod a kezelést és a szakembert, a visszaigazolás azonnal megérkezik.</p>
         <div class="cta-band__actions">
           <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
           <a class="btn btn--outline" href="/munkaink/">Vissza a Munkáinkhoz</a>
         </div>
+        {%- endif %}
       </div>
     </section>

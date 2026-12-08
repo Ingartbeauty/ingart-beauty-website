@@ -328,3 +328,48 @@ a.frame, a.card__img, a.member__photo, a.person__photo { display: block; }
 .person .person__actions { margin-top: auto; padding-top: 14px; }
 .people--works .person__role { min-height: 2.9em; }
 .person__actions { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+/* ---------- 2026-12: logó a nyitóban, fejléc, árlista, foglalás, eredmények ---------- */
+.header__left { justify-self: start; }
+.header__phone { font-size: 13.5px; letter-spacing: .14em; color: var(--s-fg); }
+.header__phone:hover { color: var(--s-accent); }
+.logo__sub { font-size: 11.5px; letter-spacing: .34em; }
+.hero__title--logo { margin-bottom: 10px; }
+.hero__logo { display: block; width: min(100%, 460px); height: auto; margin: -40px 0 -30px -46px; }
+.hero__title--logo .script { margin-top: 0; }
+.hero__facts strong { font-size: 26px; }
+.founder__media { display: block; position: relative; }
+.founder__media-hint { position: absolute; left: 30px; bottom: 30px; background: var(--gold); color: var(--black); font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; padding: 10px 16px; transition: background .3s; }
+.founder__media:hover .founder__media-hint { background: var(--gold-light); }
+.award-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 56px; }
+.award-group h3 { font-size: 26px; margin-bottom: 6px; color: var(--s-accent); }
+.award-photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: clamp(36px, 5vw, 64px); }
+.award-photos .work { cursor: zoom-in; }
+.award-photos .work img { aspect-ratio: 4 / 5; }
+.price-grid, .book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.price-card, .book-card { background: var(--champagne); padding: clamp(28px, 3.4vw, 46px); display: flex; flex-direction: column; align-items: flex-start; }
+.section--champagne .book-card { background: var(--ivory); }
+.price-card h2, .book-card h3 { font-size: clamp(30px, 3vw, 40px); margin-bottom: 18px; }
+.price-card--wide { margin-top: 24px; background: var(--ivory); border: 1px solid var(--s-line); }
+.price-list { width: 100%; margin: 0 0 22px; }
+.price-list > div { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 15px 0; border-bottom: 1px solid rgba(23,23,23,.12); }
+.price-list dt { font-size: 17px; color: var(--ink); }
+.price-list dt a:hover { color: var(--gold-dark); }
+.price-list dd { margin: 0; font-family: var(--serif); font-size: 24px; color: var(--black); white-space: nowrap; }
+.price-card__note { font-size: 14.5px; color: var(--muted); margin: 0 0 18px; }
+.price-card__note a { border-bottom: 1px solid var(--gold); }
+.book-card p:not(.tile__label) { color: var(--muted); font-size: 16px; flex: 1; }
+.book-card__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; }
+.aside-card dl > div { gap: 12px; }
+@media (max-width: 1024px) {
+  .header__left { display: none; }
+  .hero__logo { margin: -20px auto -10px; }
+  .award-groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .price-grid, .book-grid { grid-template-columns: 1fr; }
+  .award-photos { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .price-list dd { font-size: 21px; }
+}
+.hero__logo { width: min(100%, 380px); margin: -34px 0 -24px -38px; }
+.hero__tagline { font-size: clamp(15px, 1.25vw, 18px); letter-spacing: .26em; }

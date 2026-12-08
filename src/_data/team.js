@@ -6,37 +6,81 @@ const team = [
     works: "inga",
     name: "Inga",
     fullName: "Szologhjan Inga",
-    role: "Tulajdonos, sminktetováló mester és oktató",
-    tagline: "International Permanent Makeup Master · Trainer · Judge & Speaker",
+    role: "Alapító, sminktetováló mester és oktató",
+    tagline: "International Permanent Makeup Master · Judge · Speaker · Educator",
     photo: "/images/team/inga.jpg",
     photoAlt: "Szologhjan Inga sminktetováló mester portréja",
     metaTitle: "Szologhjan Inga – sminktetováló mester, Budapest | INGART",
     metaDesc:
-      "Szologhjan Inga nemzetközi sminktetováló mester, versenybíró és oktató, az INGART Beauty alapítója. Ismerd meg a munkáit és a versenyeredményeit.",
+      "Szologhjan Inga nemzetközi sminktetováló mester, zsűritag, előadó és oktató, az INGART alapítója. Bemutatkozás, versenyeredmények és munkák egy helyen.",
     short:
-      "Az INGART Beauty alapítója, nemzetközileg elismert sminktetováló mester. Versenybíró és oktató, munkáit hazai és nemzetközi versenyeken díjazták.",
-    badges: ["4000+ kezelés", "100+ tanuló", "Nemzetközi versenybíró"],
+      "Az INGART alapítója, nemzetközi sminktetováló mester, oktató és előadó. Magyar bajnok, nemzetközi versenyek díjazottja és zsűritagja.",
+    badges: ["5 év tapasztalat", "EtalonMix nagykövet", "Nemzetközi oktató és előadó", "100+ tanuló"],
+    // Ingához nem lehet a Freshán foglalni: csak telefonon vagy üzenetben.
+    bookingDirect: true,
     bio: `
-<p>Szologhjan Inga Magyarország egyik legismertebb és nemzetközileg is elismert sminktetováló mestere. Kifinomult esztétikai érzéke, precizitása és jellegzetes, elegáns stílusa tette meghatározó névvé a szakmában.</p>
-<p>International Permanent Makeup Masterként, trénerként, nemzetközi zsűritagként és előadóként olyan pályát futott be, amely messze túlmutat az országhatárokon. Több ezer sikeresen elvégzett kezelés és több mint száz képzett tanuló áll mögötte, munkáit pedig rangos hazai és nemzetközi versenyeken díjazták.</p>
-<p>Az INGART Beauty alapítójaként Budapest szívében exkluzív, modern és letisztult teret hozott létre, ahol a harmónia, a luxus és a magas szintű szakmai kivitelezés találkozik. Minden kezelése személyre szabott, művészi precizitással megalkotott munka.</p>
-<p>Rendszeresen jelen van a nemzetközi szakmai színtéren előadóként és zsűritagként. Az <a href="/ingart-academy/">INGART Academy</a> masterclassain gyakorló sminktetoválóknak adja tovább a technikáit.</p>`,
-    awardsTitle: "Versenyeredmények és szakmai szerepek",
+<p>Üdvözöllek, Szologhjan Inga vagyok, nemzetközi sminktetováló mester, oktató és előadó, az INGART Beauty alapítója.</p>
+<p>Örmény származású vagyok, hároméves korom óta Magyarországon élek. Közgazdász végzettségem ellenére mindig is tudtam, hogy a művészet és az esztétika világa lesz az én utam. Szakmai alapjaimat Ázsiában szereztem, majd 2021-ben Magyarországon indítottam el sminktetováló karrieremet.</p>
+<p>Azóta a folyamatos fejlődés, a nemzetközi tapasztalatszerzés és a saját szakmai stílusom kialakítása határozza meg az utamat. Munkám során saját technikákat fejlesztettem ki, amelyekben a precizitás, a kifinomult esztétika és a természetes hatás találkozik.</p>
+<p>Rövid idő alatt számos hazai és nemzetközi versenyen értem el kiemelkedő eredményeket: magyar bajnoki címeket és nemzetközi dobogós helyezéseket. Ma már nemzetközi zsűritagként, előadóként és oktatóként is jelen vagyok a szakma meghatározó eseményein.</p>
+<p>Az elmúlt években az oktatás és a tudásátadás egyre fontosabb részévé vált a munkámnak. Az INGART Beauty megálmodásával pedig olyan exkluzív szépségkoncepciót hoztam létre, ahol a szakmai kiválóság, a modern esztétika és az egyéni szépség tisztelete találkozik.</p>`,
+    awardsTitle: "Szakmai eredmények és elismerések",
+    awardGroups: [
+      {
+        title: "Díjak és versenyeredmények",
+        items: [
+          "Magyar bajnok – EtalonMix Hungary 2024 és 2025",
+          "Grand Prix-díjas és háromszoros nemzetközi dobogós – WULOP Dubai 2024",
+          "4. helyezés – WULOP Sminktetováló Világbajnokság",
+          "Bajnoki cím – Prive Forum, Románia",
+        ],
+      },
+      {
+        title: "Előadói és oktatói felkérések",
+        items: [
+          "International Speaker – Browista Hungary Worldwide 2025",
+          "International Speaker – Worlds Serbia 2024",
+          "International Speaker – World Beauty Top Slovakia 2024",
+          "Prime Speaker – Hello PMU Hungary",
+          "Prime Speaker – EtalonMix Sofia, Bulgária",
+          "Master Speaker – EtalonMix Greece",
+        ],
+      },
+      {
+        title: "Nemzetközi zsűrizés",
+        items: [
+          "Judge – WULOP Grand Final 2025",
+          "Judge – WULOP Dubai 2025",
+          "Judge – WORLDS Grand Final 2026",
+          "Judge – World Beauty Top International Championship",
+          "Judge – Worlds Serbia International Championship",
+          "Judge – EtalonMix Championship 2026: Costa Rica, Szerbia, Spanyolország, Egyesült Királyság, Albánia, Benelux államok",
+          "Judge – Face Festival Armenia",
+        ],
+      },
+      {
+        title: "Szakmai vezetés és rendezvényszervezés",
+        items: [
+          "EtalonMix nagykövet",
+          "Alapító – INGART Beauty",
+          "Alapító és oktató – INGART Academy",
+          "Szervező – WORLDS Hungary 2026",
+        ],
+      },
+    ],
     awards: [
-      "1. hely – Etalon Mix országos bajnokság (Magyarország, 2024), Powder Brows kategória",
-      "Grand Prize-győztes – WULOP Dubai",
-      "2. hely – WULOP Dubai, Eyeshadow kategória",
-      "3. hely – WULOP Dubai, Powder Brows kategória",
-      "3. hely – WULOP Dubai, Lipstick effect kategória",
-      "Versenybíró – World Beauty Top, Szlovénia",
-      "Versenybíró és bemutató előadó – Worlds, Szerbia",
-      "Etalon Mix-nagykövet",
+      "Magyar bajnok – EtalonMix Hungary 2024 és 2025",
+      "Grand Prix – WULOP Dubai 2024",
+      "4. helyezés – WULOP Sminktetováló Világbajnokság",
     ],
     specialties: ["Púderes szemöldöktetoválás", "Ajaktetoválás", "Szemhéjtetoválás", "Szempillasűrítés", "Sminktetováló oktatás"],
     services: ["szemoldoktetovalas-budapest", "ajaktetovalas-budapest", "szemhejtetovalas-budapest", "szempillasurites-budapest", "ingart-academy"],
     sameAs: ["https://www.instagram.com/ingart_pmu/"],
-    secondPhoto: "/images/team/inga-worlds.jpg",
-    secondPhotoAlt: "Szologhjan Inga a Worlds sminktetováló versenyen",
+    gallery: [
+      { img: "/images/team/inga-worlds.jpg", alt: "Szologhjan Inga a Worlds sminktetováló versenyen" },
+      { img: "/images/inga-hero.jpg", alt: "Szologhjan Inga, az INGART alapítója" },
+      { img: "/images/inga-portrait.jpg", alt: "Szologhjan Inga portré" },
+    ],
   },
   {
     slug: "niki",
@@ -44,7 +88,7 @@ const team = [
     name: "Niki",
     fullName: "Niki",
     role: "Kozmetikus, sminktetováló",
-    tagline: "Aesthetic & PMU Specialist",
+    tagline: "Kozmetikus és sminktetováló",
     photo: "/images/team/niki.jpg",
     photoAlt: "Niki, az INGART Beauty kozmetikusa és sminktetoválója",
     metaTitle: "Niki – kozmetikus, sminktetováló, Budapest | INGART Beauty",

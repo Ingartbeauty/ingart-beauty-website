@@ -7,6 +7,8 @@ pagination:
 permalink: "/{{ service.slug }}/"
 layout: base.njk
 ---
+    {%- set bookExt = service.group != "pmu" %}
+    {%- set bookUrl = site.booking if bookExt else "/kapcsolat/#foglalas" %}
     {#- ===== Szolgáltatás-aloldal sablon. A szöveg a src/_data/services.js fájlban van. ===== -#}
     <section class="page-hero surface-mocha">
       <div class="container page-hero__grid">
@@ -25,7 +27,7 @@ layout: base.njk
             {%- if service.cta.mailto %}
             <a class="btn btn--solid" href="mailto:{{ site.email }}?subject=INGART%20Academy%20jelentkez%C3%A9s">Jelentkezés e-mailben</a>
             {%- else %}
-            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontot foglalok</a>
+            <a class="btn btn--solid" href="{{ bookUrl }}"{% if bookExt %} target="_blank" rel="noopener"{% endif %}>Időpontot foglalok</a>
             {%- endif %}
             <a class="btn btn--outline" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
           </div>
@@ -83,7 +85,7 @@ layout: base.njk
           {%- if service.aside.mailto %}
           <a class="btn btn--solid" href="mailto:{{ site.email }}?subject=INGART%20Academy%20jelentkez%C3%A9s">Jelentkezés e-mailben</a>
           {%- else %}
-          <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpontfoglalás</a>
+          <a class="btn btn--solid" href="{{ bookUrl }}"{% if bookExt %} target="_blank" rel="noopener"{% endif %}>Időpontfoglalás</a>
           {%- endif %}
           <p class="aside-card__note">{{ service.aside.note }}</p>
         </aside>
@@ -198,7 +200,7 @@ layout: base.njk
           {%- if service.cta.mailto %}
           <a class="btn btn--gold" href="mailto:{{ site.email }}?subject=INGART%20Academy%20jelentkez%C3%A9s">Írok e-mailt</a>
           {%- else %}
-          <a class="btn btn--gold" href="{{ site.booking }}" target="_blank" rel="noopener">Foglalás a Freshán</a>
+          <a class="btn btn--gold" href="{{ bookUrl }}"{% if bookExt %} target="_blank" rel="noopener"{% endif %}>{% if bookExt %}Foglalás a Freshán{% else %}Időpontfoglalás{% endif %}</a>
           {%- endif %}
           <a class="btn btn--outline" href="/kapcsolat/">Kapcsolat és térkép</a>
         </div>

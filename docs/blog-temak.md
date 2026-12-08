@@ -23,7 +23,6 @@ A heti blogíró innen választ témát (lásd `docs/blog-iro.md`). A sorrend a 
 | 13 | Sminktetoválás nyáron: napozás, strand, fényvédelem | sminktetoválás nyáron | sminktetovalas-budapest |
 | 14 | Golden Eyeshadow: mi ez, és kinek áll jól? | szemhéjtetoválás | szemhejtetovalas-budapest |
 | 15 | Mire figyelj, ha sminktetoválót választasz? | jó sminktetováló budapest | sminktetovalas-budapest |
-| 16 | Lézeres szőrtelenítés: hogyan készülj fel az első alkalomra? | lézeres szőrtelenítés | lezeres-szortelenites-budapest |
 
 ## Szezonális ötletek
 

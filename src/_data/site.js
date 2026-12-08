@@ -3,11 +3,11 @@
 module.exports = {
   // A Netlify építéskor megadja a saját címét (URL). Saját domain beállítása után automatikusan az lesz.
   url: (process.env.URL || "http://localhost:8765").replace(/\/$/, ""),
-  name: "INGART Beauty – PMU & Aesthetics",
+  name: "INGART – PMU & Aesthetics",
   shortName: "INGART Beauty",
   legalName: "Ingart Beauty Kft",
   slogan: "Where Art Meets Beauty",
-  tagline: "Harmony. Elegance. Naturalness.",
+  tagline: "Harmónia. Elegancia. Természetesség.",
   description:
     "Prémium sminktetoválás, koreai high-tech arckezelések, Green Peel és lézeres tetoválás-eltávolítás Budapest szívében, a VI. kerületben.",
   phone: "+36303593332",
@@ -15,7 +15,7 @@ module.exports = {
   email: "ingart.beauty@gmail.com",
   address: { street: "Rózsa utca 64.", zip: "1064", city: "Budapest", district: "VI. kerület", country: "HU" },
   geo: { lat: 47.508945, lng: 19.06703 },
-  hours: { text: "Bejelentkezés alapján, hétköznap 9:00–19:00", opens: "09:00", closes: "19:00" },
+  hours: { text: "Bejelentkezés alapján, minden nap 8:00–20:00", opens: "08:00", closes: "20:00" },
   booking: "https://www.fresha.com/hu/a/ingart-pmu-aesthetics-budapest-rozsa-utca-64-vfjm9iuh",
   instagram: "https://www.instagram.com/ingart_beauty/",
   instagramPmu: "https://www.instagram.com/ingart_pmu/",
