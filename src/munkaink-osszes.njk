@@ -57,7 +57,7 @@ scripts:
                   data-text="{{ w.title | lower }} {{ w.tags | lower }} {{ worksMeta.artistLabels[w.artist] | lower }} {% for c in w.cats %}{{ worksMeta.catLabels[c] | lower }} {% endfor %}"
                   data-title="{{ w.title }}"
                   data-meta="{{ worksMeta.artistLabels[w.artist] }} · {% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}">
-            <img src="{{ w.img }}" alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}, INGART Beauty Budapest" loading="lazy">
+            <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}, INGART Beauty Budapest" loading="lazy">
             <figcaption>
               <span class="work__title">{{ w.title }}</span>
               <span class="work__meta">{{ worksMeta.artistLabels[w.artist] }} · {% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}</span>

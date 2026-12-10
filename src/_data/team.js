@@ -76,11 +76,7 @@ const team = [
     specialties: ["Púderes szemöldöktetoválás", "Ajaktetoválás", "Szemhéjtetoválás", "Szempillasűrítés", "Sminktetováló oktatás"],
     services: ["szemoldoktetovalas-budapest", "ajaktetovalas-budapest", "szemhejtetovalas-budapest", "szempillasurites-budapest", "ingart-academy"],
     sameAs: ["https://www.instagram.com/ingart_pmu/"],
-    gallery: [
-      { img: "/images/team/inga-worlds.jpg", alt: "Szologhjan Inga a Worlds sminktetováló versenyen" },
-      { img: "/images/inga-hero.jpg", alt: "Szologhjan Inga, az INGART alapítója" },
-      { img: "/images/inga-portrait.jpg", alt: "Szologhjan Inga portré" },
-    ],
+    gallery: require("./galleries.json").inga,
   },
   {
     slug: "niki",

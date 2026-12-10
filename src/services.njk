@@ -6,6 +6,8 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/{{ service.slug }}/"
 layout: base.njk
+scripts:
+  - /js/lightbox.js
 ---
     {%- set bookExt = service.group != "pmu" %}
     {%- set bookUrl = site.booking if bookExt else "/kapcsolat/#foglalas" %}
@@ -138,13 +140,30 @@ layout: base.njk
         </div>
         <div class="member-works">
           {%- for w in ws %}
-          <figure class="work reveal">
-            <img src="{{ w.img }}" alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}" loading="lazy">
+          <figure class="work reveal" data-title="{{ w.title }}" data-meta="{{ worksMeta.artistLabels[w.artist] }}">
+            <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}" loading="lazy">
             <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{{ worksMeta.artistLabels[w.artist] }}</span></figcaption>
           </figure>
           {%- endfor %}
         </div>
         <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/osszes/?terulet={{ service.worksCat }}">Még több {{ worksMeta.catLabels[service.worksCat] | lower }}munka</a></p>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- set gal = galleries[service.slug] %}
+    {%- if gal %}
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">{{ gal.eyebrow }}</p>
+          <h2 class="h2">{{ gal.title }} <em>{{ gal.em }}</em></h2>
+        </div>
+        <div class="member-works member-works--gallery">
+          {%- for g in gal.items %}
+          <figure class="work reveal" data-title="{{ g.alt }}"><img src="{{ g.img }}" data-full="{{ g.full }}" alt="{{ g.alt }}" loading="lazy"></figure>
+          {%- endfor %}
+        </div>
       </div>
     </section>
     {%- endif %}
@@ -206,3 +225,4 @@ layout: base.njk
         </div>
       </div>
     </section>
+    {% include "lightbox.njk" %}

@@ -22,7 +22,7 @@ const services = [
       "Sminktetoválás Budapesten, a VI. kerületben: púderes szemöldök, ajak, szemhéj és szempillasűrítés személyre szabott tervezéssel. Foglalj időpontot online!",
     lead:
       "Az INGART szalonban a sminktetoválás a harmóniáról, az eleganciáról és az egyediség kiemeléséről szól. Nem sablonokban gondolkodunk: minden arc más, ezért minden munka személyre szabott tervezéssel kezdődik.",
-    heroImage: "/images/works/inga-szemoldok-fluffy-brows.jpg",
+    heroImage: "/images/works/inga-szemoldok-28.jpg",
     heroAlt: "Púderes szemöldöktetoválás az INGART Beauty szalonban, Budapesten",
     facts: [
       { value: "5 év", label: "tapasztalat" },
@@ -128,7 +128,7 @@ const services = [
       "Púderes szemöldöktetoválás Budapesten, a VI. kerületben. Lágy, satírozott Fluffy Brows technika, amely nem kékül és nem zöldül. Ár: 115 000 Ft-tól.",
     lead:
       "A szemöldök az arc harmóniájának egyik legmeghatározóbb eleme: keretet ad, kiemeli a tekintetet, és fiatalosabb megjelenést kölcsönöz. Az INGART Beauty szalonban púderes technikával dolgozunk, amely lágy, satírozott hatást ad.",
-    heroImage: "/images/works/inga-szemoldok-gyogyult.jpg",
+    heroImage: "/images/works/inga-szemoldok-21.jpg",
     heroAlt: "Gyógyult púderes szemöldöktetoválás, Fluffy Brows technika",
     facts: [
       { value: "1,5–2,5 óra", label: "a kezelés ideje" },
@@ -225,7 +225,7 @@ const services = [
       "Ajaktetoválás (szájtetoválás) Budapesten: friss, üde szín és optikailag korrigált forma, akvarell vagy rúzsozott hatással. Ár: 120 000 Ft-tól. Foglalj online!",
     lead:
       "Az ajaktetoválás finoman kiemeli a száj természetes szépségét, és friss, üde megjelenést ad az arcnak. A megfelelő technikával a forma optikailag korrigálható, így az ajkak arányosabbnak és hangsúlyosabbnak tűnnek.",
-    heroImage: "/images/works/inga-ajak-shik-lips.jpg",
+    heroImage: "/images/works/inga-ajak-16.jpg",
     heroAlt: "Shik Lips ajaktetoválás frissen és gyógyultan",
     facts: [
       { value: "1,5–2,5 óra", label: "a kezelés ideje" },
@@ -319,7 +319,7 @@ const services = [
       "Szemhéjtetoválás Budapesten: barna, átmenetes Golden Eyeshadow, finom Baby Liner és vékony tusvonal. Nem kékül, nem mosódik el. Foglalj időpontot online!",
     lead:
       "A szemhéjtetoválás finoman vagy hangsúlyosabban emeli ki a szem természetes szépségét, mindig a viselője stílusához igazítva. Elsősorban lágy, elegáns megoldásokkal dolgozunk.",
-    heroImage: "/images/works/inga-szemhej-golden-eyeshadow.jpg",
+    heroImage: "/images/works/inga-szemhej-14.jpg",
     heroAlt: "Golden Eyeshadow szemhéjtetoválás, barna átmenetes árnyékolás",
     facts: [
       { value: "145 000 Ft", label: "a kezelés ára" },
@@ -399,7 +399,7 @@ const services = [
       "Szempillasűrítés Budapesten: finom pigmentálás a pillák tövénél, amely optikailag dúsítja a pillasort, látható tusvonal nélkül. Ár: 65 000 Ft-tól.",
     lead:
       "Finom, természetes pigmentálás a szempillák tövénél, amely optikailag dúsabbá teszi a pillákat, és kiemeli a szemet. Tusvonal nem látszik, a szemed mégis nagyobbnak, nyitottabbnak és hangsúlyosabbnak hat.",
-    heroImage: "/images/lash-2.jpg",
+    heroImage: "/images/works/inga-szempillasurites-05.jpg",
     heroAlt: "Közeli kép szemről és természetes hatású szempillákról",
     facts: [
       { value: "1–1,5 óra", label: "a kezelés ideje" },
@@ -680,7 +680,7 @@ const services = [
       "Szempilla lifting Budapesten: a saját pilláidat emeljük és formázzuk, a hatás 5–6 hétig tart. Koreai lash lift, szemöldöklaminálás és combo kezelés.",
     lead:
       "A szempilla lifting a saját pilláidat emeli meg és formázza, így a tekintet nyitottabb és frissebb lesz. Különösen jó választás egyenes vagy lefelé ívelő pillákra, mert műszempilla nélkül ad látványos ívet.",
-    heroImage: "/images/lash-1.jpg",
+    heroImage: "/images/gallery/lifting-03.jpg",
     heroAlt: "Megemelt, ívelt szempillák szempilla lifting után",
     facts: [
       { value: "5–6 hét", label: "tartós eredmény" },

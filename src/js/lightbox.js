@@ -7,7 +7,7 @@
   var cap = box.querySelector('p');
   var open = function (el) {
     var img = el.querySelector('img');
-    bigImg.src = img.src;
+    bigImg.src = img.getAttribute('data-full') || img.src;
     bigImg.alt = img.alt;
     cap.textContent = el.getAttribute('data-title') || '';
     var meta = document.createElement('span');

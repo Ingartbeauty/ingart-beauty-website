@@ -83,7 +83,7 @@ scripts:
         {%- if member.gallery %}
         <div class="award-photos reveal">
           {%- for g in member.gallery %}
-          <figure class="work" data-title="{{ g.alt }}" data-meta="{{ member.fullName }}"><img src="{{ g.img }}" alt="{{ g.alt }}" loading="lazy"></figure>
+          <figure class="work" data-title="{{ g.alt }}" data-meta="{{ member.fullName }}"><img src="{{ g.img }}"{% if g.full %} data-full="{{ g.full }}"{% endif %} alt="{{ g.alt }}" loading="lazy"></figure>
           {%- endfor %}
         </div>
         {%- endif %}
@@ -112,7 +112,7 @@ scripts:
         <div class="works-grid">
           {%- for w in mine %}
           <figure class="work reveal" data-title="{{ w.title }}" data-meta="{{ member.fullName }} · {% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}">
-            <img src="{{ w.img }}" alt="{{ w.title }} – {{ member.fullName }}, INGART Beauty Budapest" loading="lazy">
+            <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ member.fullName }}, INGART Beauty Budapest" loading="lazy">
             <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %} · {% endif %}{% endfor %}</span></figcaption>
           </figure>
           {%- endfor %}

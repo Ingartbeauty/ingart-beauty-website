@@ -6,7 +6,7 @@ module.exports = {
   name: "INGART – PMU & Aesthetics",
   shortName: "INGART Beauty",
   legalName: "Ingart Beauty Kft",
-  slogan: "Where Art Meets Beauty",
+  slogan: "Where Beauty Meets Art",
   tagline: "Harmónia. Elegancia. Természetesség.",
   description:
     "Prémium sminktetoválás, koreai high-tech arckezelések, Green Peel és lézeres tetoválás-eltávolítás Budapest szívében, a VI. kerületben.",

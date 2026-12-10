@@ -37,11 +37,11 @@ Egy aloldal címét (slug) ne írd át, mert a Google már azon a címen ismeri.
 
 **Új munka a Munkáink oldalra**
 
-1. Tedd a képet az `src/images/works/` mappába. Fájlnév: `szakember-terulet-leiras.jpg`, ékezet nélkül, pl. `noemi-ajak-akvarell.jpg`. Legfeljebb kb. 300 KB, 1200 px széles.
+1. Tedd a képet az `src/images/works/` mappába. Fájlnév: `szakember-terulet-leiras.jpg`, ékezet nélkül, pl. `noemi-ajak-akvarell.jpg`. Két méret kell: a nagy kép (kb. 1400 px, legfeljebb 300 KB) az `images/works/` mappába, a bélyegkép (kb. 640 px széles) ugyanazon a néven az `images/works/t/` mappába. Az `img` a bélyegkép, a `full` a nagy kép; ha nincs `full`, a nagyításnál is az `img` látszik. A szolgáltatásoldalak és Inga oldalának külön galériái a `src/_data/galleries.json` fájlban vannak.
 2. Adj hozzá egy sort a `src/_data/works.json` fájlhoz:
 
 ```json
-{ "img": "/images/works/noemi-ajak-akvarell.jpg", "title": "Akvarell ajaktetoválás", "artist": "noemi", "cats": ["ajak"], "tags": "gyógyult természetes" }
+{ "img": "/images/works/t/noemi-ajak-akvarell.jpg", "full": "/images/works/noemi-ajak-akvarell.jpg", "title": "Akvarell ajaktetoválás", "artist": "noemi", "cats": ["ajak"], "tags": "gyógyult természetes" }
 ```
 
 - `artist`: `inga`, `niki`, `noemi` (ha nem tudni, ki készítette: `ingart`)

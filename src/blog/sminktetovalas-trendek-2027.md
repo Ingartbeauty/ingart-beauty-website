@@ -3,7 +3,7 @@ title: "Sminktetoválás 2027: trendek, és ami kiment a divatból"
 description: "Púderes szemöldök, akvarell hatású ajak, tusvonal helyett szempillasűrítés. Megnéztük, merre tart a sminktetoválás 2027-ben, és mit jelent ez neked."
 date: 2026-12-01
 category: "Trendek"
-image: "/images/works/inga-szemoldok-fluffy-brows.jpg"
+image: "/images/works/inga-szemoldok-05.jpg"
 imageAlt: "Púderes Fluffy Brows szemöldöktetoválás, Szologhjan Inga munkája"
 keywords: ["sminktetoválás trendek 2027", "púderes szemöldök", "akvarell ajaktetoválás", "szempillasűrítés", "gyógyult sminktetoválás"]
 relatedService: "sminktetovalas-budapest"

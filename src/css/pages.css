@@ -373,3 +373,31 @@ a.frame, a.card__img, a.member__photo, a.person__photo { display: block; }
 }
 .hero__logo { width: min(100%, 380px); margin: -34px 0 -24px -38px; }
 .hero__tagline { font-size: clamp(15px, 1.25vw, 18px); letter-spacing: .26em; }
+
+/* ---------- 2026-12-09: logó a fejléc közepén, egyszerűbb nyitó ---------- */
+.header__row { height: 176px; transition: height .3s; }
+.logo { color: var(--s-head); }
+.logo__mark { display: block; height: 128px; width: auto; aspect-ratio: 584 / 500; transition: height .3s; }
+.logo__sub { margin-top: 6px; }
+.header.is-scrolled .header__row { height: 96px; }
+.header.is-scrolled .logo__mark { height: 76px; }
+.header.is-scrolled .logo__sub { display: none; }
+.hero__title--simple { font-size: clamp(44px, 5.4vw, 80px); line-height: 1.04; letter-spacing: .01em; margin-bottom: 24px; }
+.hero__title--simple .eyebrow { display: flex; margin-bottom: 26px; line-height: 1.4; }
+.hero__lead { font-size: 18px; max-width: 480px; }
+@media (max-width: 1024px) {
+  .header__row, .header.is-scrolled .header__row { height: 92px; }
+  .logo__mark, .header.is-scrolled .logo__mark { height: 76px; }
+  .logo__sub { display: none; }
+}
+@media (max-width: 640px) {
+  .header__row, .header.is-scrolled .header__row { height: 92px; }
+  .logo__mark, .header.is-scrolled .logo__mark { height: 74px; }
+  .hero__title--simple { font-size: clamp(38px, 11vw, 52px); }
+}
+
+/* ---------- 2026-12-09: képgalériák (Drive-fotók) ---------- */
+.member-works .work { cursor: zoom-in; }
+.member-works--gallery .work img { aspect-ratio: 4 / 5; }
+.award-photos { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 760px) { .award-photos { grid-template-columns: repeat(2, 1fr); } }
