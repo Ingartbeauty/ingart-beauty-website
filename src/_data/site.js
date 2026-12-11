@@ -3,6 +3,8 @@
 module.exports = {
   // A Netlify építéskor megadja a saját címét (URL). Saját domain beállítása után automatikusan az lesz.
   url: (process.env.URL || "http://localhost:8765").replace(/\/$/, ""),
+  // Építésenként változó jel: a CSS/JS címéhez fűzzük, hogy a böngészők mindig a friss fájlt töltsék be.
+  buildId: Date.now().toString(36),
   name: "INGART – PMU & Aesthetics",
   shortName: "INGART Beauty",
   legalName: "Ingart Beauty Kft",
