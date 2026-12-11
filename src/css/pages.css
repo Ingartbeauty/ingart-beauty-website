@@ -401,3 +401,13 @@ a.frame, a.card__img, a.member__photo, a.person__photo { display: block; }
 .member-works--gallery .work img { aspect-ratio: 4 / 5; }
 .award-photos { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 760px) { .award-photos { grid-template-columns: repeat(2, 1fr); } }
+
+/* ---------- 2026-12-11: logó mindig középen, cím két sorban ---------- */
+.logo { justify-self: center; align-items: center; text-align: center; padding-left: 0; }
+.logo__sub { padding-left: .34em; }
+.hero__title--simple em { display: block; white-space: nowrap; }
+@media (max-width: 1024px) {
+  .header__row { grid-template-columns: 1fr auto 1fr; }
+  .header__left { display: block; visibility: hidden; }
+  .logo { align-items: center; text-align: center; justify-self: center; padding-left: 0; }
+}
