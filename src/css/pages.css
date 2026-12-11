@@ -411,3 +411,53 @@ a.frame, a.card__img, a.member__photo, a.person__photo { display: block; }
   .header__left { display: block; visibility: hidden; }
   .logo { align-items: center; text-align: center; justify-self: center; padding-left: 0; }
 }
+
+
+/* ===== 2026-12-11 (2): lapozó nyilak, alsó fekete sáv, GYIK-oldal, vastagabb betű ===== */
+
+/* Vastagabb alapbetű: a vékony (300) helyett normál (400), a kiemelés 500 */
+body { font-weight: 400; }
+strong, b, .faq__answer strong, .prose strong, .academy__facts strong { font-weight: 500; }
+.treat-col__title span { font-weight: 400; }
+.about__values p { font-size: 15px; }
+
+/* Képnagyító: lapozó nyilak és számláló */
+.lightbox__nav {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(247,244,239,.45);
+  background: rgba(14,14,14,.55); color: var(--ivory); cursor: pointer;
+  display: grid; place-items: center; transition: background .25s, color .25s, border-color .25s;
+}
+.lightbox__nav[hidden] { display: none; }
+.lightbox__nav:hover, .lightbox__nav:focus-visible { background: var(--gold); border-color: var(--gold); color: var(--black); }
+.lightbox__nav--prev { left: 22px; }
+.lightbox__nav--next { right: 22px; }
+.lightbox__count { display: block; text-align: center; color: rgba(247,244,239,.7); font-size: 12px; letter-spacing: .2em; margin-top: 10px; }
+@media (max-width: 640px) {
+  .lightbox__nav { width: 44px; height: 44px; }
+  .lightbox__nav--prev { left: 8px; }
+  .lightbox__nav--next { right: 8px; }
+}
+
+/* Alsó fekete sáv: itt ül a Netlify jelvénye, így nem takarja az időpontfoglaló gombot */
+:root { --bottom-bar: 64px; }
+body { padding-bottom: var(--bottom-bar); background-color: var(--black); }
+.bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--bottom-bar); background: var(--black); z-index: 65; }
+.float-cta { bottom: calc(var(--bottom-bar) + 16px); }
+@media (max-width: 640px) { .float-cta { bottom: calc(var(--bottom-bar) + 12px); } }
+
+/* GYIK-gyűjtőoldal */
+.gyik { max-width: 900px; }
+.gyik__jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(36px, 5vw, 60px); }
+.gyik__jump a { padding: 9px 16px; border: 1px solid var(--s-line); border-radius: 999px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+.gyik__jump a:hover { background: var(--black); color: var(--ivory); border-color: var(--black); }
+.gyik__group { margin-bottom: clamp(48px, 7vw, 84px); scroll-margin-top: 150px; }
+.gyik__group .faq__list { max-width: none; }
+.gyik__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 22px; }
+.gyik__head .h2 { margin: 0; font-size: clamp(30px, 3.6vw, 44px); }
+.gyik__head .h2 a:hover { color: var(--s-accent); }
+.gyik__back { margin-top: 12px; }
+.gyik__back a { color: var(--s-accent); border-bottom: 1px solid currentColor; font-size: 14px; }
+.gyik__cta { text-align: center; padding: 40px 24px; background: var(--champagne); }
+.gyik__cta p { font-family: var(--serif); font-size: 24px; margin: 0 0 18px; color: var(--black); }
+.faq__all { text-align: center; margin: 34px 0 0; }

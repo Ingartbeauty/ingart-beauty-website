@@ -87,3 +87,6 @@ Ezután a böngészőben: http://localhost:8765
 - Csapat: Szologhjan Inga (alapító, mester, oktató), Niki, Noémi
 - Nyitvatartás: bejelentkezés alapján, minden nap 8:00–20:00
 - Ingához NEM lehet a Freshán foglalni, csak telefonon vagy üzenetben. Lézeres szőrtelenítés nincs.
+
+- **GYIK-oldal (/gyik/)**: `src/gyik.njk` automatikusan összegyűjti minden kezelés `faq` listáját a `src/_data/services.js`-ből, és visszalinkel a kezelés oldalára. Kérdést csak a services.js-ben kell szerkeszteni.
+- **Alsó fekete sáv** (`.bottom-bar`, `--bottom-bar` a pages.css-ben): a Netlify jelvényének helye, hogy ne takarja az időpontfoglaló gombot. Ha a jelvény megszűnik, a `--bottom-bar` értékét 0-ra lehet állítani.

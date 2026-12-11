@@ -36,7 +36,8 @@
     "url": "/csapat/",
     "children": [
       { "label": "Az alapítóról", "url": "/munkaink/szologhjan-inga/" },
-      { "label": "A szalon és a csapat", "url": "/csapat/" }
+      { "label": "A szalon és a csapat", "url": "/csapat/" },
+      { "label": "Gyakori kérdések", "url": "/gyik/" }
     ]
   },
   { "label": "Blog", "url": "/blog/" },

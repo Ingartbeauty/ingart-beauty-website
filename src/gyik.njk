@@ -1,0 +1,52 @@
+---
+layout: base.njk
+permalink: "/gyik/"
+metaTitle: "Gyakori kérdések – sminktetoválás és arckezelés | INGART"
+metaDesc: "Gyakori kérdések és válaszok kezelésenként: szemöldök-, ajak- és szemhéjtetoválás, szempillasűrítés, arckezelések, szempilla lifting és tetoválás-eltávolítás."
+crumbs:
+  - { label: "GYIK", url: "/gyik/" }
+---
+    {#- ===== GYIK-gyűjtőoldal. A kérdések a src/_data/services.js fájlból jönnek (minden kezelés "faq" listája), itt nem kell külön szerkeszteni. ===== -#}
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>GYIK</span></nav>
+          <p class="eyebrow">GYIK</p>
+          <h1>Gyakori <em>kérdések</em></h1>
+          <p class="page-hero__lead">A leggyakoribb kérdések kezelésenként csoportosítva. Minden csoport alatt megtalálod a kezelés saját oldalát a részletekkel és az árakkal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container gyik">
+        <nav class="gyik__jump reveal" aria-label="Ugrás kezeléshez">
+          {%- for s in services %}{% if s.faq and s.faq.length %}
+          <a href="#{{ s.slug }}">{{ s.navLabel }}</a>
+          {%- endif %}{% endfor %}
+        </nav>
+
+        {%- for s in services %}{% if s.faq and s.faq.length %}
+        <section class="gyik__group faq faq--page" id="{{ s.slug }}">
+          <div class="gyik__head reveal">
+            <h2 class="h2"><a href="/{{ s.slug }}/">{{ s.navLabel }}</a></h2>
+            <a class="link-arrow" href="/{{ s.slug }}/">A kezelés oldala</a>
+          </div>
+          <div class="faq__list">
+            {%- for f in s.faq %}
+            <details class="faq__item reveal">
+              <summary>{{ f.q }}</summary>
+              <div class="faq__answer"><p>{{ f.a | safe }}</p>
+                <p class="gyik__back"><a href="/{{ s.slug }}/">Tovább: {{ s.navLabel }} →</a></p></div>
+            </details>
+            {%- endfor %}
+          </div>
+        </section>
+        {%- endif %}{% endfor %}
+
+        <div class="gyik__cta reveal">
+          <p>Nem találtad meg a választ? Írj nekünk, szívesen segítünk.</p>
+          <a class="btn btn--solid" href="/kapcsolat/">Kapcsolat</a>
+        </div>
+      </div>
+    </section>
