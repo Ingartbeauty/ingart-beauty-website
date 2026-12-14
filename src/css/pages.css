@@ -461,3 +461,39 @@ body { padding-bottom: var(--bottom-bar); background-color: var(--black); }
 .gyik__cta { text-align: center; padding: 40px 24px; background: var(--champagne); }
 .gyik__cta p { font-family: var(--serif); font-size: 24px; margin: 0 0 18px; color: var(--black); }
 .faq__all { text-align: center; margin: 34px 0 0; }
+
+
+/* ===== 2026-12-12: keskeny fejléc, a logó külön téglalapban balra fent, a sávon túllógva ===== */
+:root { --logo-card-w: 196px; }
+.header__inner { position: relative; }
+.header__row, .header.is-scrolled .header__row { height: 62px; grid-template-columns: 1fr auto; }
+.logo {
+  position: absolute; left: 0; top: 10px; z-index: 3;
+  width: var(--logo-card-w); padding: 16px 18px 14px;
+  background: var(--ivory); border: 1px solid var(--gold);
+  box-shadow: 0 22px 40px -22px rgba(0,0,0,.6);
+  justify-self: auto; align-items: center; text-align: center;
+}
+.logo::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(179,154,122,.35); pointer-events: none; }
+.logo__mark, .header.is-scrolled .logo__mark { height: 118px; }
+.header.is-scrolled .logo__sub { display: block; }
+.header__left { padding-left: calc(var(--logo-card-w) + 28px); }
+@media (min-width: 1025px) { .nav { padding-left: calc(var(--logo-card-w) + 24px); justify-content: space-between; gap: 8px; } }
+@media (max-width: 1024px) {
+  :root { --logo-card-w: 112px; }
+  .header__row, .header.is-scrolled .header__row { height: 64px; grid-template-columns: 1fr auto; }
+  .logo { top: 6px; padding: 9px 10px; align-items: center; }
+  .logo::after { inset: 3px; }
+  .logo__mark, .header.is-scrolled .logo__mark { height: 76px; }
+  .logo__sub, .header.is-scrolled .logo__sub { display: none; }
+  .header__left { display: none; }
+  .header__right { grid-column: 2; }
+}
+.logo__sub { font-size: 8px; letter-spacing: .22em; white-space: nowrap; padding-left: .22em; }
+@media (min-width: 1025px) and (max-width: 1240px) {
+  :root { --logo-card-w: 168px; }
+  .logo { padding: 13px 14px 12px; }
+  .logo__mark, .header.is-scrolled .logo__mark { height: 100px; }
+  .nav a:not(.btn) { font-size: 10px; letter-spacing: .09em; }
+  .header__left { padding-left: calc(var(--logo-card-w) + 20px); }
+}
