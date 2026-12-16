@@ -41,8 +41,9 @@ scripts:
           </div>
           {%- endif %}
         </div>
-        <div class="page-hero__media">
+        <div class="page-hero__media page-hero__media--zoom" data-gallery-open role="button" tabindex="0" aria-label="Képek megnyitása nagyban" data-title="{{ service.heroAlt }}">
           <div class="frame frame--arch"><img src="{{ service.heroImage }}" alt="{{ service.heroAlt }}" width="600" height="800"></div>
+          <span class="page-hero__zoom" aria-hidden="true">{% if service.worksCat or galleries[service.slug] %}Képek megnyitása{% else %}Kép nagyítása{% endif %}</span>
         </div>
       </div>
     </section>
@@ -130,7 +131,7 @@ scripts:
     </section>
     {%- endif %}
 
-    {%- set ws = works | where("cats", service.worksCat) | limit(4) if service.worksCat else [] %}
+    {%- set ws = works | where("cats", service.worksCat) if service.worksCat else [] %}
     {%- if ws.length %}
     <section class="section section--champagne">
       <div class="container">
@@ -138,15 +139,16 @@ scripts:
           <p class="eyebrow">Munkáink</p>
           <h2 class="h2">{{ worksMeta.catLabels[service.worksCat] }} <em>– valódi eredmények</em></h2>
         </div>
-        <div class="member-works">
+        {#- Az első 4 kép látszik, de nagyításkor a terület összes képe lapozható. -#}
+        <div class="member-works" data-lightbox-all>
           {%- for w in ws %}
-          <figure class="work reveal" data-title="{{ w.title }}" data-meta="{{ worksMeta.artistLabels[w.artist] }}">
+          <figure class="work{% if loop.index > 4 %} work--more{% else %} reveal{% endif %}" data-title="{{ w.title }}" data-meta="{{ worksMeta.artistLabels[w.artist] }}">
             <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}" loading="lazy">
             <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{{ worksMeta.artistLabels[w.artist] }}</span></figcaption>
           </figure>
           {%- endfor %}
         </div>
-        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/osszes/?terulet={{ service.worksCat }}">Még több {{ worksMeta.catLabels[service.worksCat] | lower }}munka</a></p>
+        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/?terulet={{ service.worksCat }}">Mind a {{ ws.length }} {{ worksMeta.catLabels[service.worksCat] | lower }}munka</a></p>
       </div>
     </section>
     {%- endif %}

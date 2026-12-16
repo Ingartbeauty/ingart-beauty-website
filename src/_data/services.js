@@ -6,7 +6,7 @@
 // Az árak a Fresha foglalási oldalról származnak; ha ott változik, itt is írd át.
 
 const PMU = { label: "Sminktetoválás", url: "/sminktetovalas-budapest/" };
-const AEST = { label: "Arckezelések", url: "/arckezelesek-budapest/" };
+const AEST = { label: "Esztétikai kezelések", url: "/arckezelesek-budapest/" };
 
 const services = [
   /* ============================ PERMANENT MAKEUP ============================ */
@@ -471,10 +471,10 @@ const services = [
   {
     slug: "arckezelesek-budapest",
     group: "aesthetics",
-    navLabel: "Arckezelések",
+    navLabel: "Esztétikai kezelések",
     serviceType: "Arckezelés",
-    eyebrow: "Arckezelések · Budapest VI. kerület",
-    h1: "Arckezelések Budapesten – <em>high-tech bőrápolás, személyre szabva</em>",
+    eyebrow: "Esztétikai kezelések · Budapest VI. kerület",
+    h1: "Esztétikai kezelések Budapesten – <em>high-tech bőrápolás, személyre szabva</em>",
     metaTitle: "Arckezelés Budapest – koreai és Green Peel | INGART",
     metaDesc:
       "Prémium arckezelések Budapesten, a VI. kerületben: koreai mikrotűs kezelések, Green Peel gyógynövényes bőrmegújítás és szempilla lifting. Foglalj online!",
@@ -526,7 +526,7 @@ const services = [
     parent: AEST,
     navLabel: "Koreai mikrotűs kezelések",
     serviceType: "Koreai mikrotűs arckezelés",
-    eyebrow: "Koreai high-tech · Arckezelések",
+    eyebrow: "Koreai high-tech · Esztétikai kezelések",
     h1: "Koreai mikrotűs arckezelés Budapesten – <em>négy célzott kezelés</em>",
     metaTitle: "Koreai mikrotűs arckezelés Budapest | INGART Aesthetics",
     metaDesc:
@@ -612,7 +612,7 @@ const services = [
     parent: AEST,
     navLabel: "Green Peel",
     serviceType: "Green Peel gyógynövényes peeling",
-    eyebrow: "Green Peel · Arckezelések",
+    eyebrow: "Green Peel · Esztétikai kezelések",
     h1: "Green Peel Budapesten – <em>gyógynövényes bőrmegújítás</em>",
     metaTitle: "Green Peel Budapest – gyógynövényes bőrmegújítás | INGART",
     metaDesc:
@@ -752,9 +752,9 @@ const services = [
   {
     slug: "sminktetovalas-eltavolitas-budapest",
     group: "laser",
-    navLabel: "Tetoválás-eltávolítás",
+    navLabel: "Tetováláseltávolítás",
     serviceType: "Sminktetoválás-eltávolítás (lézeres és enzimes)",
-    eyebrow: "Tetoválás-eltávolítás · Budapest VI. kerület",
+    eyebrow: "Tetováláseltávolítás · Budapest VI. kerület",
     priceFromHuf: 25000,
     h1: "Sminktetoválás-eltávolítás Budapesten – <em>a múlt pigmentjei nélkül</em>",
     metaTitle: "Sminktetoválás-eltávolítás Budapest – lézer, enzim | INGART",
@@ -782,12 +782,12 @@ const services = [
     menuTitle: "Két módszer, egy cél",
     menu: [
       {
-        name: "Lézeres tetoválás-eltávolítás",
+        name: "Lézeres tetováláseltávolítás",
         text: "Célzott lézertechnológiával bontjuk le a festékpigmenteket, miközben a környező bőr és a szőrtüszők nem sérülnek. Már az első alkalom után látványos a halványodás, a végleges eredményhez azonban több kezelés kell.",
         for: "Sötét, szürkés, elszíneződött pigmentekre",
       },
       {
-        name: "Enzimes tetoválás-eltávolítás",
+        name: "Enzimes tetováláseltávolítás",
         text: "Speciális enzimes oldatot juttatunk a bőrbe, amely fellazítja a pigmentet, és segíti a fokozatos távozását. Kíméletes eljárás, amely a bőr regenerációját is támogatja.",
         for: "Sárgás, zöldes és világos pigmentekre, amelyeket a lézer már nem tud kezelni",
       },

@@ -10,7 +10,7 @@
     ]
   },
   {
-    "label": "Arckezelések",
+    "label": "Esztétikai kezelések",
     "url": "/arckezelesek-budapest/",
     "children": [
       { "label": "Koreai mikrotűs kezelések", "url": "/koreai-mikrotus-arckezeles-budapest/" },
@@ -18,7 +18,7 @@
       { "label": "Szempilla lifting", "url": "/szempilla-lifting-budapest/" }
     ]
   },
-  { "label": "Eltávolítás", "url": "/sminktetovalas-eltavolitas-budapest/" },
+  { "label": "Tetováláseltávolítás", "url": "/sminktetovalas-eltavolitas-budapest/" },
   { "label": "Árlista", "url": "/arlista/" },
   {
     "label": "Munkáink",
@@ -27,7 +27,7 @@
       { "label": "Szologhjan Inga", "url": "/munkaink/szologhjan-inga/" },
       { "label": "Niki", "url": "/munkaink/niki/" },
       { "label": "Noémi", "url": "/munkaink/noemi/" },
-      { "label": "Összes munka", "url": "/munkaink/osszes/" }
+      { "label": "Összes munka", "url": "/munkaink/" }
     ]
   },
   { "label": "Oktatás", "url": "/ingart-academy/" },

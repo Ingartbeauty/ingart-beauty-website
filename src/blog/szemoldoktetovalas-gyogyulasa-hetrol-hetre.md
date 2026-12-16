@@ -86,4 +86,4 @@ Ilyenkor nekünk is jelezd, hogy lássuk, mi történik.
 
 ## Ha most készülsz rá
 
-Foglalj úgy, hogy a kezelés utáni első tíz napban ne legyen esküvőd vagy fotózásod, és a síút se essen a gyógyulás heteire. A korrekciót érdemes rögtön az első alkalom után beírni a naptárba 6–8 hétre. A korrekció és a későbbi frissítés közti különbségről a [sminktetoválás](/sminktetovalas-budapest/) oldalunkon olvashatsz. Ha friss és gyógyult szemöldököt szeretnél egymás mellett látni, nézd meg a [munkáinkat](/munkaink/osszes/).
+Foglalj úgy, hogy a kezelés utáni első tíz napban ne legyen esküvőd vagy fotózásod, és a síút se essen a gyógyulás heteire. A korrekciót érdemes rögtön az első alkalom után beírni a naptárba 6–8 hétre. A korrekció és a későbbi frissítés közti különbségről a [sminktetoválás](/sminktetovalas-budapest/) oldalunkon olvashatsz. Ha friss és gyógyult szemöldököt szeretnél egymás mellett látni, nézd meg a [munkáinkat](/munkaink/).

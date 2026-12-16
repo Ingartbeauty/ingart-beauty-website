@@ -1,5 +1,5 @@
 /* Munkáink oldal: szűrés szakember és terület szerint, keresés, nagyítás.
-   A szűrők az URL-ben is megjelennek (pl. /munkaink/osszes/?szakember=niki&terulet=szemoldok),
+   A szűrők az URL-ben is megjelennek (pl. /munkaink/?szakember=niki&terulet=szemoldok),
    így más oldalakról közvetlenül egy szűrt nézetre lehet hivatkozni. */
 (function () {
   'use strict';

@@ -26,7 +26,7 @@ Az oldalak címei:
 - `/sminktetovalas-budapest/`, `/szemoldoktetovalas-budapest/`, `/ajaktetovalas-budapest/`, `/szemhejtetovalas-budapest/`, `/szempillasurites-budapest/`
 - `/arckezelesek-budapest/`, `/koreai-mikrotus-arckezeles-budapest/`, `/green-peel-budapest/`, `/szempilla-lifting-budapest/`
 - `/sminktetovalas-eltavolitas-budapest/`, `/ingart-academy/`
-- `/munkaink/` (a három szakember), `/munkaink/osszes/` (minden kép, szűrővel)
+- `/munkaink/` (a három szakember), `/munkaink/` (minden kép, szűrővel)
 - `/munkaink/szologhjan-inga/`, `/munkaink/niki/`, `/munkaink/noemi/` (kép, bemutatkozás, munkák)
 - `/csapat/` (Rólunk)
 - `/arlista/`, `/blog/`, `/kapcsolat/`
@@ -93,3 +93,8 @@ Ezután a böngészőben: http://localhost:8765
 
 - **Betűtípusok**: saját tárhelyről (`src/fonts/`, `src/css/fonts.css`), nem a Google szervereiről. Új betűtípust ugyanígy, fájlként kell hozzáadni.
 - **Főoldali kezelésválasztó** („Melyik kezelés való neked?") és a főoldali GYIK az `src/index.njk`-ban van; a GYIK a sminktetoválás oldal első 4 kérdését veszi át a services.js-ből.
+
+## 2026-12-16: Inga kérései
+- Munkáink (`/munkaink/`, `src/munkaink.njk`) = az összes kép szűrőkkel, alatta a három szakember. A régi `/munkaink/osszes/` ide irányít át (netlify.toml). A tetováláseltávolítás és a szempilla lifting képei a `galleries.json`-ból kerülnek be, a területek listája a `worksMeta.json`-ban van.
+- Kezelésoldalak: az oldalsó nyitókép kattintható (`data-gallery-open`), az oldal első galériáját nyitja meg; a „Munkáink” blokkban 4 kép látszik, de nagyításkor a terület összes képe lapozható (`data-lightbox-all`, `.work--more`).
+- Menü: „Esztétikai kezelések” (URL maradt `/arckezelesek-budapest/`), „Tetováláseltávolítás”. A nyitóban INGART felirat + „Where Beauty Meets Art”.

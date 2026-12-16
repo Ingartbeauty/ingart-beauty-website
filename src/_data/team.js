@@ -89,7 +89,7 @@ const team = [
     photoAlt: "Niki, az INGART Beauty kozmetikusa és sminktetoválója",
     metaTitle: "Niki – kozmetikus, sminktetováló, Budapest | INGART Beauty",
     metaDesc:
-      "Niki az INGART Beauty kozmetikusa és sminktetoválója. Szemöldöktetoválás, szempillasűrítés, mikrotűs és hámlasztó arckezelések, tetoválás-eltávolítás.",
+      "Niki az INGART Beauty kozmetikusa és sminktetoválója. Szemöldöktetoválás, szempillasűrítés, mikrotűs és hámlasztó arckezelések, tetováláseltávolítás.",
     short:
       "Több éve dolgozik a szakmában. Kedvencei a szemöldöktetoválás és a szempillasűrítés, arckezeléseinél a bőr egészsége az első.",
     badges: ["Powder Brows 1. helyezett", "PMU és arckezelések"],
@@ -97,7 +97,7 @@ const team = [
 <p>Niki több éve dolgozik a szakmában, számára a kozmetika valódi hivatás. Kedvencei közé tartozik a szemöldöktetoválás és a szempillasűrítés; ezeknél természetes, harmonikus eredményre törekszik. Powder Brows kategóriában versenyen is első helyezést ért el.</p>
 <p>Kiemelten fontos számára a bőr egészsége és természetes szépsége. Arckezelései során mikrotűs és hámlasztó kezelésekkel dolgozik, minden esetben a vendég igényeire szabva.</p>
 <p>A vendégek a kedvességét és a részletes tájékoztatást emelik ki: minden kérdésre szakszerű választ ad, és a kezelés előtt elmondja, mire számíthatsz.</p>`,
-    specialties: ["Púderes szemöldöktetoválás", "Szempillasűrítés", "Koreai mikrotűs arckezelés", "Green Peel", "Tetoválás-eltávolítás"],
+    specialties: ["Púderes szemöldöktetoválás", "Szempillasűrítés", "Koreai mikrotűs arckezelés", "Green Peel", "Tetováláseltávolítás"],
     services: [
       "szemoldoktetovalas-budapest",
       "szempillasurites-budapest",

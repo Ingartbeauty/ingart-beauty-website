@@ -22,6 +22,12 @@
   to = "/munkaink/noemi/"
   status = 301
 
+# Az összes munka a Munkáink főoldalára került (2026-12)
+[[redirects]]
+  from = "/munkaink/osszes/*"
+  to = "/munkaink/"
+  status = 301
+
 [[redirects]]
   from = "/lezeres-szortelenites-budapest/"
   to = "/sminktetovalas-eltavolitas-budapest/"

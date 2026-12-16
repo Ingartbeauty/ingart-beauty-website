@@ -1,15 +1,65 @@
 {
   "artists": [
-    { "key": "inga", "label": "Inga", "url": "/munkaink/szologhjan-inga/" },
-    { "key": "niki", "label": "Niki", "url": "/munkaink/niki/" },
-    { "key": "noemi", "label": "Noémi", "url": "/munkaink/noemi/" }
+    {
+      "key": "inga",
+      "label": "Inga",
+      "url": "/munkaink/szologhjan-inga/"
+    },
+    {
+      "key": "niki",
+      "label": "Niki",
+      "url": "/munkaink/niki/"
+    },
+    {
+      "key": "noemi",
+      "label": "Noémi",
+      "url": "/munkaink/noemi/"
+    }
   ],
-  "artistLabels": { "inga": "Inga", "niki": "Niki", "noemi": "Noémi", "ingart": "INGART stúdió" },
+  "artistLabels": {
+    "inga": "Inga",
+    "niki": "Niki",
+    "noemi": "Noémi",
+    "ingart": "INGART stúdió"
+  },
   "cats": [
-    { "key": "szemoldok", "label": "Szemöldök", "url": "/szemoldoktetovalas-budapest/" },
-    { "key": "ajak", "label": "Ajak", "url": "/ajaktetovalas-budapest/" },
-    { "key": "szemhej", "label": "Szemhéj", "url": "/szemhejtetovalas-budapest/" },
-    { "key": "szempillasurites", "label": "Szempillasűrítés", "url": "/szempillasurites-budapest/" }
+    {
+      "key": "szemoldok",
+      "label": "Szemöldök",
+      "url": "/szemoldoktetovalas-budapest/"
+    },
+    {
+      "key": "ajak",
+      "label": "Ajak",
+      "url": "/ajaktetovalas-budapest/"
+    },
+    {
+      "key": "szemhej",
+      "label": "Szemhéj",
+      "url": "/szemhejtetovalas-budapest/"
+    },
+    {
+      "key": "szempillasurites",
+      "label": "Szempillasűrítés",
+      "url": "/szempillasurites-budapest/"
+    },
+    {
+      "key": "eltavolitas",
+      "label": "Tetováláseltávolítás",
+      "url": "/sminktetovalas-eltavolitas-budapest/"
+    },
+    {
+      "key": "lifting",
+      "label": "Szempilla lifting",
+      "url": "/szempilla-lifting-budapest/"
+    }
   ],
-  "catLabels": { "szemoldok": "Szemöldök", "ajak": "Ajak", "szemhej": "Szemhéj", "szempillasurites": "Szempillasűrítés" }
+  "catLabels": {
+    "szemoldok": "Szemöldök",
+    "ajak": "Ajak",
+    "szemhej": "Szemhéj",
+    "szempillasurites": "Szempillasűrítés",
+    "eltavolitas": "Tetováláseltávolítás",
+    "lifting": "Szempilla lifting"
+  }
 }

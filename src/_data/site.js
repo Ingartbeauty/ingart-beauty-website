@@ -11,7 +11,7 @@ module.exports = {
   slogan: "Where Beauty Meets Art",
   tagline: "Harmónia. Elegancia. Természetesség.",
   description:
-    "Prémium sminktetoválás, koreai high-tech arckezelések, Green Peel és lézeres tetoválás-eltávolítás Budapest szívében, a VI. kerületben.",
+    "Prémium sminktetoválás, koreai high-tech arckezelések, Green Peel és lézeres tetováláseltávolítás Budapest szívében, a VI. kerületben.",
   phone: "+36303593332",
   phoneDisplay: "+36 30 359 3332",
   email: "ingart.beauty@gmail.com",

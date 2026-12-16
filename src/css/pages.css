@@ -556,3 +556,33 @@ body { padding-bottom: var(--bottom-bar); background-color: var(--black); }
   .posts--list .post-card p:not(.post-card__meta) { display: none; }
   .posts--list .post-card__meta { font-size: 10px; letter-spacing: .14em; }
 }
+
+/* ---------- 2026-12-16 (2): Inga kérései – INGART felirat a nyitóban, kattintható oldalsó képek ---------- */
+.hero__title--brand { margin-bottom: 20px; }
+.hero__brand { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 6.2vw, 92px); letter-spacing: .14em; line-height: 1; margin-right: -.14em; }
+.hero__slogan { display: block; font-family: var(--script); font-size: clamp(28px, 2.9vw, 42px); line-height: 1.15; letter-spacing: 0; color: var(--s-accent-soft); margin-top: 10px; white-space: nowrap; }
+@media (max-width: 640px) {
+  .hero__brand { font-size: clamp(44px, 14vw, 60px); }
+  .hero__slogan { font-size: clamp(25px, 7.4vw, 32px); }
+}
+
+.page-hero__media--zoom { cursor: zoom-in; }
+.page-hero__media--zoom:focus-visible { outline: 2px solid var(--gold); outline-offset: 18px; }
+.page-hero__zoom { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); padding: 8px 16px; background: rgba(20,16,13,.72); color: var(--ivory); border: 1px solid rgba(179,154,122,.7); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transition: background .25s; }
+.page-hero__media--zoom:hover .page-hero__zoom { background: var(--gold); color: var(--black); }
+.work--more { display: none; }
+.people--onchamp .person { background: var(--ivory); }
+/* Hosszabb menüfeliratok (Esztétikai kezelések, Tetováláseltávolítás): kisebb betű, hogy kiférjen */
+@media (min-width: 1025px) {
+  .nav .nav__item .nav__link { font-size: 12px; letter-spacing: .12em; }
+}
+@media (min-width: 1025px) and (max-width: 1240px) {
+  .nav .nav__item .nav__link { font-size: 10px; letter-spacing: .05em; }
+  .nav .nav__item.has-sub > .nav__link { padding-right: 11px; }
+}
+/* Munkáink: alacsony nyitó, hogy a képek rögtön látsszanak */
+.page-hero--compact { padding-block: clamp(28px, 3.4vw, 46px) clamp(26px, 3vw, 40px); }
+.page-hero--compact h1 { font-size: clamp(32px, 3.6vw, 50px); }
+.page-hero--compact .page-hero__lead { margin-bottom: 0; }
+.page-hero--compact + .section { padding-top: clamp(32px, 4vw, 52px); }
+@media (max-width: 1024px) { .page-hero--compact { padding-top: 58px; } }

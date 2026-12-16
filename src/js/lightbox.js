@@ -33,7 +33,9 @@
   var open = function (el) {
     // Csak az éppen látható képek között lapozunk, ugyanabban a galériában (szűrés után is jó).
     var group = el.parentElement;
-    list = Array.prototype.filter.call(group.querySelectorAll('.work'), function (w) { return !w.hidden && w.offsetParent !== null; });
+    // data-lightbox-all: a rejtett (work--more) képek is lapozhatók.
+    var all = group.hasAttribute('data-lightbox-all');
+    list = Array.prototype.filter.call(group.querySelectorAll('.work'), function (w) { return !w.hidden && (all || w.offsetParent !== null); });
     if (list.indexOf(el) < 0) list = [el];
     show(list.indexOf(el));
     if (!box.open) box.showModal();
@@ -43,6 +45,17 @@
     el.addEventListener('click', function () { open(el); });
     el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); }
+    });
+  });
+  // Oldalsó (nyitó) kép: az oldal első galériáját nyitja meg; ha nincs galéria, magát a képet.
+  Array.prototype.forEach.call(document.querySelectorAll('[data-gallery-open]'), function (el) {
+    var go = function () {
+      var first = document.querySelector('.member-works .work, .works-grid .work');
+      open(first || el);
+    };
+    el.addEventListener('click', go);
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); }
     });
   });
   prevBtn.addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
