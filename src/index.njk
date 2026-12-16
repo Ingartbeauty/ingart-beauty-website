@@ -72,6 +72,31 @@ bodyClass: home
       </div>
     </section>
 
+    <!-- ===== KEZELÉSVÁLASZTÓ – új érdeklődőknek ===== -->
+    <section class="section guide" id="melyik-kezeles">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Először jársz nálunk?</p>
+          <h2 class="h2">Melyik kezelés <em>való neked?</em></h2>
+          <p class="section-head__lead">Válaszd ki, mit szeretnél elérni, és megmutatjuk a hozzá illő kezelést.</p>
+        </div>
+        <div class="guide__grid">
+          <a class="guide__item reveal" href="/szemoldoktetovalas-budapest/"><span class="guide__want">Rendezett, formás szemöldököt szeretnék smink nélkül is</span><span class="guide__to">Szemöldöktetoválás</span></a>
+          <a class="guide__item reveal" href="/ajaktetovalas-budapest/"><span class="guide__want">Élénkebb ajakszínt és szebb kontúrt szeretnék</span><span class="guide__to">Ajaktetoválás</span></a>
+          <a class="guide__item reveal" href="/szemhejtetovalas-budapest/"><span class="guide__want">Hangsúlyosabb tekintetet szeretnék napi sminkelés nélkül</span><span class="guide__to">Szemhéjtetoválás</span></a>
+          <a class="guide__item reveal" href="/szempilla-lifting-budapest/"><span class="guide__want">Ívelt, dúsabb hatású szempillát szeretnék műszempilla nélkül</span><span class="guide__to">Szempilla lifting</span></a>
+          <a class="guide__item reveal" href="/arckezelesek-budapest/"><span class="guide__want">Frissebb, egyenletesebb bőrt szeretnék</span><span class="guide__to">Arckezelések</span></a>
+          <a class="guide__item reveal" href="/sminktetovalas-eltavolitas-budapest/"><span class="guide__want">Egy régi sminktetoválástól szeretnék megszabadulni</span><span class="guide__to">Tetoválás-eltávolítás</span></a>
+        </div>
+        <div class="guide__steps reveal">
+          <div><span class="about__value-num">01</span><h3>Válassz kezelést</h3><p>Nézd meg a kezelés oldalát és <a href="/munkaink/">a munkáinkat</a>.</p></div>
+          <div><span class="about__value-num">02</span><h3>Válassz szakembert</h3><p>Az <a href="/arlista/">árlistán</a> látod, kinél mennyibe kerül.</p></div>
+          <div><span class="about__value-num">03</span><h3>Foglalj időpontot</h3><p>Online, telefonon vagy üzenetben – <a href="/kapcsolat/#foglalas">itt találod a lehetőségeket</a>.</p></div>
+        </div>
+        <p class="section-foot reveal">Nem tudod eldönteni? <a class="link-arrow" href="/kapcsolat/">Írj nekünk, segítünk választani</a></p>
+      </div>
+    </section>
+
     <!-- ===== 02 ABOUT ===== -->
     <section class="about section" id="about">
       <div class="container about__grid">
@@ -121,14 +146,14 @@ bodyClass: home
             <span class="link-arrow">Részletek</span>
           </a>
           <a href="/arckezelesek-budapest/" class="pillar reveal">
-            <div class="pillar__img"><img src="/images/salon-3.jpg" alt="Kezelőszoba – arckezelések" loading="lazy"></div>
+            <div class="pillar__img"><img src="/images/gallery/t/lifting-05.jpg" alt="Szempilla lifting az INGART Beauty szalonban" loading="lazy"></div>
             <span class="pillar__num">02</span>
             <h3>Arckezelések</h3>
             <p>High-tech bőrápolás: koreai mikrotűs kezelések, Green Peel, szempilla lifting.</p>
             <span class="link-arrow">Részletek</span>
           </a>
           <a href="/sminktetovalas-eltavolitas-budapest/" class="pillar reveal">
-            <div class="pillar__img"><img src="/images/salon-2.jpg" alt="INGART Beauty recepció" loading="lazy"></div>
+            <div class="pillar__img"><img src="/images/gallery/t/eltavolitas-06.jpg" alt="Szemöldöktetoválás lézeres eltávolítása – kezelés előtt" loading="lazy"></div>
             <span class="pillar__num">03</span>
             <h3>Tetoválás-eltávolítás</h3>
             <p>A múlt pigmentjei nélkül. Lézeres, enzimes és carbon tetoválás-eltávolítás.</p>
@@ -200,6 +225,26 @@ bodyClass: home
             <footer>Noémi P. · Lézeres tetoválás-eltávolítás</footer>
           </blockquote>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== GYAKORI KÉRDÉSEK (a sminktetoválás oldal kérdéseiből; szerkesztés: src/_data/services.js) ===== -->
+    {%- set homeFaq = (services | bySlugs(["sminktetovalas-budapest"]))[0].faq | limit(4) %}
+    <section class="faq faq--page section" id="gyik">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">GYIK</p>
+          <h2 class="h2">Gyakori <em>kérdések</em></h2>
+        </div>
+        <div class="faq__list">
+          {%- for f in homeFaq %}
+          <details class="faq__item reveal">
+            <summary>{{ f.q }}</summary>
+            <div class="faq__answer"><p>{{ f.a | safe }}</p></div>
+          </details>
+          {%- endfor %}
+        </div>
+        <p class="faq__all reveal"><a class="link-arrow" href="/gyik/">Összes gyakori kérdés</a></p>
       </div>
     </section>
 

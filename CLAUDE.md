@@ -90,3 +90,6 @@ Ezután a böngészőben: http://localhost:8765
 
 - **GYIK-oldal (/gyik/)**: `src/gyik.njk` automatikusan összegyűjti minden kezelés `faq` listáját a `src/_data/services.js`-ből, és visszalinkel a kezelés oldalára. Kérdést csak a services.js-ben kell szerkeszteni.
 - **Alsó fekete sáv** (`.bottom-bar`, `--bottom-bar` a pages.css-ben): a Netlify jelvényének helye, hogy ne takarja az időpontfoglaló gombot. Ha a jelvény megszűnik, a `--bottom-bar` értékét 0-ra lehet állítani.
+
+- **Betűtípusok**: saját tárhelyről (`src/fonts/`, `src/css/fonts.css`), nem a Google szervereiről. Új betűtípust ugyanígy, fájlként kell hozzáadni.
+- **Főoldali kezelésválasztó** („Melyik kezelés való neked?") és a főoldali GYIK az `src/index.njk`-ban van; a GYIK a sminktetoválás oldal első 4 kérdését veszi át a services.js-ből.

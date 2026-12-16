@@ -1,7 +1,7 @@
 // INGART Beauty – Eleventy beállítás
 // Forrás: src/  →  kész oldal: _site/  (ezt teszi ki a Netlify)
 module.exports = function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/images": "images" });
+  eleventyConfig.addPassthroughCopy({ "src/css": "css", "src/js": "js", "src/images": "images", "src/fonts": "fonts" });
 
   // Dátum magyarul: 2026. december 1.
   eleventyConfig.addFilter("huDate", (d) =>

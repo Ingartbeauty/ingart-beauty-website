@@ -12,7 +12,7 @@ crumbs:
           <nav class="crumbs" aria-label="Morzsamenü"><a href="/">Főoldal</a><span aria-hidden="true">/</span><span>Blog</span></nav>
           <p class="eyebrow">INGART Blog</p>
           <h1>Sminktetoválás, bőrápolás, <em>trendek</em></h1>
-          <p class="page-hero__lead">Hetente új cikk arról, amit a vendégeink a leggyakrabban kérdeznek: technikák, gyógyulás, árak mögötti különbségek és a nemzetközi trendek.</p>
+          <p class="page-hero__lead">Cikkek arról, amit a vendégeink a leggyakrabban kérdeznek: technikák, gyógyulás, árak mögötti különbségek és a nemzetközi trendek.</p>
         </div>
       </div>
     </section>
@@ -20,7 +20,7 @@ crumbs:
     <section class="section">
       <div class="container">
         {%- if collections.posts.length %}
-        <div class="posts">
+        <div class="posts posts--list">
           {%- for p in collections.posts %}
           <a class="post-card{% if loop.first %} post-card--lead{% endif %} reveal" href="{{ p.url }}">
             <div class="post-card__img"><img src="{{ p.data.image }}" alt="{{ p.data.imageAlt or p.data.title }}"{% if not loop.first %} loading="lazy"{% endif %}></div>

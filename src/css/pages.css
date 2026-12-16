@@ -497,3 +497,62 @@ body { padding-bottom: var(--bottom-bar); background-color: var(--black); }
   .nav a:not(.btn) { font-size: 10px; letter-spacing: .09em; }
   .header__left { padding-left: calc(var(--logo-card-w) + 20px); }
 }
+
+
+/* ===== 2026-12-16: szakmai visszajelzés alapján – mobil nyitó, olvashatóság, kezelésválasztó, blog lista ===== */
+.hero__lead { color: var(--ivory); }
+@media (max-width: 1024px) {
+  /* Mobilon elöl a szlogen és a foglaló gomb, utána a fotó */
+  .hero__content { order: 1; }
+  .hero__image { order: 2; }
+  .hero__grid { gap: 36px; padding-top: 56px; }
+  .hero__title--simple .eyebrow { margin-bottom: 18px; }
+  .hero__lead { margin-bottom: 24px; }
+  .hero__actions { margin-bottom: 30px; }
+  .watermark--right { display: none; }
+}
+@media (max-width: 640px) {
+  .hero__grid { padding-top: 50px; }
+  .hero__lead { font-size: 16.5px; }
+  .hero__actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; }
+  .hero__facts { gap: 16px 26px; }
+}
+
+/* Kezelésválasztó */
+.guide__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.guide__item { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 26px 26px 22px; background: var(--champagne); border: 1px solid transparent; transition: border-color .3s, transform .3s var(--ease); }
+.guide__item:hover { border-color: var(--gold); transform: translateY(-3px); }
+.guide__want { font-family: var(--serif); font-size: 22px; line-height: 1.25; color: var(--black); }
+.guide__to { font-size: 11.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold-dark); }
+.guide__to::after { content: " →"; }
+.guide__steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; padding-top: 34px; border-top: 1px solid var(--s-line); }
+.guide__steps h3 { font-size: 22px; margin: 10px 0 6px; }
+.guide__steps p { font-size: 15px; color: var(--s-muted); margin: 0; }
+.guide__steps a { color: var(--s-accent); border-bottom: 1px solid currentColor; }
+.guide .section-foot { text-align: center; }
+@media (max-width: 900px) { .guide__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .guide__grid, .guide__steps { grid-template-columns: 1fr; }
+  .guide__item { padding: 20px 20px 18px; gap: 12px; }
+  .guide__want { font-size: 20px; }
+  .guide__steps { gap: 20px; }
+}
+
+/* Blog: tömör lista, kisebb képpel és címmel (5–10 cikk is jól elfér) */
+.post-card h2, .post-card h3 { font-size: 24px; line-height: 1.2; }
+.posts--list { grid-template-columns: 1fr; gap: 0; max-width: 980px; margin-inline: auto; }
+.posts--list .post-card, .posts--list .post-card--lead {
+  display: grid; grid-template-columns: 240px 1fr; gap: clamp(20px, 3vw, 36px); align-items: center;
+  padding: 26px 0; border-bottom: 1px solid var(--s-line);
+}
+.posts--list .post-card:first-child { padding-top: 0; }
+.posts--list .post-card__img { margin: 0; aspect-ratio: 4 / 3; }
+.posts--list .post-card h2, .posts--list .post-card--lead h2 { font-size: clamp(22px, 2.2vw, 28px); margin-bottom: 8px; }
+.posts--list .post-card p { font-size: 15px; margin-bottom: 10px; }
+@media (max-width: 640px) {
+  .posts--list .post-card, .posts--list .post-card--lead { grid-template-columns: 112px 1fr; gap: 16px; align-items: start; padding: 20px 0; }
+  .posts--list .post-card__img { aspect-ratio: 1; }
+  .posts--list .post-card h2, .posts--list .post-card--lead h2 { font-size: 20px; }
+  .posts--list .post-card p:not(.post-card__meta) { display: none; }
+  .posts--list .post-card__meta { font-size: 10px; letter-spacing: .14em; }
+}
