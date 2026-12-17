@@ -662,3 +662,9 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
   .people--thumbs .person { padding: 22px 0; }
   .people--thumbs .person__photo { width: 88px; height: 88px; max-width: 88px; margin-bottom: 14px; }
 }
+
+/* ---------- 2026-12-17: keskeny telefonon a hosszú gomb ne tolja szét az Inga-blokkot ---------- */
+.founder__grid > * { min-width: 0; }
+@media (max-width: 640px) {
+  .founder__more .btn { white-space: normal; text-align: center; justify-content: center; width: 100%; line-height: 1.5; }
+}
