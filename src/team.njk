@@ -11,6 +11,7 @@ scripts:
   - /js/lightbox.js
 ---
     {#- ===== Szakember aloldala: név, rögtön a munkái lapozható sávban, alatta portré, rövid bemutató és a hosszabb bemutatkozás. Szöveg: src/_data/team.js ===== -#}
+    {%- if not member.introFirst %}
     <section class="page-hero page-hero--plain page-hero--compact surface-mocha">
       <div class="container page-hero__grid">
         <div>
@@ -23,6 +24,7 @@ scripts:
         </div>
       </div>
     </section>
+    {%- endif %}
 
     {%- set worksStrip %}
     {#- ===== Képek elöl: a szakember munkái lapozható sávban, utána a bemutatkozás. ===== -#}
@@ -64,8 +66,17 @@ scripts:
     <section class="page-hero surface-mocha member-intro" id="bemutatkozas">
       <div class="container page-hero__grid">
         <div>
+          {%- if member.introFirst %}
+          {#- Összevont fejléc: nincs külön névsáv és kis kép, a teljes név és az alcím itt áll. -#}
+          <nav class="crumbs" aria-label="Morzsamenü">
+            <a href="/">Főoldal</a><span aria-hidden="true">/</span><a href="/munkaink/">Munkáink</a><span aria-hidden="true">/</span><span>{{ member.fullName }}</span>
+          </nav>
+          <p class="eyebrow">{{ member.tagline }}</p>
+          <h1 class="member-intro__title">{{ member.fullName }} <em>– {{ member.role | lower }}</em></h1>
+          {%- else %}
           <p class="eyebrow">Bemutatkozás</p>
           <h2 class="h2 member-intro__name">{{ member.name }}</h2>
+          {%- endif %}
           <p class="page-hero__lead">{{ member.short }}</p>
           <ul class="member-hero__badges">
             {%- for b in member.badges %}<li>{{ b }}</li>{% endfor %}
@@ -81,7 +92,7 @@ scripts:
           </div>
         </div>
         <div class="page-hero__media">
-          <div class="frame frame--arch"><img src="{{ member.introPhoto or member.photo }}" alt="{{ member.introPhotoAlt or member.photoAlt }}" width="600" height="800" loading="lazy"></div>
+          <div class="frame frame--arch"><img src="{{ member.introPhoto or member.photo }}" alt="{{ member.introPhotoAlt or member.photoAlt }}" width="600" height="800" {% if not member.introFirst %}loading="lazy"{% else %}fetchpriority="high"{% endif %}></div>
         </div>
       </div>
     </section>
