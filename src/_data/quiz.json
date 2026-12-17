@@ -1,5 +1,5 @@
 {
- "_megjegyzes": "A főoldali kezelésválasztó kérdőív. Minden válasz vagy egy következő kérdésre (next), vagy egy kezelésre (result = a kezelés oldalának címe a services.js-ből) mutat. A 'menu' a kezelés oldalán lévő kezeléslista sorszáma (0 = első), azt emeli ki az eredményben.",
+ "_megjegyzes": "A főoldali kezelésválasztó kérdőív. Minden válasz vagy egy következő kérdésre (next), vagy egy kezelésre (result = a kezelés oldalának címe a services.js-ből) mutat. A 'menu' a kezelés oldalán lévő kezeléslista sorszáma (0 = első), azt emeli ki az eredményben. Ha 'focus': true is szerepel, az eredmény címe és leírása ez a kiemelt kezelés lesz, nem az egész oldalé (pl. szemöldöklaminálás a szempilla lifting oldalán).",
  "start": "cel",
  "questions": {
   "cel": {
@@ -37,7 +37,8 @@
     {
      "label": "Van elég szál, csak rendezetlen, és még nem döntöttem a tetoválás mellett",
      "result": "szempilla-lifting-budapest",
-     "menu": 2
+     "menu": 2,
+     "focus": true
     },
     {
      "label": "Régi tetoválás van rajta, ami elszíneződött vagy nem tetszik a formája",

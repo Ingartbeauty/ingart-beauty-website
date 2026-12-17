@@ -50,8 +50,23 @@
     if (!card) { window.location.href = '/' + o.result + '/'; return; }
     stage.hidden = true;
     hideResults();
+    var title = card.querySelector('.quiz__title');
+    var lead = card.querySelector('.quiz__lead');
+    var facts = card.querySelector('.quiz__facts');
+    if (!title.dataset.base) { title.dataset.base = title.textContent; lead.dataset.base = lead.textContent; }
+    title.textContent = title.dataset.base;
+    lead.textContent = lead.dataset.base;
+    if (facts) facts.hidden = false;
     Array.prototype.forEach.call(card.querySelectorAll('.quiz__pick'), function (p) {
-      p.hidden = String(o.menu) !== p.getAttribute('data-menu');
+      var mine = String(o.menu) === p.getAttribute('data-menu');
+      p.hidden = !mine;
+      // focus: az eredmény a kiemelt kezelésről szóljon, ne az egész oldalról
+      if (mine && o.focus) {
+        title.textContent = p.getAttribute('data-name');
+        lead.textContent = p.getAttribute('data-text');
+        if (facts) facts.hidden = true;
+        p.hidden = true;
+      }
     });
     card.hidden = false;
     card.querySelector('.quiz__title').focus({ preventScroll: true });

@@ -103,7 +103,7 @@ scripts:
             <p class="eyebrow">Neked ezt ajánljuk</p>
             <h3 class="quiz__title" tabindex="-1">{{ r.navLabel }}</h3>
             {%- for m in r.menu %}
-            <p class="quiz__pick" data-menu="{{ loop.index0 }}" hidden><strong>{{ m.name }}</strong> {{ m.for }}</p>
+            <p class="quiz__pick" data-menu="{{ loop.index0 }}" data-name="{{ m.name }}" data-text="{{ m.text }}" hidden><strong>{{ m.name }}</strong> {{ m.for }}</p>
             {%- endfor %}
             <p class="quiz__lead">{{ r.lead }}</p>
             <ul class="quiz__facts">
