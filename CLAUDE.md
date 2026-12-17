@@ -24,7 +24,7 @@ Az oldalak címei:
 
 - `/` kezdőlap
 - `/sminktetovalas-budapest/`, `/szemoldoktetovalas-budapest/`, `/ajaktetovalas-budapest/`, `/szemhejtetovalas-budapest/`, `/szempillasurites-budapest/`
-- `/arckezelesek-budapest/`, `/koreai-mikrotus-arckezeles-budapest/`, `/green-peel-budapest/`, `/szempilla-lifting-budapest/`
+- `/arckezelesek-budapest/`, `/koreai-mikrotus-arckezeles-budapest/`, `/green-peel-budapest/`, `/szempilla-lifting-budapest/`, `/szemoldoklaminalas-budapest/`
 - `/sminktetovalas-eltavolitas-budapest/`, `/ingart-academy/`
 - `/munkaink/` (a három szakember), `/munkaink/` (minden kép, szűrővel)
 - `/munkaink/szologhjan-inga/`, `/munkaink/niki/`, `/munkaink/noemi/` (kép, bemutatkozás, munkák)
@@ -124,3 +124,12 @@ Ezután a böngészőben: http://localhost:8765
 ## Térközök (2026-12-17)
 - A szakaszok közti térköz a `--section` változó (`pages.css` vége, felülírja a `style.css` értékét). Ha valahol túl nagy vagy túl kicsi a hely, először ezt állítsd.
 - Azonos hátterű, egymást követő szakaszoknál a második felső térköze 0 (`.guide + .about`, `.testimonials + .faq`, sima `.section` + `.faq--page`). Új szakasz beszúrásakor ezt ellenőrizd.
+
+## 2026-12-17: Inga kérései, 3. kör
+- **Szemöldöklaminálás** külön oldal (`/szemoldoklaminalas-budapest/`, `services.js`), a menüben az Esztétikai kezelések alatt. A szempilla lifting oldalon csak a pillakezelések és a combo maradt.
+- **Kérdőív, két ajánlás:** a `quiz.json` válaszainál az `also` (result + menu) egy második kezelést ad; a kártyán „Emellett ajánljuk” sorként jelenik meg (`quiz.js`). Így működik a zsíros / aknés hegek válasz (Clear Balance + Green Peel Energy).
+- **Munkáink kategóriák** (`worksMeta.json` → `kats`): Sminktetoválás (alap; terület, szakember és „Gyógyult eredmények” szűrő), Tetováláseltávolítás, Szempilla lifting, Szemöldök styling, Arckezelések. „Összes” nincs. Gyógyultnak az a kép számít, amelynek a címében vagy a `tags` mezőjében szerepel a „gyógyult” vagy a „healed” szó. A Szemöldök styling és az Arckezelések még üres: kép hozzáadásához a `munkaink.njk`-ban új `data-kat` forrás kell (pl. galéria a `galleries.json`-ban). Linkek: `/munkaink/?kategoria=lifting`, a régi `?szakember=` és `?terulet=` is működik.
+- **Szalonképek:** `src/_data/salon.json` + `src/_includes/salon-strip.njk`, lapozható sáv a főoldalon és a Rólunk oldalon. Új kép: `src/images/salon-N.jpg` (kb. 1600 px) és egy sor a json-ba.
+- **Rólunk:** Inga középen (`csapat.njk`, `.people--center`), telefonon legelöl.
+- **Inga oldala:** `team.js` → `introFirst: true` (elöl a bemutatkozás, a munkák képsávja az oldal végén) és `introPhoto` (a bemutatkozás nagy képe). Niki és Noémi oldalán a képsáv maradt elöl.
+- **Főoldal:** a Szolgáltatásaink kártyák kisebbek (`.pillars--compact`); a „Szakembereink és munkáik” alatt a Munkáink kategóriái (`.kat-list`).

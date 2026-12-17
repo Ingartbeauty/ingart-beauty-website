@@ -6,6 +6,7 @@ bodyClass: home
 scripts:
   - /js/hero.js
   - /js/quiz.js
+  - /js/lightbox.js
 ---
     <!-- ===== 01 HERO ===== -->
     <section class="hero">
@@ -18,7 +19,7 @@ scripts:
           </a>
           <div class="hero__badge">
             <span class="hero__badge-num">5.0</span>
-            <span class="hero__badge-txt">★★★★★<br>300+ értékelésből</span>
+            <span class="hero__badge-txt">★★★★★<br>380+ értékelésből</span>
           </div>
         </div>
 
@@ -110,6 +111,7 @@ scripts:
             <p class="quiz__pick" data-menu="{{ loop.index0 }}" data-name="{{ m.name }}" data-text="{{ m.text }}" hidden><strong>{{ m.name }}</strong> {{ m.for }}</p>
             {%- endfor %}
             <p class="quiz__lead">{{ r.lead }}</p>
+            <p class="quiz__also" hidden></p>
             <ul class="quiz__facts">
               {%- for f in r.facts %}<li><strong>{{ f.value }}</strong> {{ f.label }}</li>{% endfor %}
             </ul>
@@ -150,7 +152,7 @@ scripts:
 
 
     <!-- ===== 03 SERVICES – 4 PILLÉR ===== -->
-    <section class="pillars section section--champagne" id="services">
+    <section class="pillars pillars--compact section section--champagne" id="services">
       <div class="container">
         <div class="section-head reveal">
           <h2 class="h2">Szolgáltatásaink</h2>
@@ -194,7 +196,7 @@ scripts:
         <div class="section-head reveal">
           <p class="eyebrow">Munkáink</p>
           <h2 class="h2">Szakembereink <em>és munkáik</em></h2>
-          <p class="section-head__lead">Nézd meg Inga, Niki és Noémi munkáit külön-külön, vagy az összeset egy helyen.</p>
+          <p class="section-head__lead">Nézd meg Inga, Niki és Noémi munkáit külön-külön, vagy válassz kategóriát a Munkáink oldalon.</p>
         </div>
         <div class="people people--works people--thumbs">
           {%- for m in team %}
@@ -207,17 +209,19 @@ scripts:
           </article>
           {%- endfor %}
         </div>
-        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/">Összes munka megtekintése</a></p>
+        <div class="kat-list reveal">
+          <p class="eyebrow">Munkáink kategóriák szerint</p>
+          <ul>
+            {%- for k in worksMeta.kats %}
+            <li><a href="/munkaink/{% if not loop.first %}?kategoria={{ k.key }}{% endif %}"><strong>{{ k.label }}</strong><span>{{ k.text }}</span></a></li>
+            {%- endfor %}
+          </ul>
+        </div>
       </div>
     </section>
 
-    <!-- ===== SALON IMAGE GRID ===== -->
-    <section class="salon" aria-label="INGART Beauty szalon">
-      <div class="salon__grid">
-        <figure class="salon__item salon__item--wide reveal"><img src="/images/salon-2.jpg" alt="INGART Beauty – recepció és lépcső" loading="lazy"></figure>
-        <figure class="salon__item salon__item--wide reveal"><img src="/images/salon-3.jpg" alt="INGART Beauty – kezelőszoba" loading="lazy"></figure>
-      </div>
-    </section>
+    <!-- ===== SZALONKÉPEK – lapozható sáv (src/_data/salon.json) ===== -->
+    {% include "salon-strip.njk" %}
 
     <!-- ===== TESTIMONIALS ===== -->
     <section class="testimonials section section--champagne">
@@ -225,7 +229,7 @@ scripts:
         <div class="section-head reveal">
           <p class="eyebrow">Vendégeink mondták</p>
           <h2 class="h2">5.0 <em>★★★★★</em></h2>
-          <p class="section-head__lead">300+ értékelés alapján, a Facebookon és a Fresha felületén.</p>
+          <p class="section-head__lead">380+ értékelés alapján, a Facebookon és a Fresha felületén.</p>
         </div>
         <div class="cards-3">
           <blockquote class="testimonial reveal">
@@ -311,3 +315,5 @@ scripts:
         </div>
       </div>
     </section>
+
+    {% include "lightbox.njk" %}

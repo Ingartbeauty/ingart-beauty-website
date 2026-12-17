@@ -3,6 +3,8 @@ layout: base.njk
 permalink: "/csapat/"
 metaTitle: "Rólunk – INGART Beauty szalon és csapat, Budapest"
 metaDesc: "Ismerd meg az INGART Beauty csapatát: Szologhjan Inga sminktetováló mestert, Nikit és Noémit. Prémium szalon Budapest szívében, a VI. kerületben."
+scripts:
+  - /js/lightbox.js
 crumbs:
   - { label: "Rólunk", url: "/csapat/" }
 ---
@@ -23,9 +25,10 @@ crumbs:
           <p class="eyebrow">Csapatunk</p>
           <h2 class="h2">Akik gondoskodnak <em>rólad</em></h2>
         </div>
-        <div class="people">
-          {%- for m in team %}
-          <article class="person reveal">
+        {#- Inga középen: a sorrend Niki, Inga, Noémi (telefonon Inga van legelöl). -#}
+        <div class="people people--center">
+          {%- for m in [team[1], team[0], team[2]] %}
+          <article class="person reveal{% if m.slug == "szologhjan-inga" %} person--lead{% endif %}">
             <a class="person__photo frame frame--arch-sm" href="/munkaink/{{ m.slug }}/"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
             <h3><a href="/munkaink/{{ m.slug }}/">{{ m.fullName }}</a></h3>
             <p class="person__role">{{ m.role }}</p>
@@ -38,7 +41,7 @@ crumbs:
     </section>
 
     <section class="about section section--champagne">
-      <div class="container about__grid">
+      <div class="container">
         <div class="about__text reveal">
           <p class="eyebrow">A szalon</p>
           <h2 class="h2">Exkluzív tér <em>a VI. kerületben</em></h2>
@@ -50,11 +53,10 @@ crumbs:
             <div><span class="about__value-num">03</span><h3>Természetesség</h3><p>Mintha mindig is a tiéd lett volna, időtálló hatással.</p></div>
           </div>
         </div>
-        <div class="about__media reveal">
-          <div class="frame frame--tall"><img src="/images/salon-1.jpg" alt="Az INGART Beauty szalon fogadótere" loading="lazy"></div>
-        </div>
       </div>
     </section>
+
+    {% include "salon-strip.njk" %}
 
     <section class="section surface-dark cta-band">
       <div class="container reveal">
@@ -67,3 +69,5 @@ crumbs:
         </div>
       </div>
     </section>
+
+    {% include "lightbox.njk" %}

@@ -229,8 +229,8 @@ const services = [
       "Ajaktetoválás (szájtetoválás) Budapesten: friss, üde szín és optikailag korrigált forma, akvarell vagy rúzsozott hatással. Ár: 120 000 Ft-tól. Foglalj online!",
     lead:
       "Az ajaktetoválás finoman kiemeli a száj természetes szépségét, és friss, üde megjelenést ad az arcnak. A megfelelő technikával a forma optikailag korrigálható, így az ajkak arányosabbnak és hangsúlyosabbnak tűnnek.",
-    heroImage: "/images/works/inga-ajak-16.jpg",
-    heroAlt: "Shik Lips ajaktetoválás frissen és gyógyultan",
+    heroImage: "/images/works/inga-ajak-38.jpg",
+    heroAlt: "Gyógyult ajaktetoválás, természetes hatású szín és kontúr",
     facts: [
       { value: "1,5–2,5 óra", label: "a kezelés ideje" },
       { value: "2–3 hét", label: "alatt áll be a szín" },
@@ -323,7 +323,7 @@ const services = [
       "Szemhéjtetoválás Budapesten: barna, átmenetes Golden Eyeshadow, finom Baby Liner és vékony tusvonal. Nem kékül, nem mosódik el. Foglalj időpontot online!",
     lead:
       "A szemhéjtetoválás finoman vagy hangsúlyosabban emeli ki a szem természetes szépségét, mindig a viselője stílusához igazítva. Elsősorban lágy, elegáns megoldásokkal dolgozunk.",
-    heroImage: "/images/works/inga-szemhej-14.jpg",
+    heroImage: "/images/works/inga-szemhej-06.jpg",
     heroAlt: "Golden Eyeshadow szemhéjtetoválás, barna átmenetes árnyékolás",
     facts: [
       { value: "145 000 Ft", label: "a kezelés ára" },
@@ -425,6 +425,7 @@ const services = [
     worksCat: "szempillasurites",
     body: `
 <h2>Mi az a szempillasűrítés?</h2>
+<p>Finom, természetes pigmentálás a szempillák tövénél, amely optikailag dúsabbá teszi a pillákat, és kiemeli a szemet. Tusvonal nem látszik, a szemed mégis nagyobbnak, nyitottabbnak és hangsúlyosabbnak hat. Minden szemtípusra és minden korosztálynak ajánlott.</p>
 <p>A szempillasűrítés a legvisszafogottabb szemhéjtetoválás. A pigment a pillák közé, közvetlenül a pillatőhöz kerül, így a pillasor sűrűbbnek és sötétebbnek látszik. A végeredmény annyira természetes, hogy senki sem mondaná meg róla, hogy tetoválás.</p>
 
 <h2>Kinek ajánljuk?</h2>
@@ -489,9 +490,9 @@ const services = [
     facts: [
       { value: "4-féle", label: "koreai mikrotűs kezelés" },
       { value: "100%", label: "gyógynövényes Green Peel" },
-      { value: "5,0 ★", label: "300+ vendégértékelés" },
+      { value: "5,0 ★", label: "380+ vendégértékelés" },
     ],
-    children: ["koreai-mikrotus-arckezeles-budapest", "green-peel-budapest", "szempilla-lifting-budapest"],
+    children: ["koreai-mikrotus-arckezeles-budapest", "green-peel-budapest", "szempilla-lifting-budapest", "szemoldoklaminalas-budapest"],
     childrenTitle: "Kezeléseink",
     body: `
 <h2>Az egészséges bőr a legszebb alap</h2>
@@ -676,8 +677,8 @@ const services = [
     group: "aesthetics",
     parent: AEST,
     navLabel: "Szempilla lifting",
-    serviceType: "Szempilla lifting és szemöldöklaminálás",
-    eyebrow: "Szempilla lifting · Szemöldöklaminálás",
+    serviceType: "Szempilla lifting",
+    eyebrow: "Szempilla lifting · Koreai lash lift",
     h1: "Szempilla lifting Budapesten – <em>ívelt pillák műszempilla nélkül</em>",
     metaTitle: "Szempilla lifting Budapest – koreai lash lift | INGART",
     metaDesc:
@@ -688,10 +689,10 @@ const services = [
     heroAlt: "Megemelt, ívelt szempillák szempilla lifting után",
     facts: [
       { value: "5–6 hét", label: "tartós eredmény" },
-      { value: "4 kezelés", label: "pillára és szemöldökre" },
+      { value: "3 kezelés", label: "pillára, combo is" },
       { value: "0", label: "műszempilla" },
     ],
-    menuTitle: "Szempilla- és szemöldökkezelések",
+    menuTitle: "Szempilla lifting kezelések",
     menu: [
       {
         name: "Koreai Szempilla Lifting",
@@ -702,11 +703,6 @@ const services = [
         name: "Lash Lifting",
         text: "Finoman megemeli a saját pilláid ívét, így hosszabbnak és nyitottabbnak tűnnek szempillaspirál nélkül is. Az árban a szempillafestés is benne van.",
         for: "4–5 hétig tartó hatás",
-      },
-      {
-        name: "Szemöldöklaminálás és styling",
-        text: "Tartósan rendezett, dúsabb hatású szemöldök laminálással, festéssel és precíz formázással, az arc karakteréhez igazítva.",
-        for: "Ha még nem döntöttél a sminktetoválás mellett",
       },
       {
         name: "Szemöldök és szempilla combo",
@@ -728,8 +724,8 @@ const services = [
 <h2>Meddig tart az eredmény?</h2>
 <p>A szempilla lifting általában 5–6 héten át megőrzi a formáját. A pillák közben egészségesek, ápoltak és természetesen íveltek maradnak.</p>
 
-<h2>Szemöldöklaminálás: próbáld ki a formát tetoválás nélkül</h2>
-<p>A laminálás hosszabb távra rendezi a szemöldökszálakat, a festés és a formázás pedig karaktert ad. Jó választás, ha rendezett, hangsúlyos szemöldököt szeretnél, de még nem vagy biztos a <a href="/szemoldoktetovalas-budapest/">szemöldöktetoválásban</a>.</p>`,
+<h2>Szemöldököt is rendeznél?</h2>
+<p>A szempilla lifting jól párosítható szemöldöklaminálással: a combo kezelésnél a kettő egy alkalommal készül el. A laminálásról és a szemöldökstylingról a <a href="/szemoldoklaminalas-budapest/">szemöldöklaminálás</a> oldalon olvashatsz.</p>`,
     faq: [
       {
         q: "Meddig tart a szempilla lifting?",
@@ -748,8 +744,79 @@ const services = [
         a: "A koreai technika egészen a pillák tövétől emel, ezért látványosabb és tartósabb ívet ad, és ápoló, erősítő hatóanyagokkal dolgozik.",
       },
     ],
-    related: ["szempillasurites-budapest", "szemoldoktetovalas-budapest", "green-peel-budapest"],
+    related: ["szemoldoklaminalas-budapest", "szempillasurites-budapest", "szemoldoktetovalas-budapest"],
     cta: { title: "Ébredj <em>kész tekintettel</em>", text: "Foglalj szempilla liftinget vagy combo kezelést online." },
+  },
+
+  {
+    slug: "szemoldoklaminalas-budapest",
+    group: "aesthetics",
+    parent: AEST,
+    navLabel: "Szemöldöklaminálás",
+    serviceType: "Szemöldöklaminálás és szemöldökstyling",
+    eyebrow: "Szemöldöklaminálás · Szemöldökstyling",
+    h1: "Szemöldöklaminálás Budapesten – <em>rendezett szemöldök tetoválás nélkül</em>",
+    metaTitle: "Szemöldöklaminálás Budapest – szemöldökstyling | INGART",
+    metaDesc:
+      "Szemöldöklaminálás és szemöldökstyling Budapesten, a VI. kerületben: tartósan rendezett, dúsabb hatású szemöldök laminálással, festéssel és formázással.",
+    lead:
+      "A szemöldöklaminálás hosszabb távra rendezi a szemöldökszálakat, a festés és a precíz formázás pedig karaktert ad. Jó választás, ha rendezett, hangsúlyos szemöldököt szeretnél, de még nem döntöttél a sminktetoválás mellett.",
+    heroImage: "/images/gallery/lifting-06.jpg",
+    heroAlt: "Rendezett, formázott szemöldök és megemelt szempillák",
+    facts: [
+      { value: "2 kezelés", label: "önállóan vagy combóban" },
+      { value: "Festés", label: "és precíz formázás" },
+      { value: "0", label: "tetoválás" },
+    ],
+    menuTitle: "Szemöldökkezelések",
+    menu: [
+      {
+        name: "Szemöldöklaminálás és styling",
+        text: "Tartósan rendezett, dúsabb hatású szemöldök laminálással, festéssel és precíz formázással, az arc karakteréhez igazítva.",
+        for: "Ha még nem döntöttél a sminktetoválás mellett",
+      },
+      {
+        name: "Szemöldök és szempilla combo",
+        text: "Szempilla lifting és szemöldöklaminálás egy alkalommal, festéssel és formázással. Hetekig rendezett, hangsúlyos tekintet smink nélkül is.",
+        for: "A két kezelés együtt",
+      },
+    ],
+    body: `
+<h2>Mi az a szemöldöklaminálás?</h2>
+<p>A laminálás a saját szemöldökszálaidat rendezi a kívánt irányba, így a szemöldök dúsabbnak, formásabbnak és ápoltabbnak hat. A festés mélyíti a színt, a formázás pedig az arcod karakteréhez igazítja az ívet.</p>
+
+<h2>Kinek ajánljuk?</h2>
+<ul>
+  <li>Ha van elég szemöldökszálad, csak <strong>rendezetlenek vagy lefelé állnak</strong>.</li>
+  <li>Ha kipróbálnád, milyen egy hangsúlyosabb forma, mielőtt a <a href="/szemoldoktetovalas-budapest/">szemöldöktetoválás</a> mellett döntesz.</li>
+  <li>Ha reggelente nem szeretnél szemöldökzselével és ceruzával bajlódni.</li>
+</ul>
+
+<h2>Laminálás vagy tetoválás?</h2>
+<p>A laminálás a meglévő szálakkal dolgozik, ezért akkor ad szép eredményt, ha van miből építkezni. Ha a szemöldököd ritkás, hiányos vagy aszimmetrikus, a púderes szemöldöktetoválás tartósabb megoldás. Ha bizonytalan vagy, a konzultáción megnézzük, melyik illik hozzád.</p>
+
+<h2>Szempillával együtt</h2>
+<p>A combo kezelésnél a laminálás mellé <a href="/szempilla-lifting-budapest/">szempilla lifting</a> is készül, egy alkalommal. Így a szemöldök és a pillák együtt adnak rendezett, nyitott tekintetet.</p>`,
+    faq: [
+      {
+        q: "Kinek ajánlott a szemöldöklaminálás?",
+        a: "Azoknak, akiknek van elég szemöldökszáluk, de rendezetlenek, és tartósan formás, dúsabb hatású szemöldököt szeretnének tetoválás nélkül.",
+      },
+      {
+        q: "Mi a különbség a szemöldöklaminálás és a szemöldöktetoválás között?",
+        a: "A laminálás a saját szálakat rendezi, festi és formázza. A szemöldöktetoválás pigmenttel pótolja a hiányzó részeket, ezért ritkás vagy hiányos szemöldöknél az ad tartósabb eredményt.",
+      },
+      {
+        q: "Kérhetem a laminálást szempilla liftinggel együtt?",
+        a: "Igen. A Szemöldök és szempilla combo kezelésnél a kettő egy alkalommal készül el, festéssel és formázással.",
+      },
+      {
+        q: "Hol találom az árakat és a szabad időpontokat?",
+        a: "Az aktuális árakat és a szabad időpontokat a Fresha foglalási oldalunkon látod, ott tudsz időpontot is foglalni.",
+      },
+    ],
+    related: ["szempilla-lifting-budapest", "szemoldoktetovalas-budapest", "green-peel-budapest"],
+    cta: { title: "Rendezett szemöldök <em>minden reggel</em>", text: "Foglalj szemöldöklaminálást vagy combo kezelést online." },
   },
 
   /* ============================ LASER ============================ */
@@ -766,7 +833,7 @@ const services = [
       "Sminktetoválás-eltávolítás Budapesten lézeres és enzimes módszerrel. Régi, elszíneződött szemöldök-, ajak- és szemhéjtetoválás halványítása, javítása.",
     lead:
       "Régi, elszíneződött vagy túl erős sminktetoválás? Tiszta alapot teremtünk, hogy az új forma és szín harmonikusan illeszkedjen az arcodhoz. Lézeres és enzimes eltávolítással is dolgozunk.",
-    heroImage: "/images/eltavolitas-elotte-utana.jpg",
+    heroImage: "/images/gallery/eltavolitas-fokep.jpg",
     heroAlt: "Lézeres sminktetoválás-eltávolítás szemöldökön: kezelés előtt és közvetlenül a kezelés után",
     facts: [
       { value: "25 000 Ft", label: "lézer, enzim, carbon" },
@@ -850,8 +917,8 @@ const services = [
       "Sminktetováló továbbképzés Budapesten Szologhjan Inga mesterrel: Fluffy Brows, Golden Eyeshadow és Shik Lips masterclass 2–3 fős privát csoportokban.",
     lead:
       "Továbbképzések gyakorló sminktetováló szakembereknek, akik magasabb szintre emelnék a technikájukat. Az oktatásokat Szologhjan Inga többszörösen díjnyertes sminktetováló mester tartja.",
-    heroImage: "/images/team/inga.jpg",
-    heroAlt: "Szologhjan Inga sminktetováló mester és oktató",
+    heroImage: "/images/gallery/oktatas-11.jpg",
+    heroAlt: "INGART Academy – Szologhjan Inga oktatás közben",
     facts: [
       { value: "1 nap", label: "modulonként" },
       { value: "2–3 fő", label: "privát csoport" },

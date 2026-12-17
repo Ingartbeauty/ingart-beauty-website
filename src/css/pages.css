@@ -805,3 +805,47 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
 
 /* ---------- 2026-12-17: a nyitókép Inga oldalára visz ---------- */
 a.hero__portrait { display: block; cursor: pointer; }
+
+/* ---------- 2026-12-17: kérdőív – második ajánlás ---------- */
+.quiz__also { margin: 0 0 16px; padding: 14px 16px; background: var(--ivory); border-left: 2px solid var(--gold); font-size: 15px; }
+.quiz__also[hidden] { display: none; }
+.quiz__also a { color: var(--gold-dark); border-bottom: 1px solid currentColor; }
+
+/* ---------- 2026-12-17: Inga kérései, 3. kör ---------- */
+/* Főoldal: kisebb Szolgáltatásaink kártyák */
+.pillars--compact .pillars__grid { gap: 18px; max-width: 1080px; margin-inline: auto; }
+.pillars--compact .pillar { padding-bottom: 20px; }
+.pillars--compact .pillar__img { aspect-ratio: 4 / 3; margin-bottom: 16px; }
+.pillars--compact .pillar__num, .pillars--compact .pillar p, .pillars--compact .pillar .link-arrow { padding-inline: 18px; }
+.pillars--compact .pillar h3 { font-size: 22px; padding: 6px 18px 8px; }
+.pillars--compact .pillar p { font-size: 13.5px; }
+@media (max-width: 640px) {
+  .pillars--compact .pillars__grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pillars--compact .pillar__num, .pillars--compact .pillar p, .pillars--compact .pillar .link-arrow { padding-inline: 12px; }
+  .pillars--compact .pillar h3 { font-size: 18px; padding: 4px 12px 6px; }
+  .pillars--compact .pillar p { font-size: 12.5px; }
+}
+/* Főoldal: Munkáink kategóriák listája */
+.kat-list { margin-top: clamp(32px, 4vw, 52px); text-align: center; }
+.kat-list ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.kat-list a { display: flex; flex-direction: column; gap: 6px; height: 100%; padding: 18px 14px; border: 1px solid var(--line, rgba(23,23,23,.16)); color: inherit; transition: border-color .25s, background .25s; }
+.kat-list a:hover { border-color: var(--gold); background: var(--champagne); }
+.kat-list strong { font-family: var(--serif); font-weight: 500; font-size: 19px; line-height: 1.2; }
+.kat-list span { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+@media (max-width: 1024px) { .kat-list ul { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .kat-list ul { grid-template-columns: 1fr; gap: 8px; } .kat-list a { padding: 14px; text-align: left; } }
+/* Szalonképek sávja */
+.salon-strip { background: var(--s-bg); }
+.strip--salon .work { flex: 0 0 clamp(300px, 44vw, 640px); }
+.strip--salon .work img { aspect-ratio: 16 / 9; }
+@media (max-width: 640px) { .strip--salon .work { flex-basis: 84vw; } }
+/* Rólunk: Inga középen, kisebb kártyák */
+.people--center { max-width: 920px; margin-inline: auto; align-items: start; }
+.people--center .person { text-align: center; align-items: center; }
+.people--center .person__photo { max-width: 220px; width: 100%; margin-inline: auto; }
+@media (max-width: 760px) { .people--center .person--lead { order: -1; } }
+/* Munkáink: rejtett szűrősor */
+.works-bar__row[hidden] { display: none; }
+/* Szakemberoldal telefonon: a hosszú telefonos gomb ne tolja szét a bemutatkozó blokkot */
+.member-intro .page-hero__grid > * { min-width: 0; }
+@media (max-width: 640px) { .member-intro .page-hero__actions .btn { white-space: normal; text-align: center; max-width: 100%; } }

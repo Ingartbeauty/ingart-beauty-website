@@ -50,24 +50,30 @@
     if (!card) { window.location.href = '/' + o.result + '/'; return; }
     stage.hidden = true;
     hideResults();
-    var title = card.querySelector('.quiz__title');
-    var lead = card.querySelector('.quiz__lead');
-    var facts = card.querySelector('.quiz__facts');
-    if (!title.dataset.base) { title.dataset.base = title.textContent; lead.dataset.base = lead.textContent; }
-    title.textContent = title.dataset.base;
-    lead.textContent = lead.dataset.base;
-    if (facts) facts.hidden = false;
     Array.prototype.forEach.call(card.querySelectorAll('.quiz__pick'), function (p) {
-      var mine = String(o.menu) === p.getAttribute('data-menu');
-      p.hidden = !mine;
-      // focus: az eredmény a kiemelt kezelésről szóljon, ne az egész oldalról
-      if (mine && o.focus) {
-        title.textContent = p.getAttribute('data-name');
-        lead.textContent = p.getAttribute('data-text');
-        if (facts) facts.hidden = true;
-        p.hidden = true;
-      }
+      p.hidden = String(o.menu) !== p.getAttribute('data-menu');
     });
+    // also: második ajánlás (pl. a mikrotűs kezelés mellé Green Peel)
+    var also = card.querySelector('.quiz__also');
+    if (also) {
+      also.textContent = '';
+      also.hidden = true;
+      var other = null;
+      if (o.also) results.forEach(function (r) { if (r.getAttribute('data-result') === o.also.result) other = r; });
+      if (other) {
+        var name = other.querySelector('.quiz__title').textContent;
+        var pick = other.querySelector('.quiz__pick[data-menu="' + o.also.menu + '"]');
+        var strong = document.createElement('strong');
+        strong.textContent = 'Emellett ajánljuk: ';
+        var link = document.createElement('a');
+        link.href = '/' + o.also.result + '/';
+        link.textContent = pick ? pick.getAttribute('data-name') : name;
+        also.appendChild(strong);
+        also.appendChild(link);
+        if (pick) also.appendChild(document.createTextNode('. ' + pick.getAttribute('data-text')));
+        also.hidden = false;
+      }
+    }
     card.hidden = false;
     card.querySelector('.quiz__title').focus({ preventScroll: true });
     var top = root.getBoundingClientRect().top;

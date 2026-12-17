@@ -24,6 +24,7 @@ scripts:
       </div>
     </section>
 
+    {%- set worksStrip %}
     {#- ===== Képek elöl: a szakember munkái lapozható sávban, utána a bemutatkozás. ===== -#}
     {%- set mine = works | where("artist", member.works) %}
     <section class="section section--strip section--champagne" id="munkai">
@@ -57,6 +58,8 @@ scripts:
       </div></div>
       {%- endif %}
     </section>
+    {%- endset %}
+    {%- if not member.introFirst %}{{ worksStrip | safe }}{% endif %}
 
     <section class="page-hero surface-mocha member-intro" id="bemutatkozas">
       <div class="container page-hero__grid">
@@ -78,7 +81,7 @@ scripts:
           </div>
         </div>
         <div class="page-hero__media">
-          <div class="frame frame--arch"><img src="{{ member.photo }}" alt="{{ member.photoAlt }}" width="600" height="800" loading="lazy"></div>
+          <div class="frame frame--arch"><img src="{{ member.introPhoto or member.photo }}" alt="{{ member.introPhotoAlt or member.photoAlt }}" width="600" height="800" loading="lazy"></div>
         </div>
       </div>
     </section>
@@ -143,6 +146,8 @@ scripts:
       </div>
     </section>
     {%- endif %}
+
+    {%- if member.introFirst %}{{ worksStrip | safe }}{% endif %}
 
     {% include "lightbox.njk" %}
 

@@ -61,5 +61,43 @@
     "szempillasurites": "Szempillasűrítés",
     "eltavolitas": "Tetováláseltávolítás",
     "lifting": "Szempilla lifting"
-  }
+  },
+  "kats": [
+    {
+      "key": "pmu",
+      "label": "Sminktetoválás",
+      "url": "/sminktetovalas-budapest/",
+      "text": "Szemöldök, ajak, szemhéj és szempillasűrítés"
+    },
+    {
+      "key": "eltavolitas",
+      "label": "Tetováláseltávolítás",
+      "url": "/sminktetovalas-eltavolitas-budapest/",
+      "text": "Lézeres és enzimes eltávolítás, előtte és utána"
+    },
+    {
+      "key": "lifting",
+      "label": "Szempilla lifting",
+      "url": "/szempilla-lifting-budapest/",
+      "text": "Megemelt, ívelt saját pillák"
+    },
+    {
+      "key": "styling",
+      "label": "Szemöldök styling",
+      "url": "/szemoldoklaminalas-budapest/",
+      "text": "Szemöldöklaminálás, festés és formázás"
+    },
+    {
+      "key": "arc",
+      "label": "Arckezelések",
+      "url": "/arckezelesek-budapest/",
+      "text": "Koreai mikrotűs kezelések és Green Peel"
+    }
+  ],
+  "pmuCats": [
+    "szemoldok",
+    "ajak",
+    "szemhej",
+    "szempillasurites"
+  ]
 }

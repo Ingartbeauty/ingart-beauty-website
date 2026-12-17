@@ -10,12 +10,16 @@ const team = [
     tagline: "International Permanent Makeup Master · Judge · Speaker · Educator",
     photo: "/images/team/inga.jpg",
     photoAlt: "Szologhjan Inga sminktetováló mester portréja",
+    // introFirst: az oldalon elöl a bemutatkozás, a munkák képsávja a végén. introPhoto: a bemutatkozás nagy képe.
+    introFirst: true,
+    introPhoto: "/images/team/inga-bemutatkozas.jpg",
+    introPhotoAlt: "Szologhjan Inga előadás közben",
     metaTitle: "Szologhjan Inga – sminktetováló mester, Budapest | INGART",
     metaDesc:
       "Szologhjan Inga nemzetközi sminktetováló mester, zsűritag, előadó és oktató, az INGART alapítója. Bemutatkozás, versenyeredmények és munkák egy helyen.",
     short:
       "Az INGART alapítója, nemzetközi sminktetováló mester, oktató és előadó. Magyar bajnok, nemzetközi versenyek díjazottja és zsűritagja.",
-    badges: ["5 év tapasztalat", "EtalonMix nagykövet", "Nemzetközi oktató és előadó", "100+ tanuló"],
+    badges: ["Magyar bajnok", "EtalonMix nagykövet", "Nemzetközi oktató és előadó", "100+ tanuló"],
     // Ingához nem lehet a Freshán foglalni: csak telefonon vagy üzenetben.
     bookingDirect: true,
     bio: `
@@ -135,7 +139,7 @@ const team = [
 <p>Kozmetikusként személyre szabott arckezeléseket is kínál, mindig a bőr egyéni igényeit és a látható, harmonikus eredményt szem előtt tartva.</p>
 <p>Hisz abban, hogy az igazi szépség nem a túlzásokban, hanem az apró részletekben, az összhangban és a természetes eleganciában rejlik.</p>`,
     specialties: ["Ajaktetoválás", "Szemöldökstyling és szemöldöklaminálás", "Koreai szempilla lifting", "Arckezelések"],
-    services: ["ajaktetovalas-budapest", "szempilla-lifting-budapest", "koreai-mikrotus-arckezeles-budapest", "green-peel-budapest"],
+    services: ["ajaktetovalas-budapest", "szempilla-lifting-budapest", "szemoldoklaminalas-budapest", "koreai-mikrotus-arckezeles-budapest", "green-peel-budapest"],
   },
 ];
 
