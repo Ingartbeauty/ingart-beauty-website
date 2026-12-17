@@ -111,3 +111,8 @@ Ezután a böngészőben: http://localhost:8765
 ## 2026-12-17: kezelésválasztó kérdőív és szakember-portré
 - Főoldal, „Melyik kezelés való neked?”: interaktív kérdőív. Kérdések és válaszok: `src/_data/quiz.json` (next = következő kérdés, result = a kezelés slugja, menu = a kezelés `menu` listájának sorszáma). Működés: `src/js/quiz.js`. Az eredménykártya szövege, tényei és a „Ki végzi” sor a `services.js` / `team.js` adataiból készül, ott kell módosítani.
 - Szakemberoldal: a név fölött kis kerek portré (`.member-avatar`), telefonon a bemutatkozó blokkban is a kép van a név előtt.
+
+## Főoldal nyitó telefonon (2026-12-17)
+- 700 px alatt a nyitó egy teljes képernyős kép, amely görgetésre áttűnik a szövegre: `src/js/hero.js` állítja a `--p` változót (0–1), a stílus a `pages.css` „főoldal nyitó telefonon” blokkjában van. JavaScript nélkül a szöveg rögtön látszik a sötétített képen.
+- 701–1024 px (iPad) és gép: kép és szöveg egymás mellett, áttűnés nincs.
+- Inga bemutatkozásánál 700 px alatt kis kerek portré van (a nagy kép már a nyitóban szerepel).
