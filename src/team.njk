@@ -26,7 +26,7 @@ scripts:
 
     {%- set worksStrip %}
     {#- ===== Képek elöl: a szakember munkái lapozható sávban, utána a bemutatkozás. ===== -#}
-    {%- set mine = works | where("artist", member.works) %}
+    {%- set mine = worksAll | where("artist", member.works) %}
     <section class="section section--strip section--champagne" id="munkai">
       <div class="container strip-head">
         <div>

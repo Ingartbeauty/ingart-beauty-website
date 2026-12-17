@@ -52,7 +52,7 @@ scripts:
     </section>
 
     {#- ===== Képek elöl: lapozható (oldalra húzható) képsáv, alatta jön a leírás. ===== -#}
-    {%- set ws = works | where("cats", service.worksCat) if service.worksCat else [] %}
+    {%- set ws = worksAll | where("cats", service.worksCat) if service.worksCat else [] %}
     {%- if ws.length %}
     <section class="section section--strip section--champagne" id="kepek">
       <div class="container strip-head">
@@ -94,6 +94,10 @@ scripts:
         {%- for g in gal.items %}
         <figure class="work" data-title="{{ g.alt }}"><img src="{{ g.img }}" data-full="{{ g.full }}" alt="{{ g.alt }}" loading="lazy"></figure>
         {%- endfor %}
+        {%- set ukat = {"sminktetovalas-eltavolitas-budapest": "eltavolitas", "szempilla-lifting-budapest": "lifting"}[service.slug] %}
+        {%- if ukat %}{% for u in feltoltott | where("kat", ukat) %}
+        <figure class="work" data-title="{{ u.title }}"><img src="{{ u.img }}" data-full="{{ u.full }}" alt="{{ u.title }} – INGART Budapest" loading="lazy"></figure>
+        {%- endfor %}{% endif %}
       </div>
       <p class="container strip-foot"><span class="strip-hint">Húzd oldalra a többi képért, vagy kattints egy képre a nagyításhoz.</span></p>
     </section>

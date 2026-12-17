@@ -1,0 +1,128 @@
+# INGART szerkesztőfelület (/admin/) – Decap CMS
+# Belépés: GitHub-fiókkal (a tárolóhoz írási jog kell). A GitHub-belépést a Netlify közvetíti:
+# Netlify → Project configuration → Access & security → OAuth → GitHub szolgáltató.
+# Minden mentés egy GitHub-commit, ami új élesítést indít (kb. 1–2 perc).
+backend:
+  name: github
+  repo: Ingartbeauty/ingart-beauty-website
+  branch: main
+  commit_messages:
+    create: "Admin: új {{collection}} – {{slug}}"
+    update: "Admin: módosítás – {{collection}} {{slug}}"
+    delete: "Admin: törlés – {{collection}} {{slug}}"
+    uploadMedia: "Admin: képfeltöltés – {{path}}"
+    deleteMedia: "Admin: kép törlése – {{path}}"
+
+locale: hu
+site_url: https://ingart-beauty-website.netlify.app
+display_url: https://ingart-beauty-website.netlify.app
+logo_url: /images/logo-ingart-mark.png
+
+# A feltöltött képek ide kerülnek; a build kicsinyített változatot tesz ki a /media/ alá.
+media_folder: tartalom/media
+public_folder: /media
+
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
+
+editor:
+  preview: false
+
+collections:
+  - name: kepek
+    label: "Galériaképek"
+    label_singular: "galériakép"
+    description: "Új kép a Munkáink oldalra és a kezelésoldalak galériáiba. Mentés (Közzététel) után 1–2 perc múlva jelenik meg."
+    folder: tartalom/kepek
+    create: true
+    delete: true
+    format: json
+    extension: json
+    identifier_field: cim
+    slug: "{{year}}{{month}}{{day}}-{{hour}}{{minute}}-{{slug}}"
+    summary: "{{cim}} · {{kategoria}} · {{szakember}}"
+    sortable_fields: [datum, cim, kategoria, szakember]
+    view_groups:
+      - { label: "Kategória", field: kategoria }
+      - { label: "Szakember", field: szakember }
+    fields:
+      - { name: kep, label: "Kép", widget: image, choose_url: false, hint: "Álló vagy négyzetes kép mutat a legjobban. A honlap automatikusan kicsinyíti." }
+      - { name: cim, label: "Képcím", widget: string, hint: "Pl. Gyógyult púderes szemöldök" }
+      - name: kategoria
+        label: "Kategória"
+        widget: select
+        options:
+          - { label: "Sminktetoválás – Szemöldök", value: szemoldok }
+          - { label: "Sminktetoválás – Ajak", value: ajak }
+          - { label: "Sminktetoválás – Szemhéj", value: szemhej }
+          - { label: "Sminktetoválás – Szempillasűrítés", value: szempillasurites }
+          - { label: "Tetováláseltávolítás", value: eltavolitas }
+          - { label: "Szempilla lifting", value: lifting }
+          - { label: "Szemöldök styling", value: styling }
+          - { label: "Arckezelések", value: arc }
+      - name: szakember
+        label: "Szakember"
+        widget: select
+        default: inga
+        options:
+          - { label: "Inga", value: inga }
+          - { label: "Niki", value: niki }
+          - { label: "Noémi", value: noemi }
+          - { label: "INGART stúdió (közös)", value: ingart }
+      - { name: gyogyult, label: "Gyógyult eredmény", widget: boolean, default: false, required: false, hint: "Bekapcsolva a „Gyógyult eredmények” szűrőben is megjelenik." }
+      - { name: elore, label: "Elöl jelenjen meg", widget: boolean, default: false, required: false, hint: "Bekapcsolva a galéria elejére kerül, különben a végére." }
+      - { name: cimkek, label: "Keresőszavak (nem kötelező)", widget: string, required: false, hint: "Szóközzel elválasztva, pl. fluffy brows púderes" }
+      - { name: rejtett, label: "Elrejtés a honlapról", widget: boolean, default: false, required: false }
+      - { name: datum, label: "Dátum", widget: datetime, format: "YYYY-MM-DD HH:mm", date_format: "YYYY.MM.DD.", time_format: "HH:mm" }
+
+  - name: blog
+    label: "Blogcikkek"
+    label_singular: "blogcikk"
+    description: "Saját cikk írása, illetve az AI által írt cikkek átnézése. Amíg a „Piszkozat” be van kapcsolva, a cikk nem látszik a honlapon."
+    folder: src/blog
+    create: true
+    delete: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    summary: "{{title}} ({{date}})"
+    sortable_fields: [date, title]
+    view_filters:
+      - { label: "Jóváhagyásra vár (piszkozat)", field: draft, pattern: true }
+      - { label: "Megjelent", field: draft, pattern: false }
+    fields:
+      - { name: title, label: "Cím", widget: string }
+      - { name: description, label: "Rövid leírás (Google-találat szövege)", widget: text, hint: "1–2 mondat, kb. 150 karakter." }
+      - { name: date, label: "Megjelenés dátuma", widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY.MM.DD.", time_format: false }
+      - { name: category, label: "Rovat", widget: select, options: ["Trendek", "Gyógyulás", "Sminktetoválás", "Arckezelés", "Tetováláseltávolítás", "Szalonhírek", "Oktatás"] }
+      - { name: draft, label: "Piszkozat (nem látszik a honlapon)", widget: boolean, default: true, required: false, hint: "Az AI-cikkek piszkozatként érkeznek: olvasd át, javítsd, majd kapcsold ki ezt a közzétételhez." }
+      - { name: image, label: "Borítókép", widget: image, choose_url: true }
+      - { name: imageAlt, label: "Borítókép leírása", widget: string, required: false }
+      - { name: keywords, label: "Kulcsszavak", widget: list, required: false, hint: "Vesszővel elválasztva." }
+      - name: relatedService
+        label: "Kapcsolódó kezelés"
+        widget: select
+        required: false
+        options:
+          - { label: "Sminktetoválás", value: sminktetovalas-budapest }
+          - { label: "Szemöldöktetoválás", value: szemoldoktetovalas-budapest }
+          - { label: "Ajaktetoválás", value: ajaktetovalas-budapest }
+          - { label: "Szemhéjtetoválás", value: szemhejtetovalas-budapest }
+          - { label: "Szempillasűrítés", value: szempillasurites-budapest }
+          - { label: "Tetováláseltávolítás", value: sminktetovalas-eltavolitas-budapest }
+          - { label: "Arckezelések", value: arckezelesek-budapest }
+          - { label: "Koreai mikrotűs arckezelés", value: koreai-mikrotus-arckezeles-budapest }
+          - { label: "Green Peel", value: green-peel-budapest }
+          - { label: "Szempilla lifting", value: szempilla-lifting-budapest }
+          - { label: "Szemöldöklaminálás", value: szemoldoklaminalas-budapest }
+          - { label: "INGART Academy", value: ingart-academy }
+      - name: sources
+        label: "Források (nem kötelező)"
+        widget: list
+        required: false
+        fields:
+          - { name: title, label: "Megnevezés", widget: string }
+          - { name: url, label: "Link", widget: string }
+      - { name: body, label: "Szöveg", widget: markdown, buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [image] }

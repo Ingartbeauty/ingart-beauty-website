@@ -16,6 +16,7 @@ Többoldalas weboldal, Eleventy (11ty) sablonrendszerrel. A forrás a `src/` map
 | Menüpontok | `src/_data/nav.json` |
 | Kezdőlap szövegei | `src/index.njk` |
 | Blogcikkek | `src/blog/*.md` (cikkenként egy fájl) |
+| Admin felületen feltöltött képek | `tartalom/kepek/*.json` + `tartalom/media/` (lásd `docs/admin.md`) |
 | Színek (melyik szekció sötét/világos) | `src/css/theme.css` |
 | Fejléc, lábléc, közös keret | `src/_includes/base.njk` |
 | Aloldalak kinézete | `src/css/pages.css` |
@@ -133,3 +134,10 @@ Ezután a böngészőben: http://localhost:8765
 - **Rólunk:** Inga középen (`csapat.njk`, `.people--center`), telefonon legelöl.
 - **Inga oldala:** `team.js` → `introFirst: true` (elöl a bemutatkozás, a munkák képsávja az oldal végén) és `introPhoto` (a bemutatkozás nagy képe). Niki és Noémi oldalán a képsáv maradt elöl.
 - **Főoldal:** a Szolgáltatásaink kártyák kisebbek (`.pillars--compact`); a „Szakembereink és munkáik” alatt a Munkáink kategóriái (`.kat-list`).
+
+## Szerkesztőfelület (/admin/)
+
+- Decap CMS, GitHub-belépéssel (Netlify OAuth). Leírás és egyszeri beállítás: `docs/admin.md`.
+- A sablonok a `worksAll` listát használják (works.json + feltöltött sminktetoválás képek), nem közvetlenül a `works`-öt. A többi kategória feltöltései: `feltoltott`.
+- Új kategória vagy szakember esetén a `src/admin/config.yml` választólistáit és a `worksMeta.json` címkéit is bővíteni kell.
+- A főoldali Szolgáltatásaink képei: `src/images/szolg-*.jpg` (4:3, 1200×900).

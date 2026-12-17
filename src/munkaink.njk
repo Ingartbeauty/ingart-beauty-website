@@ -10,7 +10,7 @@ scripts:
   - /js/lightbox.js
 ---
     {#- ===== Munkáink: az összes kép szűrőkkel, alatta a három szakember.
-         Új kép: src/_data/works.json (sminktetoválás) vagy src/_data/galleries.json (eltávolítás, szempilla lifting). ===== -#}
+         Új kép: az /admin/ felületen (tartalom/kepek), vagy kézzel: src/_data/works.json (sminktetoválás), src/_data/galleries.json (eltávolítás, szempilla lifting). ===== -#}
     <section class="page-hero page-hero--plain page-hero--compact surface-mocha">
       <div class="container page-hero__grid">
         <div>
@@ -60,7 +60,7 @@ scripts:
         </div>
 
         <div class="works-grid" id="works-grid">
-          {%- for w in works %}
+          {%- for w in worksAll %}
           <figure class="work" tabindex="0"
                   data-kat="pmu"
                   data-artist="{{ w.artist }}"
@@ -95,6 +95,23 @@ scripts:
           </figure>
           {%- endfor %}
           {%- endfor %}
+          {#- Az admin felületen feltöltött, nem sminktetoválás képek -#}
+          {%- for u in feltoltott %}
+          {%- set ul = worksMeta.catLabels[u.kat] %}
+          <figure class="work" tabindex="0"
+                  data-kat="{{ u.kat }}"
+                  data-artist="{{ u.artist }}"
+                  data-cats="{{ u.kat }}"
+                  data-text="{{ u.title | lower }} {{ u.tags | lower }} {{ ul | lower }} {{ worksMeta.artistLabels[u.artist] | lower }}"
+                  data-title="{{ u.title }}"
+                  data-meta="{{ worksMeta.artistLabels[u.artist] }} · {{ ul }}">
+            <img src="{{ u.img }}" data-full="{{ u.full }}" alt="{{ u.title }} – {{ ul }}, INGART Beauty Budapest" loading="lazy">
+            <figcaption>
+              <span class="work__title">{{ u.title }}</span>
+              <span class="work__meta">{{ worksMeta.artistLabels[u.artist] }} · {{ ul }}</span>
+            </figcaption>
+          </figure>
+          {%- endfor %}
           <div class="works-empty" id="works-empty" hidden>
             <h3 id="works-empty-title">Ehhez a szűréshez még nincs feltöltött kép</h3>
             <p>A legfrissebb munkáinkat az Instagramon is megtalálod.</p>
@@ -115,7 +132,7 @@ scripts:
         </div>
         <div class="people people--works people--onchamp">
           {%- for m in team %}
-          {%- set n = (works | where("artist", m.works)).length %}
+          {%- set n = (worksAll | where("artist", m.works)).length %}
           <article class="person reveal">
             <a class="person__photo frame frame--arch-sm" href="{{ m.url }}"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
             <h2 class="person__name"><a href="{{ m.url }}">{{ m.fullName }}</a></h2>
