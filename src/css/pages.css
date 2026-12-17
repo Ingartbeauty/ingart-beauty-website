@@ -802,3 +802,6 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
   .header.is-scrolled .logo__mark { height: 44px; }
   .nav:not(.is-open) { box-shadow: none; }
 }
+
+/* ---------- 2026-12-17: a nyitókép Inga oldalára visz ---------- */
+a.hero__portrait { display: block; cursor: pointer; }

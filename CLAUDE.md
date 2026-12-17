@@ -117,7 +117,8 @@ Ezután a böngészőben: http://localhost:8765
 - 701–1024 px (iPad) és gép: az eredeti kép és a szöveg egymás mellett.
 - A nyitóban három gomb van: Időpontot foglalok, Melyik kezelés való nekem?, Munkáink.
 - Görgetésre a nyitókép helyben marad és lágyan eltűnik, a szöveg ráúszik: `src/js/hero.js` állítja a `--hp` (0–1) változót. Kipróbáláshoz: `/?hp=0.5`.
-- Inga bemutatkozásánál 700 px alatt nincs kép (a nagy kép a nyitóban és Inga saját oldalán látszik).
+- A főoldalon nincs külön Inga-bemutatkozó blokk (2026-12-17 óta): a nyitókép Inga oldalára (`/munkaink/szologhjan-inga/`) visz, a nyitó után a Rólunk rész jön. A nyitó tényei (Magyar bajnok, 300+ értékelés stb.) az `index.njk`-ban, az értékelésszám a `site.js` `rating` sorában van.
+- Képsorrend: a `works.json` sorrendje adja a galériák sorrendjét mindenhol (Munkáink, szakemberoldalak, kezelésoldalak). Ami elöl legyen, azt a fájl elejére kell tenni.
 - Sorkizárt csak a hosszabb, folyó szöveg (`.prose > p`, Inga bemutatkozása, Rólunk), elválasztással. A rövid szövegek, kártyák, felsorolások nem. Stílus: `pages.css` vége.
 
 ## Térközök (2026-12-17)

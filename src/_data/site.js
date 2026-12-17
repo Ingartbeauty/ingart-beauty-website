@@ -25,7 +25,7 @@ module.exports = {
   facebook: "https://www.facebook.com/ingartbeauty",
   mapsEmbed: "https://www.google.com/maps?q=R%C3%B3zsa+utca+64,+1064+Budapest&output=embed",
   mapsLink: "https://www.google.com/maps/search/?api=1&query=INGART+Beauty+R%C3%B3zsa+utca+64+Budapest",
-  rating: { value: "5,0", count: 78, source: "Fresha" },
+  rating: { value: "5,0", count: "300+", source: "Facebook és Fresha" },
   ogImage: "/images/inga-hero.jpg",
   // Mérőkódok. Amíg üresek, semmi nem töltődik be. Ha kitöltöd (pl. "G-XXXXXXXXXX"),
   // a kód CSAK akkor indul el, ha a látogató a sütiablakban hozzájárult (src/js/consent.js).

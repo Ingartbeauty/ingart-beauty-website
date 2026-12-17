@@ -132,7 +132,7 @@ const services = [
       "Púderes szemöldöktetoválás Budapesten, a VI. kerületben. Lágy, satírozott Fluffy Brows technika, amely nem kékül és nem zöldül. Ár: 115 000 Ft-tól.",
     lead:
       "A szemöldök az arc harmóniájának egyik legmeghatározóbb eleme: keretet ad, kiemeli a tekintetet, és fiatalosabb megjelenést kölcsönöz. Az INGART Beauty szalonban púderes technikával dolgozunk, amely lágy, satírozott hatást ad.",
-    heroImage: "/images/works/inga-szemoldok-21.jpg",
+    heroImage: "/images/works/inga-szemoldok-11.jpg",
     heroAlt: "Gyógyult púderes szemöldöktetoválás, Fluffy Brows technika",
     facts: [
       { value: "1,5–2,5 óra", label: "a kezelés ideje" },
@@ -489,7 +489,7 @@ const services = [
     facts: [
       { value: "4-féle", label: "koreai mikrotűs kezelés" },
       { value: "100%", label: "gyógynövényes Green Peel" },
-      { value: "5,0 ★", label: "78 vendégértékelés" },
+      { value: "5,0 ★", label: "300+ vendégértékelés" },
     ],
     children: ["koreai-mikrotus-arckezeles-budapest", "green-peel-budapest", "szempilla-lifting-budapest"],
     childrenTitle: "Kezeléseink",
