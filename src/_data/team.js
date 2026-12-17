@@ -83,24 +83,27 @@ const team = [
     works: "niki",
     name: "Niki",
     fullName: "Niki",
-    role: "Kozmetikus, sminktetováló",
-    tagline: "Kozmetikus és sminktetováló",
+    role: "Sminktetováló, kozmetikus",
+    tagline: "Sminktetováló · Inga tanítványa",
     photo: "/images/team/niki.jpg",
-    photoAlt: "Niki, az INGART Beauty kozmetikusa és sminktetoválója",
-    metaTitle: "Niki – kozmetikus, sminktetováló, Budapest | INGART Beauty",
+    photoAlt: "Niki, az INGART Beauty sminktetoválója",
+    metaTitle: "Niki – sminktetováló, kozmetikus, Budapest | INGART Beauty",
     metaDesc:
-      "Niki az INGART Beauty kozmetikusa és sminktetoválója. Szemöldöktetoválás, szempillasűrítés, mikrotűs és hámlasztó arckezelések, tetováláseltávolítás.",
+      "Niki az INGART Beauty sminktetoválója, Inga tanítványa. Púderes szemöldöktetoválás, szempillasűrítés, ajaktetoválás, mikrotűs és hámlasztó arckezelések.",
     short:
-      "Több éve dolgozik a szakmában. Kedvencei a szemöldöktetoválás és a szempillasűrítés, arckezeléseinél a bőr egészsége az első.",
-    badges: ["Powder Brows 1. helyezett", "PMU és arckezelések"],
+      "Az INGART sminktetoválója, Inga tanítványa. Kedvenc területei a púderes szemöldöktetoválás és a szempillasűrítés, de ajaktetoválással és arckezelésekkel is vár.",
+    badges: ["Púderes szemöldök – 1. helyezés", "Sminktetoválás és arckezelések"],
     bio: `
-<p>Niki több éve dolgozik a szakmában, számára a kozmetika valódi hivatás. Kedvencei közé tartozik a szemöldöktetoválás és a szempillasűrítés; ezeknél természetes, harmonikus eredményre törekszik. Powder Brows kategóriában versenyen is első helyezést ért el.</p>
-<p>Kiemelten fontos számára a bőr egészsége és természetes szépsége. Arckezelései során mikrotűs és hámlasztó kezelésekkel dolgozik, minden esetben a vendég igényeire szabva.</p>
-<p>A vendégek a kedvességét és a részletes tájékoztatást emelik ki: minden kérdésre szakszerű választ ad, és a kezelés előtt elmondja, mire számíthatsz.</p>`,
-    specialties: ["Púderes szemöldöktetoválás", "Szempillasűrítés", "Koreai mikrotűs arckezelés", "Green Peel", "Tetováláseltávolítás"],
+<p>Niki az INGART Beauty csapatának sminktetoválója és Inga tanítványa, aki több éve dolgozik a szépségiparban. Munkáját a precizitás, a természetes harmónia és a bőr egészségének megőrzése iránti elkötelezettség jellemzi.</p>
+<p>Kedvenc területei közé tartozik a púderes szemöldöktetoválás és a szempillasűrítés. Munkái során mindig az arc karakteréhez és egyéni adottságaihoz igazodó, finom, természetes eredményre törekszik, amely kiemeli a vendég saját szépségét anélkül, hogy megváltoztatná annak karakterét.</p>
+<p>Szakmai felkészültségét a Queen's Night magyarországi bajnokságán is bizonyította, ahol púderes szemöldöktetoválás kategóriában első helyezést ért el.</p>
+<p>Személyre szabott ajaktetoválással, valamint mikrotűs és hámlasztó arckezelésekkel is várja vendégeit.</p>
+<p>Hisz abban, hogy a legszebb eredmény az, amikor a szépség természetes marad, mégis észrevehetően ragyogóbbá válik.</p>`,
+    specialties: ["Púderes szemöldöktetoválás", "Szempillasűrítés", "Ajaktetoválás", "Koreai mikrotűs arckezelés", "Green Peel", "Tetováláseltávolítás"],
     services: [
       "szemoldoktetovalas-budapest",
       "szempillasurites-budapest",
+      "ajaktetovalas-budapest",
       "koreai-mikrotus-arckezeles-budapest",
       "green-peel-budapest",
       "sminktetovalas-eltavolitas-budapest",
@@ -116,20 +119,23 @@ const team = [
     name: "Noémi",
     fullName: "Noémi",
     role: "Kozmetikus, sminktetováló",
-    tagline: "Ajaktetoválás-specialista",
+    tagline: "Kozmetikus · Sminktetováló · Szemöldök- és szempillastylist",
     photo: "/images/team/noemi.jpg",
     photoAlt: "Noémi, az INGART Beauty kozmetikusa és sminktetoválója",
-    metaTitle: "Noémi – ajaktetoválás, sminktetováló, Budapest | INGART",
+    metaTitle: "Noémi – ajaktetoválás, kozmetikus, Budapest | INGART",
     metaDesc:
-      "Noémi az INGART Beauty kozmetikusa és sminktetoválója, aki az ajaktetoválásra specializálódott. Természetes, mégis látványos eredmények Budapesten.",
+      "Noémi az INGART Beauty kozmetikusa, sminktetoválója és szemöldök- és szempillastylistja. Ajaktetoválás, szemöldöklaminálás, szempilla lifting, arckezelések.",
     short:
-      "Az INGART csapatának tagja, aki kifejezetten az ajaktetoválásra specializálódott. Természetes, mégis látványos átalakulásokra törekszik.",
-    badges: ["Ajaktetoválás", "PMU"],
+      "Az INGART kozmetikusa, sminktetoválója és szemöldök- és szempillastylistja. Különösen közel áll hozzá az ajaktetoválás, emellett laminálással, szempilla liftinggel és arckezelésekkel is vár.",
+    badges: ["Ajaktetoválás", "Szemöldök és szempilla", "Arckezelések"],
     bio: `
-<p>Noémi az INGART Beauty csapatának tagja, kozmetikus és sminktetováló. Kifejezetten az ajaktetoválásra specializálódott. Munkái természetesek, mégis látványosak: finoman kiemelik az ajak vonalát, és optikailag teltebbnek mutatják a szájat.</p>
-<p>Ha hiányzik a kontúr, vagy pigmentfolt töri meg a színt, gyengéden visszaépíti a formát, és kiegyenlíti a tónust. Munkái a mindennapokra készülnek, visszafogottan és természetesen, de aki szeretné, erősebb, rúzsozott hatást is kérhet.</p>`,
-    specialties: ["Ajaktetoválás", "Sminktetoválás"],
-    services: ["ajaktetovalas-budapest", "sminktetovalas-budapest"],
+<p>Noémi az INGART Beauty csapatának kozmetikusa, sminktetoválója és szemöldök- és szempillastylistja.</p>
+<p>Munkáit a természetesség, a precizitás és a harmonikus összhatás jellemzi. Különösen közel áll hozzá az ajaktetoválás, amelynek során finoman hangsúlyozza az ajkak természetes vonalát, optikailag teltebb, formásabb hatást kölcsönözve nekik, mégis megőrizve azok természetes szépségét.</p>
+<p>Emellett gyönyörű, az arc karakteréhez illő szemöldökstylinggal, szemöldöklaminálással és koreai szempilla liftinggel is várja vendégeit.</p>
+<p>Kozmetikusként személyre szabott arckezeléseket is kínál, mindig a bőr egyéni igényeit és a látható, harmonikus eredményt szem előtt tartva.</p>
+<p>Hisz abban, hogy az igazi szépség nem a túlzásokban, hanem az apró részletekben, az összhangban és a természetes eleganciában rejlik.</p>`,
+    specialties: ["Ajaktetoválás", "Szemöldökstyling és szemöldöklaminálás", "Koreai szempilla lifting", "Arckezelések"],
+    services: ["ajaktetovalas-budapest", "szempilla-lifting-budapest", "koreai-mikrotus-arckezeles-budapest", "green-peel-budapest"],
   },
 ];
 

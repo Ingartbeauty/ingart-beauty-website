@@ -107,6 +107,10 @@ const services = [
         a: "A szín az idő múlásával természetesen változik, ez minden pigmentnél normális folyamat. Az ásványi pigmentek melegebb, enyhén pirosas irányba kophatnak, a hibrid pigmentek hűvösebb, hamvasabb árnyalat felé halványodhatnak. A bőrtípus, a hormonok, a napfény és a bőrápolás is befolyásolja a kopást.",
       },
       {
+        q: "Mit ne tegyek a sminktetoválás után?",
+        a: "Ne engedj közvetlen vizet a tetoválásra. Ne menj szaunába, medencébe és gőzfürdőbe, kerüld a szoláriumot és az erős napsugárzást. Ne használj arclemosót, szappant vagy krémet a tetovált területen, és ne kenj rá vazelint vagy más kőolajtartalmú terméket. Az első 7 napban kerüld az izzadással járó tevékenységeket. 2 hétig ne sminkeld a tetoválást, 30 napig ne használj hámlasztót, retinolt vagy AHA-savat a területen. Arckezelésre csak a gyógyulás után gyere.",
+      },
+      {
         q: "Mennyi idő alatt gyógyul meg a sminktetoválás?",
         a: "A szemöldök és a szemhéj teljes gyógyulása 4–5 hét. Az ajak felszíne 4–5 nap alatt lehámlik, a szín 2–3 hét alatt áll be. A hámlás általában 7–10 napon belül lezajlik, a végleges eredményhez azonban minden területen több hét kell.",
       },
@@ -492,7 +496,7 @@ const services = [
     body: `
 <h2>Az egészséges bőr a legszebb alap</h2>
 <p>Az INGART Aesthetics kezeléseinél a bőr egészsége és természetes szépsége az első. Nem ígérünk csodát egyetlen alkalomtól. Felmérjük a bőröd állapotát, és olyan kezelést javaslunk, amely a te problémádra ad választ: szárazságra, pattanásokra, pigmentfoltokra vagy a feszesség csökkenésére.</p>
-<p>Az arckezeléseket <a href="/munkaink/niki/">Niki</a> végzi, aki mikrotűs és hámlasztó kezelésekkel dolgozik, mindig a vendég igényeire szabva.</p>
+<p>Az arckezeléseket <a href="/munkaink/niki/">Niki</a> és <a href="/munkaink/noemi/">Noémi</a> végzi, mikrotűs és hámlasztó kezelésekkel, mindig a vendég igényeire szabva.</p>
 
 <h2>Melyik kezelést válaszd?</h2>
 <ul>
@@ -509,7 +513,7 @@ const services = [
       },
       {
         q: "Ki végzi az arckezeléseket?",
-        a: "Az arckezeléseket Niki végzi, aki mikrotűs és hámlasztó kezelésekkel dolgozik.",
+        a: "Az arckezeléseket Niki és Noémi végzi, mikrotűs és hámlasztó kezelésekkel, a bőröd igényeire szabva.",
       },
       {
         q: "Hol találom az arckezelések árait?",
@@ -538,7 +542,7 @@ const services = [
     facts: [
       { value: "4 kezelés", label: "bőrproblémák szerint" },
       { value: "Koreai", label: "high-tech technológia" },
-      { value: "Niki", label: "végzi a kezelést" },
+      { value: "Niki és Noémi", label: "végzi a kezeléseket" },
     ],
     menuTitle: "A négy kezelés",
     menu: [
@@ -595,7 +599,7 @@ const services = [
       },
       {
         q: "Ki végzi a mikrotűs kezeléseket?",
-        a: "A kezeléseket Niki végzi, aki mikrotűs és hámlasztó arckezelésekkel dolgozik, mindig a vendég igényeire szabva.",
+        a: "A kezeléseket Niki és Noémi végzi, mindig a vendég igényeire szabva.",
       },
       {
         q: "Hol találom az árakat és a szabad időpontokat?",
@@ -756,7 +760,7 @@ const services = [
     serviceType: "Sminktetoválás-eltávolítás (lézeres és enzimes)",
     eyebrow: "Tetováláseltávolítás · Budapest VI. kerület",
     priceFromHuf: 25000,
-    h1: "Sminktetoválás-eltávolítás Budapesten – <em>a múlt pigmentjei nélkül</em>",
+    h1: "Sminktetoválás-eltávolítás – <em>a múlt pigmentjei nélkül</em>",
     metaTitle: "Sminktetoválás-eltávolítás Budapest – lézer, enzim | INGART",
     metaDesc:
       "Sminktetoválás-eltávolítás Budapesten lézeres és enzimes módszerrel. Régi, elszíneződött szemöldök-, ajak- és szemhéjtetoválás halványítása, javítása.",
@@ -800,6 +804,11 @@ const services = [
   <li>Ha új sminktetoválást szeretnél, de a régi pigment torzítaná az új színt.</li>
 </ul>
 <p>Sokan azonnali fedést kérnének, de ez ritkán ad szép eredményt. A régi pigmentre rátetovált új szín idővel torzul. Tiszta alapon viszont az új <a href="/sminktetovalas-budapest/">sminktetoválás</a> természetes hatású és hosszú távon is esztétikus lesz.</p>
+
+<h2>Lézeres tetováláseltávolítás</h2>
+<p>A kezelések során kiemelt figyelmet fordítunk a bőr épségének megőrzésére és a szőrszálak természetes színének megtartására. Célunk nem csupán a pigment fokozatos eltávolítása, hanem a bőr lehető legkíméletesebb kezelése is.</p>
+<p>Nagy hangsúlyt fektetünk a megfelelő technológiára, a precíz beállításokra és a bőr egyéni adottságaira.</p>
+<p>A munkánk eredményét saját vendégeink előtte–utána fotóin is megtekintheted.</p>
 
 <h2>Lézeres vagy enzimes?</h2>
 <p>A két módszer más-más pigmentre hat jól. A lézer a sötétebb pigmenteket bontja le hatékonyan. Az enzimes eljárást akkor választjuk, ha a pigment sárgás, zöldes vagy annyira világos, hogy a lézer már nem tudja megfelelően kezelni. A legjobb eredmény érdekében a kettőt gyakran kombináljuk, így a halványítás hatékonyabb és jobban irányítható.</p>

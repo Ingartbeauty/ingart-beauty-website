@@ -781,3 +781,24 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
 /* Azonos hátterű, egymást követő szakaszoknál a második felső térköze kimarad (különben dupla üres sáv lenne) */
 .guide + .about, .testimonials + .faq, .section:not([class*="section--"]):not([class*="surface-"]):not(.follow) + .faq--page { padding-top: 0; }
 .guide__steps { margin-top: clamp(28px, 3.4vw, 48px); }
+
+/* ===== 2026-12-17: Inga kérései, 2. kör ===== */
+/* Főcímek második (bézs, dőlt) sora kisebb */
+.page-hero h1 em { font-size: .68em; line-height: 1.15; display: inline-block; }
+/* Inga bemutatkozása a kezdőlapon: világos (pezsgő) háttér */
+.founder.founder--light {
+  --s-bg: var(--champagne); --s-fg: #4a433c; --s-head: var(--black); --s-muted: #6d645a;
+  --s-line: rgba(23,23,23,.14); --s-accent: #8a7252; --s-accent-soft: rgba(138,114,82,.45);
+  background: var(--champagne); color: var(--s-fg);
+}
+.founder--light .script--light { color: #8a7252; }
+.founder--light .script { font-size: clamp(30px, 3vw, 42px); }
+/* Mobil: a logókártya görgetéskor visszahúzódik a sávba, hogy ne takarjon tartalmat */
+@media (max-width: 1024px) {
+  .logo { transition: padding .25s, top .25s; }
+  .logo__mark { transition: height .25s; }
+  .header.is-scrolled .logo { top: 4px; padding: 5px 8px; box-shadow: none; }
+  .header.is-scrolled .logo::after { display: none; }
+  .header.is-scrolled .logo__mark { height: 44px; }
+  .nav:not(.is-open) { box-shadow: none; }
+}

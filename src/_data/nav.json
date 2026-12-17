@@ -3,43 +3,100 @@
     "label": "Sminktetoválás",
     "url": "/sminktetovalas-budapest/",
     "children": [
-      { "label": "Szemöldöktetoválás", "url": "/szemoldoktetovalas-budapest/" },
-      { "label": "Ajaktetoválás", "url": "/ajaktetovalas-budapest/" },
-      { "label": "Szemhéjtetoválás", "url": "/szemhejtetovalas-budapest/" },
-      { "label": "Szempillasűrítés", "url": "/szempillasurites-budapest/" }
+      {
+        "label": "Szemöldöktetoválás",
+        "url": "/szemoldoktetovalas-budapest/"
+      },
+      {
+        "label": "Ajaktetoválás",
+        "url": "/ajaktetovalas-budapest/"
+      },
+      {
+        "label": "Szemhéjtetoválás",
+        "url": "/szemhejtetovalas-budapest/"
+      },
+      {
+        "label": "Szempillasűrítés",
+        "url": "/szempillasurites-budapest/"
+      }
     ]
   },
   {
     "label": "Esztétikai kezelések",
     "url": "/arckezelesek-budapest/",
     "children": [
-      { "label": "Koreai mikrotűs kezelések", "url": "/koreai-mikrotus-arckezeles-budapest/" },
-      { "label": "Green Peel", "url": "/green-peel-budapest/" },
-      { "label": "Szempilla lifting", "url": "/szempilla-lifting-budapest/" }
+      {
+        "label": "Koreai mikrotűs kezelések",
+        "url": "/koreai-mikrotus-arckezeles-budapest/"
+      },
+      {
+        "label": "Green Peel",
+        "url": "/green-peel-budapest/"
+      },
+      {
+        "label": "Szempilla lifting",
+        "url": "/szempilla-lifting-budapest/"
+      }
     ]
   },
-  { "label": "Tetováláseltávolítás", "url": "/sminktetovalas-eltavolitas-budapest/" },
-  { "label": "Árlista", "url": "/arlista/" },
   {
-    "label": "Munkáink",
-    "url": "/munkaink/",
-    "children": [
-      { "label": "Szologhjan Inga", "url": "/munkaink/szologhjan-inga/" },
-      { "label": "Niki", "url": "/munkaink/niki/" },
-      { "label": "Noémi", "url": "/munkaink/noemi/" },
-      { "label": "Összes munka", "url": "/munkaink/" }
-    ]
+    "label": "Tetováláseltávolítás",
+    "url": "/sminktetovalas-eltavolitas-budapest/"
   },
-  { "label": "Oktatás", "url": "/ingart-academy/" },
+  {
+    "label": "Árlista",
+    "url": "/arlista/"
+  },
   {
     "label": "Rólunk",
     "url": "/csapat/",
     "children": [
-      { "label": "Az alapítóról", "url": "/munkaink/szologhjan-inga/" },
-      { "label": "A szalon és a csapat", "url": "/csapat/" },
-      { "label": "Gyakori kérdések", "url": "/gyik/" }
+      {
+        "label": "Az alapítóról",
+        "url": "/munkaink/szologhjan-inga/"
+      },
+      {
+        "label": "A szalon és a csapat",
+        "url": "/csapat/"
+      },
+      {
+        "label": "Gyakori kérdések",
+        "url": "/gyik/"
+      }
     ]
   },
-  { "label": "Blog", "url": "/blog/" },
-  { "label": "Kapcsolat", "url": "/kapcsolat/" }
+  {
+    "label": "Oktatás",
+    "url": "/ingart-academy/"
+  },
+  {
+    "label": "Munkáink",
+    "url": "/munkaink/",
+    "children": [
+      {
+        "label": "Szologhjan Inga",
+        "url": "/munkaink/szologhjan-inga/"
+      },
+      {
+        "label": "Niki",
+        "url": "/munkaink/niki/"
+      },
+      {
+        "label": "Noémi",
+        "url": "/munkaink/noemi/"
+      },
+      {
+        "label": "Összes munka",
+        "url": "/munkaink/"
+      }
+    ]
+  },
+  {
+    "label": "Blog",
+    "url": "/blog/"
+  },
+  {
+    "label": "Kapcsolat",
+    "url": "/kapcsolat/"
+  }
 ]
