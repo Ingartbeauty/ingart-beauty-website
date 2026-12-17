@@ -708,3 +708,9 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
   .quiz__again { margin-inline: auto; }
   .quiz__facts { gap: 12px 24px; }
 }
+
+/* Hivatkozás a főoldali kérdőívre (gyűjtőoldalak, Árlista, Kapcsolat) */
+.quiz-link { margin: 22px 0 0; }
+.quiz-link .link-arrow { color: var(--s-accent); text-transform: none; letter-spacing: .02em; font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+#melyik-kezeles { scroll-margin-top: 110px; }
+@media (max-width: 1024px) { #melyik-kezeles { scroll-margin-top: 60px; } }

@@ -33,6 +33,9 @@ scripts:
             {%- endif %}
             <a class="btn btn--outline" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
           </div>
+          {%- if service.children %}
+          <p class="quiz-link"><a class="link-arrow" href="/#melyik-kezeles">Nem tudod, melyik kezelés kell? Két kérdés, és megmutatjuk</a></p>
+          {%- endif %}
           {%- if service.facts %}
           <div class="page-hero__facts">
             {%- for f in service.facts %}
