@@ -113,8 +113,7 @@ Ezután a böngészőben: http://localhost:8765
 - Szakemberoldal: a név fölött kis kerek portré (`.member-avatar`), telefonon a bemutatkozó blokkban is a kép van a név előtt.
 
 ## Főoldal nyitó telefonon (2026-12-17)
-- 700 px alatt a nyitóban Inga háttér nélküli, kivágott képe van (`src/images/inga-hero-cut.webp`), mögötte a nagy INGART felirat (`.hero__bigword`). Stílus: `pages.css`, „főoldal nyitó telefonon” blokk.
-- Ha új nyitókép jön, a kivágott változatot is újra el kell készíteni (átlátszó hátterű WebP, kb. 880 px széles), különben telefonon a régi alak marad.
+- 700 px alatt a nyitóban az eredeti kép (`src/images/inga-hero.jpg`) teljes szélességben látszik, alul sötétbe olvad, és erre úszik rá a név, a szlogen és a gombok. Külön kivágott kép nincs. Stílus: `pages.css`, „főoldal nyitó telefonon” blokk.
 - 701–1024 px (iPad) és gép: az eredeti kép és a szöveg egymás mellett.
 - A nyitóban három gomb van: Időpontot foglalok, Melyik kezelés való nekem?, Munkáink.
 - Inga bemutatkozásánál 700 px alatt kis kerek portré van (a nagy kép már a nyitóban szerepel).

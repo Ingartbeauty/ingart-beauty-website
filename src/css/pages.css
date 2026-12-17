@@ -715,34 +715,33 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
 #melyik-kezeles { scroll-margin-top: 110px; }
 @media (max-width: 1024px) { #melyik-kezeles { scroll-margin-top: 60px; } }
 
-/* ---------- 2026-12-17: főoldal nyitó telefonon – kivágott alak a nagy INGART felirattal ----------
-   A kép: /images/inga-hero-cut.webp (háttér nélkül), mögötte a nagy INGART felirat, alul a kép beleolvad a háttérbe,
-   és ráúszik a szöveg. iPaden és gépen a kép és a szöveg egymás mellett van. */
-.hero__fact-rating, .hero__bigword { display: none; }
+/* ---------- 2026-12-17: főoldal nyitó telefonon – teljes szélességű kép, a szöveg a kép aljára úszik ----------
+   A kép az eredeti /images/inga-hero.jpg, alul sötétbe olvad, erre kerül a név, a szlogen és a gombok.
+   iPaden és gépen a kép és a szöveg egymás mellett van. */
+.hero__fact-rating { display: none; }
 .hero__actions .hero__btn-works { flex-basis: 100%; max-width: max-content; }
 @media (max-width: 700px) {
-  .home .hero { padding: 0 0 40px; background: radial-gradient(120% 60% at 62% 30%, #4a3a2c 0%, var(--mocha-deep) 58%, #17120e 100%); }
+  .home .hero { padding: 0 0 40px; background: #1b1511; }
+  .home .hero .watermark { display: none; }
   .home .hero__grid { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
-  .home .hero__image { order: 0; position: relative; max-width: none; margin: 0; height: 118vw; overflow: hidden; }
+  .home .hero__image { order: 0; position: relative; max-width: none; margin: 0; height: 172vw; overflow: hidden; }
   .home .hero__image.reveal, .home .hero__title.reveal { opacity: 1; transform: none; transition: none; }
-  .home .hero__bigword { display: block; position: absolute; left: 0; right: 0; top: 14vw; z-index: 0; text-align: center; white-space: nowrap; font-family: var(--serif); font-weight: 400; font-size: 24vw; line-height: 1; letter-spacing: .02em; color: var(--ivory); }
-  .home .hero__bigword--front { display: none; }
-  .home .hero__image .frame { position: absolute; z-index: 1; left: -17vw; top: 23vw; width: 116vw; height: auto; aspect-ratio: auto; border-radius: 0; outline: 0; box-shadow: none; background: none; overflow: visible; -webkit-mask-image: linear-gradient(to bottom, #000 38%, transparent 68%); mask-image: linear-gradient(to bottom, #000 38%, transparent 68%); }
+  .home .hero__image .frame { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; overflow: hidden; }
   .home .hero__image .frame::before, .home .hero__image .frame::after { display: none; }
-  .home .hero__image .frame img { display: block; width: 100%; height: auto; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+  .home .hero__image .frame picture { display: block; width: 100%; height: 100%; }
+  .home .hero__image .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; }
+  .home .hero__image::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(27,21,17,.12) 0%, rgba(27,21,17,.18) 34%, rgba(27,21,17,.62) 56%, rgba(27,21,17,.86) 80%, #1b1511 100%); }
   .home .hero__badge { display: none; }
-  .home .hero__content { position: relative; z-index: 3; margin-top: -33vw; padding-inline: var(--gutter); }
-  .home .hero__content::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -12vw; height: 60vw; background: linear-gradient(to bottom, rgba(27,21,17,0) 0%, rgba(27,21,17,.72) 34%, rgba(27,21,17,0) 100%); pointer-events: none; }
-  .home .hero__title--brand { display: flex; flex-direction: column; margin-bottom: 12px; }
-  /* a név itt a nagy feliratban látszik; a címsorban csak a felolvasóknak marad meg */
-  .home .hero__brand { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .home .hero__slogan { order: 1; margin-top: 0; font-size: clamp(30px, 9.4vw, 40px); color: var(--gold-light); text-shadow: 0 2px 16px rgba(0,0,0,.7); }
-  .home .hero__title--simple .eyebrow { order: 2; margin: 12px 0 0; font-size: 10px; }
-  .home .hero__lead { font-size: 16px; margin-bottom: 20px; }
-  .home .hero__actions { margin-bottom: 26px; gap: 10px; }
-  .home .hero__actions .btn { padding-block: 15px; }
+  .home .hero__content { position: relative; z-index: 3; margin-top: -92vw; padding-inline: var(--gutter); text-align: center; }
+  .home .hero__title--brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 14px; }
+  .home .hero__title--simple .eyebrow { margin: 0 0 16px; font-size: 10px; color: rgba(247,241,232,.82); }
+  .home .hero__brand { font-size: clamp(46px, 14.5vw, 64px); line-height: 1; letter-spacing: .12em; margin-right: -.12em; color: var(--ivory); text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+  .home .hero__slogan { margin-top: 8px; font-size: clamp(27px, 8.2vw, 36px); color: var(--gold-light); text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .home .hero__lead { font-size: 16px; margin: 0 auto 22px; color: rgba(247,241,232,.9); text-shadow: 0 1px 10px rgba(0,0,0,.5); }
+  .home .hero__actions { margin-bottom: 26px; gap: 10px; justify-content: center; }
+  .home .hero__actions .btn { padding-block: 15px; flex-basis: 100%; }
   .home .hero__actions .hero__btn-works { max-width: none; }
-  .home .hero__facts { padding-top: 18px; gap: 12px 24px; }
+  .home .hero__facts { padding-top: 18px; gap: 12px 24px; justify-content: center; }
   .home .hero__facts strong { font-size: 23px; }
   .home .hero__fact-rating { display: block; }
   .home .hero .scroll-hint { display: none; }
