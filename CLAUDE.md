@@ -107,3 +107,7 @@ Ezután a böngészőben: http://localhost:8765
 - Sütiablak: szöveg a `base.njk` végén (`#cookie`), működés a `src/js/consent.js`-ben, tájékoztató: `src/sutik.njk` (`/sutik/`). A lábléc „Sütibeállítások” pontja újra megnyitja.
 - Mérőkód bekapcsolása: `src/_data/site.js` → `ga4Id` / `metaPixelId`. Csak hozzájárulás után töltődnek be (Consent Mode v2 alapból elutasítva). Új kódot NE tegyél közvetlenül a `base.njk`-ba, mert akkor hozzájárulás nélkül futna.
 - A Kapcsolat oldali Google-térkép csak a „Külső tartalom” elfogadása vagy a „Térkép betöltése” gomb után töltődik be (`data-consent-embed`).
+
+## 2026-12-17: kezelésválasztó kérdőív és szakember-portré
+- Főoldal, „Melyik kezelés való neked?”: interaktív kérdőív. Kérdések és válaszok: `src/_data/quiz.json` (next = következő kérdés, result = a kezelés slugja, menu = a kezelés `menu` listájának sorszáma). Működés: `src/js/quiz.js`. Az eredménykártya szövege, tényei és a „Ki végzi” sor a `services.js` / `team.js` adataiból készül, ott kell módosítani.
+- Szakemberoldal: a név fölött kis kerek portré (`.member-avatar`), telefonon a bemutatkozó blokkban is a kép van a név előtt.

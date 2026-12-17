@@ -3,6 +3,8 @@ layout: base.njk
 metaTitle: "Sminktetoválás és arckezelés Budapest | INGART Beauty"
 metaDesc: "Prémium sminktetoválás, koreai mikrotűs arckezelés, Green Peel és tetováláseltávolítás Budapesten, a VI. kerületben. Szologhjan Inga mester szalonja."
 bodyClass: home
+scripts:
+  - /js/quiz.js
 ---
     <!-- ===== 01 HERO ===== -->
     <section class="hero">
@@ -79,15 +81,56 @@ bodyClass: home
         <div class="section-head reveal">
           <p class="eyebrow">Először jársz nálunk?</p>
           <h2 class="h2">Melyik kezelés <em>való neked?</em></h2>
-          <p class="section-head__lead">Válaszd ki, mit szeretnél elérni, és megmutatjuk a hozzá illő kezelést.</p>
+          <p class="section-head__lead">Két kérdés, és megmutatjuk a hozzád illő kezelést.</p>
         </div>
-        <div class="guide__grid">
+        {#- Interaktív kérdőív. Kérdések: src/_data/quiz.json, működés: src/js/quiz.js.
+            Az eredménykártyák adatai (leírás, árak, szakemberek) a services.js-ből és a team.js-ből jönnek. -#}
+        <div class="quiz reveal" id="quiz" data-quiz='{{ quiz | dump | replace("'", "&#39;") | safe }}'>
+          <div class="quiz__stage" hidden>
+            <div class="quiz__top">
+              <span class="quiz__step" aria-live="polite"></span>
+              <button class="quiz__back" type="button" hidden>← Vissza</button>
+            </div>
+            <h3 class="quiz__q" tabindex="-1"></h3>
+            <div class="quiz__opts"></div>
+          </div>
+          {%- for r in services %}
+          {%- if r.slug != "ingart-academy" and r.slug != "sminktetovalas-budapest" and r.slug != "arckezelesek-budapest" %}
+          <article class="quiz__result" data-result="{{ r.slug }}" hidden>
+            <p class="eyebrow">Neked ezt ajánljuk</p>
+            <h3 class="quiz__title" tabindex="-1">{{ r.navLabel }}</h3>
+            {%- for m in r.menu %}
+            <p class="quiz__pick" data-menu="{{ loop.index0 }}" hidden><strong>{{ m.name }}</strong> {{ m.for }}</p>
+            {%- endfor %}
+            <p class="quiz__lead">{{ r.lead }}</p>
+            <ul class="quiz__facts">
+              {%- for f in r.facts %}<li><strong>{{ f.value }}</strong> {{ f.label }}</li>{% endfor %}
+            </ul>
+            {%- set who = [] %}
+            {%- for m in team %}{% if r.slug in m.services %}{% set who = (who.push(m), who) %}{% endif %}{% endfor %}
+            {%- if who.length %}
+            <p class="quiz__who">Ki végzi: {% for m in who %}<a href="{{ m.url }}">{{ m.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+            {%- endif %}
+            <div class="quiz__actions">
+              <a class="btn btn--solid" href="/{{ r.slug }}/">Részletek és képek</a>
+              <a class="btn btn--outline" href="/kapcsolat/#foglalas">Időpontot foglalok</a>
+              <button class="quiz__again" type="button">Újrakezdem</button>
+            </div>
+            <p class="quiz__note">A javaslat tájékoztató jellegű. A végleges kezelést a személyes konzultáción, a bőröd és az adottságaid alapján választjuk ki.</p>
+          </article>
+          {%- endif %}
+          {%- endfor %}
+          {#- Ha a böngészőben nincs JavaScript, ezek a sima linkek látszanak. -#}
+          <div class="quiz__fallback">
+          <div class="guide__grid">
           <a class="guide__item reveal" href="/szemoldoktetovalas-budapest/"><span class="guide__want">Rendezett, formás szemöldököt szeretnék smink nélkül is</span><span class="guide__to">Szemöldöktetoválás</span></a>
           <a class="guide__item reveal" href="/ajaktetovalas-budapest/"><span class="guide__want">Élénkebb ajakszínt és szebb kontúrt szeretnék</span><span class="guide__to">Ajaktetoválás</span></a>
           <a class="guide__item reveal" href="/szemhejtetovalas-budapest/"><span class="guide__want">Hangsúlyosabb tekintetet szeretnék napi sminkelés nélkül</span><span class="guide__to">Szemhéjtetoválás</span></a>
           <a class="guide__item reveal" href="/szempilla-lifting-budapest/"><span class="guide__want">Ívelt, dúsabb hatású szempillát szeretnék műszempilla nélkül</span><span class="guide__to">Szempilla lifting</span></a>
           <a class="guide__item reveal" href="/arckezelesek-budapest/"><span class="guide__want">Frissebb, egyenletesebb bőrt szeretnék</span><span class="guide__to">Esztétikai kezelések</span></a>
           <a class="guide__item reveal" href="/sminktetovalas-eltavolitas-budapest/"><span class="guide__want">Egy régi sminktetoválástól szeretnék megszabadulni</span><span class="guide__to">Tetováláseltávolítás</span></a>
+        </div>
+          </div>
         </div>
         <div class="guide__steps reveal">
           <div><span class="about__value-num">01</span><h3>Válassz kezelést</h3><p>Nézd meg a kezelés oldalát és <a href="/munkaink/">a munkáinkat</a>.</p></div>

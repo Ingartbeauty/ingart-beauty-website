@@ -17,6 +17,7 @@ scripts:
           <nav class="crumbs" aria-label="Morzsamenü">
             <a href="/">Főoldal</a><span aria-hidden="true">/</span><a href="/munkaink/">Munkáink</a><span aria-hidden="true">/</span><span>{{ member.fullName }}</span>
           </nav>
+          <img class="member-avatar" src="{{ member.photo }}" alt="{{ member.photoAlt }}" width="96" height="96">
           <p class="eyebrow">{{ member.tagline }}</p>
           <h1>{{ member.fullName }} <em>– {{ member.role | lower }}</em></h1>
         </div>
