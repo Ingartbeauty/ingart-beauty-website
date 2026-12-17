@@ -98,3 +98,7 @@ Ezután a böngészőben: http://localhost:8765
 - Munkáink (`/munkaink/`, `src/munkaink.njk`) = az összes kép szűrőkkel, alatta a három szakember. A régi `/munkaink/osszes/` ide irányít át (netlify.toml). A tetováláseltávolítás és a szempilla lifting képei a `galleries.json`-ból kerülnek be, a területek listája a `worksMeta.json`-ban van.
 - Kezelésoldalak: az oldalsó nyitókép kattintható (`data-gallery-open`), az oldal első galériáját nyitja meg; a „Munkáink” blokkban 4 kép látszik, de nagyításkor a terület összes képe lapozható (`data-lightbox-all`, `.work--more`).
 - Menü: „Esztétikai kezelések” (URL maradt `/arckezelesek-budapest/`), „Tetováláseltávolítás”. A nyitóban INGART felirat + „Where Beauty Meets Art”.
+
+## 2026-12-17: képek elöl, lapozható képsávban
+- Kezelésoldalak (`services.njk`) és szakemberoldalak (`team.njk`): a nyitó után rögtön a képsáv jön (`.strip`, oldalra húzható, asztalon nyilakkal), utána a leírás. A sáv a terület / szakember összes képét tartalmazza; a nyilak kódja a `lightbox.js` végén van.
+- Telefonon a kezelésoldalak nagy nyitóképe rejtve van, ha van képsáv (`.page-hero--has-strip`).

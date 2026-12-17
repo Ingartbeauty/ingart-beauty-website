@@ -50,7 +50,7 @@
   // Oldalsó (nyitó) kép: az oldal első galériáját nyitja meg; ha nincs galéria, magát a képet.
   Array.prototype.forEach.call(document.querySelectorAll('[data-gallery-open]'), function (el) {
     var go = function () {
-      var first = document.querySelector('.member-works .work, .works-grid .work');
+      var first = document.querySelector('.strip .work, .member-works .work, .works-grid .work');
       open(first || el);
     };
     el.addEventListener('click', go);
@@ -78,5 +78,28 @@
   }, { passive: true });
   box.addEventListener('click', function (e) {
     if (e.target === box || e.target.classList.contains('lightbox__close')) box.close();
+  });
+})();
+
+/* Lapozható képsáv (.strip): a nyilak egy "oldalnyit" görgetnek, a széleken eltűnnek. */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-strip]'), function (strip) {
+    var sec = strip.closest('section') || document;
+    var prev = sec.querySelector('[data-strip-prev]');
+    var next = sec.querySelector('[data-strip-next]');
+    if (!prev || !next) return;
+    var step = function (dir) {
+      strip.scrollBy({ left: dir * Math.max(240, strip.clientWidth * 0.8), behavior: 'smooth' });
+    };
+    var sync = function () {
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft + strip.clientWidth > strip.scrollWidth - 8;
+    };
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    strip.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
   });
 })();

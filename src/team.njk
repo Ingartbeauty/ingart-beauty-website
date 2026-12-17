@@ -10,7 +10,7 @@ ogType: profile
 scripts:
   - /js/lightbox.js
 ---
-    {#- ===== Szakember aloldala: kép, hosszabb bemutatkozás, alatta a munkái. Szöveg: src/_data/team.js ===== -#}
+    {#- ===== Szakember aloldala: kép, a munkái lapozható sávban, alatta a hosszabb bemutatkozás. Szöveg: src/_data/team.js ===== -#}
     <section class="page-hero surface-mocha">
       <div class="container page-hero__grid">
         <div>
@@ -37,6 +37,40 @@ scripts:
           <div class="frame frame--arch"><img src="{{ member.photo }}" alt="{{ member.photoAlt }}" width="600" height="800"></div>
         </div>
       </div>
+    </section>
+
+    {#- ===== Képek elöl: a szakember munkái lapozható sávban, utána a bemutatkozás. ===== -#}
+    {%- set mine = works | where("artist", member.works) %}
+    <section class="section section--strip section--champagne" id="munkai">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">Munkáink{% if mine.length %} · {{ mine.length }} kép{% endif %}</p>
+          <h2 class="h2">{{ member.name }} <em>munkái</em></h2>
+        </div>
+        {%- if mine.length %}
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+        {%- endif %}
+      </div>
+      {%- if mine.length %}
+      <div class="strip" data-strip tabindex="0" aria-label="{{ member.name }} munkái – képek, oldalra lapozható">
+        {%- for w in mine %}
+        <figure class="work" data-title="{{ w.title }}" data-meta="{{ member.fullName }} · {% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}">
+          <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ member.fullName }}, INGART Beauty Budapest" loading="lazy">
+          <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %} · {% endif %}{% endfor %}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Húzd oldalra a többi képért, vagy kattints egy képre a nagyításhoz.</span><a class="link-arrow" href="/munkaink/?szakember={{ member.works }}">Mind egy oldalon</a></p>
+      {%- else %}
+      <div class="container"><div class="works-empty">
+        <h3>{{ member.name }} munkái hamarosan</h3>
+        <p>A képek feltöltése folyamatban van. Addig is nézd meg a szalon többi munkáját.</p>
+        <a class="btn btn--outline" href="/munkaink/">Összes munka megtekintése</a>
+      </div></div>
+      {%- endif %}
     </section>
 
     <section class="section">
@@ -81,7 +115,7 @@ scripts:
           <h2 class="h2">{{ member.awardsTitle }}</h2>
         </div>
         {%- if member.gallery %}
-        <div class="award-photos reveal">
+        <div class="strip strip--inset award-strip" data-strip tabindex="0" aria-label="Fotók, oldalra lapozható">
           {%- for g in member.gallery %}
           <figure class="work" data-title="{{ g.alt }}" data-meta="{{ member.fullName }}"><img src="{{ g.img }}"{% if g.full %} data-full="{{ g.full }}"{% endif %} alt="{{ g.alt }}" loading="lazy"></figure>
           {%- endfor %}
@@ -100,34 +134,6 @@ scripts:
       </div>
     </section>
     {%- endif %}
-
-    {%- set mine = works | where("artist", member.works) %}
-    <section class="section section--champagne" id="munkai">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Munkáink</p>
-          <h2 class="h2">{{ member.name }} <em>munkái</em></h2>
-        </div>
-        {%- if mine.length %}
-        <div class="works-grid">
-          {%- for w in mine %}
-          <figure class="work reveal" data-title="{{ w.title }}" data-meta="{{ member.fullName }} · {% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}">
-            <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ member.fullName }}, INGART Beauty Budapest" loading="lazy">
-            <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{% for c in w.cats %}{{ worksMeta.catLabels[c] }}{% if not loop.last %} · {% endif %}{% endfor %}</span></figcaption>
-          </figure>
-          {%- endfor %}
-        </div>
-        {%- else %}
-        <div class="works-empty reveal">
-          <h3>{{ member.name }} munkái hamarosan</h3>
-          <p>A képek feltöltése folyamatban van. Addig is nézd meg a szalon többi munkáját.</p>
-        </div>
-        {%- endif %}
-        <p class="section-foot reveal">
-          <a class="btn btn--outline" href="/munkaink/">Összes munka megtekintése</a>
-        </p>
-      </div>
-    </section>
 
     {% include "lightbox.njk" %}
 

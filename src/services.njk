@@ -12,7 +12,7 @@ scripts:
     {%- set bookExt = service.group != "pmu" %}
     {%- set bookUrl = site.booking if bookExt else "/kapcsolat/#foglalas" %}
     {#- ===== Szolgáltatás-aloldal sablon. A szöveg a src/_data/services.js fájlban van. ===== -#}
-    <section class="page-hero surface-mocha">
+    <section class="page-hero surface-mocha{% if service.worksCat or galleries[service.slug] %} page-hero--has-strip{% endif %}">
       <div class="container page-hero__grid">
         <div>
           <nav class="crumbs" aria-label="Morzsamenü">
@@ -47,6 +47,54 @@ scripts:
         </div>
       </div>
     </section>
+
+    {#- ===== Képek elöl: lapozható (oldalra húzható) képsáv, alatta jön a leírás. ===== -#}
+    {%- set ws = works | where("cats", service.worksCat) if service.worksCat else [] %}
+    {%- if ws.length %}
+    <section class="section section--strip section--champagne" id="kepek">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">Munkáink · {{ ws.length }} kép</p>
+          <h2 class="h2">{{ worksMeta.catLabels[service.worksCat] }} <em>– valódi eredmények</em></h2>
+        </div>
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+      </div>
+      <div class="strip" data-strip tabindex="0" aria-label="{{ worksMeta.catLabels[service.worksCat] }} – képek, oldalra lapozható">
+        {%- for w in ws %}
+        <figure class="work" data-title="{{ w.title }}" data-meta="{{ worksMeta.artistLabels[w.artist] }}">
+          <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}" loading="lazy">
+          <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{{ worksMeta.artistLabels[w.artist] }}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Húzd oldalra a többi képért, vagy kattints egy képre a nagyításhoz.</span><a class="link-arrow" href="/munkaink/?terulet={{ service.worksCat }}">Mind egy oldalon</a></p>
+    </section>
+    {%- endif %}
+
+    {%- set gal = galleries[service.slug] %}
+    {%- if gal %}
+    <section class="section section--strip section--champagne" id="kepek">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">{{ gal.eyebrow }} · {{ gal.items.length }} kép</p>
+          <h2 class="h2">{{ gal.title }} <em>{{ gal.em }}</em></h2>
+        </div>
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+      </div>
+      <div class="strip" data-strip tabindex="0" aria-label="{{ gal.title }} – képek, oldalra lapozható">
+        {%- for g in gal.items %}
+        <figure class="work" data-title="{{ g.alt }}"><img src="{{ g.img }}" data-full="{{ g.full }}" alt="{{ g.alt }}" loading="lazy"></figure>
+        {%- endfor %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Húzd oldalra a többi képért, vagy kattints egy képre a nagyításhoz.</span></p>
+    </section>
+    {%- endif %}
 
     {%- if service.children %}
     <section class="section">
@@ -125,45 +173,6 @@ scripts:
         <div class="steps">
           {%- for s in service.steps %}
           <div class="step reveal"><h3>{{ s.t }}</h3><p>{{ s.p }}</p></div>
-          {%- endfor %}
-        </div>
-      </div>
-    </section>
-    {%- endif %}
-
-    {%- set ws = works | where("cats", service.worksCat) if service.worksCat else [] %}
-    {%- if ws.length %}
-    <section class="section section--champagne">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">Munkáink</p>
-          <h2 class="h2">{{ worksMeta.catLabels[service.worksCat] }} <em>– valódi eredmények</em></h2>
-        </div>
-        {#- Az első 4 kép látszik, de nagyításkor a terület összes képe lapozható. -#}
-        <div class="member-works" data-lightbox-all>
-          {%- for w in ws %}
-          <figure class="work{% if loop.index > 4 %} work--more{% else %} reveal{% endif %}" data-title="{{ w.title }}" data-meta="{{ worksMeta.artistLabels[w.artist] }}">
-            <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ worksMeta.artistLabels[w.artist] }}" loading="lazy">
-            <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{{ worksMeta.artistLabels[w.artist] }}</span></figcaption>
-          </figure>
-          {%- endfor %}
-        </div>
-        <p class="section-foot reveal"><a class="btn btn--outline" href="/munkaink/?terulet={{ service.worksCat }}">Mind a {{ ws.length }} {{ worksMeta.catLabels[service.worksCat] | lower }}munka</a></p>
-      </div>
-    </section>
-    {%- endif %}
-
-    {%- set gal = galleries[service.slug] %}
-    {%- if gal %}
-    <section class="section section--champagne">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="eyebrow">{{ gal.eyebrow }}</p>
-          <h2 class="h2">{{ gal.title }} <em>{{ gal.em }}</em></h2>
-        </div>
-        <div class="member-works member-works--gallery">
-          {%- for g in gal.items %}
-          <figure class="work reveal" data-title="{{ g.alt }}"><img src="{{ g.img }}" data-full="{{ g.full }}" alt="{{ g.alt }}" loading="lazy"></figure>
           {%- endfor %}
         </div>
       </div>
