@@ -119,3 +119,7 @@ Ezután a böngészőben: http://localhost:8765
 - Görgetésre a nyitókép helyben marad és lágyan eltűnik, a szöveg ráúszik: `src/js/hero.js` állítja a `--hp` (0–1) változót. Kipróbáláshoz: `/?hp=0.5`.
 - Inga bemutatkozásánál 700 px alatt nincs kép (a nagy kép a nyitóban és Inga saját oldalán látszik).
 - Sorkizárt csak a hosszabb, folyó szöveg (`.prose > p`, Inga bemutatkozása, Rólunk), elválasztással. A rövid szövegek, kártyák, felsorolások nem. Stílus: `pages.css` vége.
+
+## Térközök (2026-12-17)
+- A szakaszok közti térköz a `--section` változó (`pages.css` vége, felülírja a `style.css` értékét). Ha valahol túl nagy vagy túl kicsi a hely, először ezt állítsd.
+- Azonos hátterű, egymást követő szakaszoknál a második felső térköze 0 (`.guide + .about`, `.testimonials + .faq`, sima `.section` + `.faq--page`). Új szakasz beszúrásakor ezt ellenőrizd.

@@ -772,3 +772,12 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
 .prose > p, .founder__text > p.reveal:not(.eyebrow):not([class*="founder__"]), .about__text > p:not(.eyebrow) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 4 4; }
 .prose > p:has(> small:only-child) { text-align: left; }
 .quiz__facts[hidden] { display: none; }
+
+/* ---------- 2026-12-17: kisebb térközök a szakaszok között (gépen, iPaden és telefonon is) ----------
+   A szakaszok alsó-felső térköze (--section) kb. a felére csökkent, mert két szakasz határán duplán jelent meg. */
+:root { --section: clamp(40px, 4.6vw, 72px); }
+.section-head { margin-bottom: clamp(28px, 3.4vw, 48px); }
+.page-hero { padding-block: clamp(36px, 4.4vw, 64px); }
+/* Azonos hátterű, egymást követő szakaszoknál a második felső térköze kimarad (különben dupla üres sáv lenne) */
+.guide + .about, .testimonials + .faq, .section:not([class*="section--"]):not([class*="surface-"]):not(.follow) + .faq--page { padding-top: 0; }
+.guide__steps { margin-top: clamp(28px, 3.4vw, 48px); }
