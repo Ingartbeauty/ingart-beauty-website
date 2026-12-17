@@ -610,3 +610,5 @@ body { padding-bottom: var(--bottom-bar); background-color: var(--black); }
 }
 /* Telefonon a nagy nyitókép helyett rögtön a képsáv jön */
 @media (max-width: 1024px) { .page-hero--has-strip .page-hero__media { display: none; } }
+/* Szakemberoldal: a bemutatkozás (portré, rövid bemutató) a képsáv után */
+.member-intro__name { margin-bottom: 18px; }

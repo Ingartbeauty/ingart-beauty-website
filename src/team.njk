@@ -10,8 +10,8 @@ ogType: profile
 scripts:
   - /js/lightbox.js
 ---
-    {#- ===== Szakember aloldala: kép, a munkái lapozható sávban, alatta a hosszabb bemutatkozás. Szöveg: src/_data/team.js ===== -#}
-    <section class="page-hero surface-mocha">
+    {#- ===== Szakember aloldala: név, rögtön a munkái lapozható sávban, alatta portré, rövid bemutató és a hosszabb bemutatkozás. Szöveg: src/_data/team.js ===== -#}
+    <section class="page-hero page-hero--plain page-hero--compact surface-mocha">
       <div class="container page-hero__grid">
         <div>
           <nav class="crumbs" aria-label="Morzsamenü">
@@ -19,22 +19,6 @@ scripts:
           </nav>
           <p class="eyebrow">{{ member.tagline }}</p>
           <h1>{{ member.fullName }} <em>– {{ member.role | lower }}</em></h1>
-          <p class="page-hero__lead">{{ member.short }}</p>
-          <ul class="member-hero__badges">
-            {%- for b in member.badges %}<li>{{ b }}</li>{% endfor %}
-          </ul>
-          <div class="page-hero__actions">
-            {%- if member.bookingDirect %}
-            <a class="btn btn--solid" href="tel:{{ site.phone }}">Időpont telefonon: {{ site.phoneDisplay }}</a>
-            <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Üzenet Instagramon</a>
-            {%- else %}
-            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpont {{ member.name }} naptárába</a>
-            {%- endif %}
-            <a class="btn btn--outline" href="#munkai">{{ member.name }} munkái</a>
-          </div>
-        </div>
-        <div class="page-hero__media">
-          <div class="frame frame--arch"><img src="{{ member.photo }}" alt="{{ member.photoAlt }}" width="600" height="800"></div>
         </div>
       </div>
     </section>
@@ -73,10 +57,34 @@ scripts:
       {%- endif %}
     </section>
 
+    <section class="page-hero surface-mocha member-intro" id="bemutatkozas">
+      <div class="container page-hero__grid">
+        <div>
+          <p class="eyebrow">Bemutatkozás</p>
+          <h2 class="h2 member-intro__name">{{ member.name }}</h2>
+          <p class="page-hero__lead">{{ member.short }}</p>
+          <ul class="member-hero__badges">
+            {%- for b in member.badges %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+          <div class="page-hero__actions">
+            {%- if member.bookingDirect %}
+            <a class="btn btn--solid" href="tel:{{ site.phone }}">Időpont telefonon: {{ site.phoneDisplay }}</a>
+            <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Üzenet Instagramon</a>
+            {%- else %}
+            <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpont {{ member.name }} naptárába</a>
+            {%- endif %}
+            <a class="btn btn--outline" href="/munkaink/?szakember={{ member.works }}">{{ member.name }} összes munkája</a>
+          </div>
+        </div>
+        <div class="page-hero__media">
+          <div class="frame frame--arch"><img src="{{ member.photo }}" alt="{{ member.photoAlt }}" width="600" height="800" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container content-grid">
         <div class="prose reveal">
-          <h2>Bemutatkozás</h2>
 {{ member.bio | safe }}
           {%- if member.quote %}
           <blockquote><p>„{{ member.quote.text }}”</p></blockquote>
