@@ -116,4 +116,6 @@ Ezután a böngészőben: http://localhost:8765
 - 700 px alatt a nyitóban az eredeti kép (`src/images/inga-hero.jpg`) teljes szélességben látszik, alul sötétbe olvad, és erre úszik rá a név, a szlogen és a gombok. Külön kivágott kép nincs. Stílus: `pages.css`, „főoldal nyitó telefonon” blokk.
 - 701–1024 px (iPad) és gép: az eredeti kép és a szöveg egymás mellett.
 - A nyitóban három gomb van: Időpontot foglalok, Melyik kezelés való nekem?, Munkáink.
-- Inga bemutatkozásánál 700 px alatt kis kerek portré van (a nagy kép már a nyitóban szerepel).
+- Görgetésre a nyitókép helyben marad és lágyan eltűnik, a szöveg ráúszik: `src/js/hero.js` állítja a `--hp` (0–1) változót. Kipróbáláshoz: `/?hp=0.5`.
+- Inga bemutatkozásánál 700 px alatt nincs kép (a nagy kép a nyitóban és Inga saját oldalán látszik).
+- Sorkizárt csak a hosszabb, folyó szöveg (`.prose > p`, Inga bemutatkozása, Rólunk), elválasztással. A rövid szövegek, kártyák, felsorolások nem. Stílus: `pages.css` vége.

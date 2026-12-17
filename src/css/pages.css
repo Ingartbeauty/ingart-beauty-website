@@ -716,21 +716,22 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
 @media (max-width: 1024px) { #melyik-kezeles { scroll-margin-top: 60px; } }
 
 /* ---------- 2026-12-17: főoldal nyitó telefonon – teljes szélességű kép, a szöveg a kép aljára úszik ----------
-   A kép az eredeti /images/inga-hero.jpg, alul sötétbe olvad, erre kerül a név, a szlogen és a gombok.
+   A kép az eredeti /images/inga-hero.jpg, alul lágyan a meleg barna háttérbe olvad, erre kerül a név, a szlogen és a gombok.
+   Görgetésre a kép helyben marad és fokozatosan eltűnik, a szöveg ráúszik (--hp: 0–1, a js/hero.js állítja).
    iPaden és gépen a kép és a szöveg egymás mellett van. */
 .hero__fact-rating { display: none; }
 .hero__actions .hero__btn-works { flex-basis: 100%; max-width: max-content; }
 @media (max-width: 700px) {
-  .home .hero { padding: 0 0 40px; background: #1b1511; }
+  .home .hero { --hero-bg: #2a211b; padding: 0 0 56px; overflow: clip; background: linear-gradient(to bottom, var(--hero-bg) 0%, var(--hero-bg) 62%, var(--black) 100%); }
   .home .hero .watermark { display: none; }
   .home .hero__grid { display: block; width: 100%; max-width: none; margin: 0; padding: 0; }
-  .home .hero__image { order: 0; position: relative; max-width: none; margin: 0; height: 172vw; overflow: hidden; }
+  .home .hero__image { order: 0; position: sticky; top: 0; max-width: none; margin: 0; height: 172vw; overflow: hidden; }
   .home .hero__image.reveal, .home .hero__title.reveal { opacity: 1; transform: none; transition: none; }
   .home .hero__image .frame { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; padding: 0; border: 0; border-radius: 0; outline: 0; box-shadow: none; background: none; overflow: hidden; }
   .home .hero__image .frame::before, .home .hero__image .frame::after { display: none; }
   .home .hero__image .frame picture { display: block; width: 100%; height: 100%; }
-  .home .hero__image .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; }
-  .home .hero__image::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(27,21,17,.12) 0%, rgba(27,21,17,.18) 34%, rgba(27,21,17,.62) 56%, rgba(27,21,17,.86) 80%, #1b1511 100%); }
+  .home .hero__image .frame img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0; transform-origin: 50% 28%; transform: translate3d(0, calc(var(--hp, 0) * 5vw), 0) scale(calc(1 + var(--hp, 0) * .07)); opacity: calc(1 - var(--hp, 0) * .82); will-change: transform, opacity; }
+  .home .hero__image::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, rgba(42,33,27,.04) 0%, rgba(42,33,27,.08) 30%, rgba(42,33,27,.3) 46%, rgba(42,33,27,.56) 60%, rgba(42,33,27,.8) 76%, rgba(42,33,27,.94) 90%, var(--hero-bg) 100%); }
   .home .hero__badge { display: none; }
   .home .hero__content { position: relative; z-index: 3; margin-top: -92vw; padding-inline: var(--gutter); text-align: center; }
   .home .hero__title--brand { display: flex; flex-direction: column; align-items: center; margin-bottom: 14px; }
@@ -758,14 +759,15 @@ body.has-cookie .float-cta { opacity: 0; visibility: hidden; }
   .home .scroll-hint { display: none; }
 }
 @media (max-width: 700px) {
-  /* Inga bemutatkozásánál kis kerek portré a név fölött (a nagy kép már a nyitóban van) */
-  .founder__grid { gap: 22px; }
-  .founder__media { width: 104px; height: 104px; padding: 0; border-radius: 50%; overflow: hidden; outline: 1px solid var(--gold); outline-offset: 5px; margin-left: 6px; }
-  .founder__media .frame { width: 100%; height: 100%; aspect-ratio: 1; border-radius: 50%; padding: 0; border: 0; }
-  .founder__media .frame::before, .founder__media .frame::after { display: none; }
-  .founder__media .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 14%; border-radius: 50%; }
-  .founder__media-hint { display: none; }
+  /* Inga bemutatkozásánál telefonon nincs kép (a nagy kép a nyitóban van, a részletes oldalon pedig nagyban látszik) */
+  .founder__media { display: none; }
 }
 @media (max-width: 360px) {
   .home .hero__actions .btn { letter-spacing: .12em; padding-inline: 14px; }
 }
+
+/* ---------- 2026-12-17: sorkizárt szöveg a hosszabb, folyó bekezdéseknél ----------
+   Csak a több mondatos bekezdések: cikkek és leírások (.prose), Inga bemutatkozása, Rólunk.
+   A rövid, egy-egy mondatos szövegek, kártyák, felsorolások balra (vagy középre) zárva maradnak. */
+.prose > p, .founder__text > p.reveal:not(.eyebrow):not([class*="founder__"]), .about__text > p:not(.eyebrow) { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+.prose > p:has(> small:only-child) { text-align: left; }
