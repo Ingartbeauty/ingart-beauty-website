@@ -64,8 +64,18 @@ crumbs:
             <div><dt>Cégnév</dt><dd>{{ site.legalName }}</dd></div>
           </dl>
         </div>
-        <div class="contact__map reveal">
-          <iframe title="INGART Beauty térkép" src="{{ site.mapsEmbed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        {#- A Google-térkép csak hozzájárulás (vagy a gomb megnyomása) után töltődik be. -#}
+        <div class="contact__map reveal" data-consent-embed>
+          <div class="embed-ph">
+            <p class="eyebrow">Térkép</p>
+            <p><strong>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}</strong></p>
+            <p>A térképet a Google szolgáltatja. Betöltésekor a böngésződ a Google szervereihez kapcsolódik, amely sütiket helyezhet el.</p>
+            <div class="embed-ph__actions">
+              <button class="btn btn--solid" type="button" data-embed-load>Térkép betöltése</button>
+              <a class="btn btn--outline" href="{{ site.mapsLink }}" target="_blank" rel="noopener">Megnyitás a Google Térképen</a>
+            </div>
+          </div>
+          <iframe title="INGART Beauty térkép" data-src="{{ site.mapsEmbed }}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
         </div>
       </div>
     </section>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+permalink: "/sutik/"
+metaTitle: "Sütitájékoztató | INGART Beauty"
+metaDesc: "Milyen sütiket és külső tartalmakat használ az INGART Beauty weboldala, és hogyan módosíthatod a hozzájárulásodat."
+noindex: true
+---
+    {#- Sütitájékoztató. Ha új mérőkód kerül az oldalra (site.js: ga4Id, metaPixelId), a táblázatot itt frissíteni kell. -#}
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid"><div><p class="eyebrow">Jogi információk</p><h1>Sütitájékoztató</h1></div></div>
+    </section>
+    <section class="section">
+      <div class="container prose">
+        <p>A sütik (cookie-k) és a hasonló technológiák kis adatfájlok, amelyeket a böngésződ tárol. Ezen az oldalon a működéshez szükségeseken kívül mindent csak a hozzájárulásod után használunk.</p>
+        <p><a class="btn btn--solid" href="/sutik/" data-cookie-open>Sütibeállítások módosítása</a></p>
+
+        <h2>Kategóriák</h2>
+        <h3>Szükséges</h3>
+        <p>A sütiablakban hozott döntésedet a böngésződ helyi tárolójában (<code>ingart-consent</code>) jegyezzük meg, 12 hónapig. Ez nem azonosít téged, és nem kerül el a böngésződből. Hozzájárulás nem szükséges hozzá.</p>
+        <h3>Statisztika</h3>
+        <p>Névtelen látogatottságmérés (Google Analytics), hogy lássuk, mely oldalak hasznosak. {% if site.ga4Id %}Csak akkor indul el, ha elfogadtad.{% else %}Jelenleg nincs bekapcsolva; ha bevezetjük, csak a hozzájárulásod után indul el.{% endif %}</p>
+        <h3>Marketing</h3>
+        <p>Hirdetések mérése és személyre szabása (Meta Pixel, Google hirdetések). {% if site.metaPixelId %}Csak akkor indul el, ha elfogadtad.{% else %}Jelenleg nincs bekapcsolva; ha bevezetjük, csak a hozzájárulásod után indul el.{% endif %}</p>
+        <h3>Külső tartalom</h3>
+        <p>A Kapcsolat oldalon beágyazott Google-térkép. Betöltésekor a böngésződ a Google szervereihez kapcsolódik, a Google sütiket helyezhet el. Csak akkor töltődik be, ha elfogadtad, vagy a „Térkép betöltése” gombra kattintasz.</p>
+
+        <h2>Más szolgáltatók</h2>
+        <ul>
+          <li><strong>Fresha:</strong> az időpontfoglalás a Fresha oldalán történik, ott a Fresha saját süti- és adatkezelési szabályai érvényesek.</li>
+          <li><strong>Netlify:</strong> a tárhelyszolgáltató a működéshez szükséges technikai adatokat naplózhat, sütit nem helyez el a nevünkben.</li>
+        </ul>
+
+        <h2>A hozzájárulás visszavonása</h2>
+        <p>A döntésedet bármikor módosíthatod a fenti gombbal vagy a lábléc „Sütibeállítások” pontjában. A böngésződ beállításaiban a tárolt sütiket törölheted is.</p>
+        <p>Kérdés esetén írj nekünk: <a href="mailto:{{ site.email }}">{{ site.email }}</a>. További információ: <a href="/adatkezeles/">Adatkezelési tájékoztató</a>.</p>
+      </div>
+    </section>

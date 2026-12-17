@@ -122,7 +122,7 @@
     </div>
     <div class="container footer__legal">
       <p>© {{ site.year }} {{ site.legalName }} · Minden jog fenntartva.</p>
-      <p><a href="/adatkezeles/">Adatkezelési tájékoztató</a> · <a href="/impresszum/">Impresszum</a></p>
+      <p><a href="/adatkezeles/">Adatkezelési tájékoztató</a> · <a href="/sutik/">Sütik</a> · <a href="/sutik/" data-cookie-open>Sütibeállítások</a> · <a href="/impresszum/">Impresszum</a></p>
     </div>
   </footer>
   {#- Fekete sáv a képernyő alján: ide kerül a Netlify jelvénye, hogy ne takarja az időpontfoglaló gombot. -#}
@@ -133,6 +133,30 @@
     <span>Időpontfoglalás</span>
   </a>
 
+  {#- Sütiablak. Szöveg itt, működés: src/js/consent.js. -#}
+  <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
+    <div class="cookie__inner">
+      <div class="cookie__text">
+        <h2 id="cookie-title">Sütik és adatvédelem</h2>
+        <p>A működéshez szükséges beállításokon túl csak a hozzájárulásoddal használunk statisztikai és marketing sütiket, illetve töltünk be külső tartalmat (például Google-térképet). A döntésedet bármikor módosíthatod a lábléc „Sütibeállítások” pontjában. <a href="/sutik/">Részletek</a></p>
+        <div class="cookie__panel" hidden>
+          <label class="cookie__opt"><input type="checkbox" checked disabled><span><strong>Szükséges</strong> A választásod megjegyzése. Mindig aktív.</span></label>
+          <label class="cookie__opt"><input type="checkbox" name="stats"><span><strong>Statisztika</strong> Névtelen látogatottságmérés, hogy lássuk, mely oldalak hasznosak.</span></label>
+          <label class="cookie__opt"><input type="checkbox" name="marketing"><span><strong>Marketing</strong> Hirdetések mérése és személyre szabása (pl. Meta, Google).</span></label>
+          <label class="cookie__opt"><input type="checkbox" name="external"><span><strong>Külső tartalom</strong> Beágyazott Google-térkép a Kapcsolat oldalon.</span></label>
+        </div>
+      </div>
+      <div class="cookie__actions">
+        <button class="btn btn--gold" type="button" data-cookie="accept">Mindet elfogadom</button>
+        <button class="btn btn--outline" type="button" data-cookie="reject">Csak a szükségesek</button>
+        <button class="cookie__link cookie__link--settings" type="button" data-cookie="settings">Beállítások</button>
+        <button class="cookie__link cookie__link--save" type="button" data-cookie="save">Kiválasztottak mentése</button>
+      </div>
+    </div>
+  </div>
+
+  <script>window.INGART_TRACK = { ga4: "{{ site.ga4Id }}", pixel: "{{ site.metaPixelId }}" };</script>
+  <script src="/js/consent.js?v={{ site.buildId }}"></script>
   <script src="/js/main.js?v={{ site.buildId }}"></script>
   {% if scripts %}{% for s in scripts %}<script src="{{ s }}?v={{ site.buildId }}"></script>{% endfor %}{% endif %}
 </body>

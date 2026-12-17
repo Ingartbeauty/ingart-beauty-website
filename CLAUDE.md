@@ -102,3 +102,8 @@ Ezután a böngészőben: http://localhost:8765
 ## 2026-12-17: képek elöl, lapozható képsávban
 - Kezelésoldalak (`services.njk`) és szakemberoldalak (`team.njk`): a nyitó után rögtön a képsáv jön (`.strip`, oldalra húzható, asztalon nyilakkal), utána a leírás. A sáv a terület / szakember összes képét tartalmazza; a nyilak kódja a `lightbox.js` végén van.
 - Telefonon a kezelésoldalak nagy nyitóképe rejtve van, ha van képsáv (`.page-hero--has-strip`).
+
+## 2026-12-17: süti-hozzájárulás
+- Sütiablak: szöveg a `base.njk` végén (`#cookie`), működés a `src/js/consent.js`-ben, tájékoztató: `src/sutik.njk` (`/sutik/`). A lábléc „Sütibeállítások” pontja újra megnyitja.
+- Mérőkód bekapcsolása: `src/_data/site.js` → `ga4Id` / `metaPixelId`. Csak hozzájárulás után töltődnek be (Consent Mode v2 alapból elutasítva). Új kódot NE tegyél közvetlenül a `base.njk`-ba, mert akkor hozzájárulás nélkül futna.
+- A Kapcsolat oldali Google-térkép csak a „Külső tartalom” elfogadása vagy a „Térkép betöltése” gomb után töltődik be (`data-consent-embed`).
