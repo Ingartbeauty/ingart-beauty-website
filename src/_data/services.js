@@ -538,8 +538,8 @@ const services = [
       "Koreai high-tech mikrotűs arckezelések Budapesten: hidratáló, aknés bőrt nyugtató, pigmentfolt-halványító és anti-aging kezelés, személyre szabva.",
     lead:
       "Négy koreai high-tech kezelés, négy különböző bőrproblémára. A közös alap a mikrotűs technológia, amelyet a bőröd állapotához választott hatóanyagokkal párosítunk.",
-    heroImage: "/images/salon-4.jpg",
-    heroAlt: "Világos kezelőtér az INGART Beauty szalonban",
+    heroImage: "/images/szolg-koreai-mikrotu.jpg",
+    heroAlt: "Koreai mikrotűs arckezelés közben az INGART Beauty szalonban",
     facts: [
       { value: "4 kezelés", label: "bőrproblémák szerint" },
       { value: "Koreai", label: "high-tech technológia" },
