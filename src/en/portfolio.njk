@@ -16,119 +16,66 @@ scripts:
           <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span>Portfolio</span></nav>
           <p class="eyebrow">Portfolio</p>
           <h1>Permanent makeup before and after – <em>fresh and healed results</em></h1>
-          <p class="page-hero__lead">Choose a category: permanent makeup, PMU removal, lash lift, brow styling or facial treatments. For permanent makeup you can also filter by area and by artist, and view the healed results separately. Click an image to see it full size.</p>
+          <p class="page-hero__lead">Choose a category: permanent makeup, PMU removal, lash lift, brow styling or facial treatments. For permanent makeup you can also filter by area and by artist, and you will find the healed results in a separate section below.</p>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" data-works-hub='{"pmu":"{{ en.worksMeta.kats[0].page }}","eltavolitas":"{{ en.worksMeta.kats[1].page }}","lifting":"{{ en.worksMeta.kats[2].page }}","styling":"{{ en.worksMeta.kats[3].page }}","arc":"{{ en.worksMeta.kats[4].page }}"}'>
       <div class="container">
-        <div class="works-bar" id="works-bar">
-          <div class="works-bar__row" role="group" aria-label="Category">
-            <span class="works-bar__label">Category</span>
-            {%- for k in en.worksMeta.kats %}
-            <button class="chip{% if loop.first %} is-active{% endif %}" type="button" data-group="kategoria" data-value="{{ k.key }}">{{ k.label }}</button>
-            {%- endfor %}
-          </div>
-          <div class="works-bar__row" role="group" aria-label="Filter by area" data-for="pmu">
-            <span class="works-bar__label">Area</span>
-            <button class="chip is-active" type="button" data-group="terulet" data-value="">All</button>
-            {%- for c in en.worksMeta.cats %}{% if c.key in en.worksMeta.pmuCats %}
-            <button class="chip" type="button" data-group="terulet" data-value="{{ c.key }}">{{ c.label }}</button>
-            {%- endif %}{% endfor %}
-          </div>
-          <div class="works-bar__row" role="group" aria-label="Filter by artist" data-for="pmu arc">
-            <span class="works-bar__label">Artist</span>
-            <button class="chip is-active" type="button" data-group="szakember" data-value="">Everyone</button>
-            {%- for a in en.worksMeta.artists %}
-            <button class="chip" type="button" data-group="szakember" data-value="{{ a.key }}">{{ a.label }}</button>
-            {%- endfor %}
-          </div>
-          <div class="works-bar__row" role="group" aria-label="Healed results" data-for="pmu">
-            <span class="works-bar__label">Stage</span>
-            <button class="chip" type="button" data-group="gyogyult" data-value="1" data-toggle>Healed results</button>
-          </div>
-          <div class="works-bar__row">
-            <span class="works-bar__label">Search</span>
-            <label class="works-search">
-              <span class="sr-only" style="position:absolute;left:-9999px">Search the portfolio</span>
-              <input type="search" id="works-q" placeholder="e.g. powder, before and after" autocomplete="off">
-            </label>
-            <span class="works-count" id="works-count" aria-live="polite"></span>
-          </div>
-        </div>
-
-        <div class="works-grid" id="works-grid">
-          {%- for w in en.worksAll %}
-          <figure class="work" tabindex="0"
-                  data-kat="pmu"
-                  data-artist="{{ w.artist }}"
-                  {% if w.healed %}data-healed="1"{% endif %}
-                  data-cats="{{ w.cats | join(' ') }}"
-                  data-text="{{ w.title | lower }} {{ w.tags | lower }} {{ en.worksMeta.artistLabels[w.artist] | lower }} {% for c in w.cats %}{{ en.worksMeta.catLabels[c] | lower }} {% endfor %}"
-                  data-title="{{ w.title }}"
-                  data-meta="{{ en.worksMeta.artistLabels[w.artist] }} · {% for c in w.cats %}{{ en.worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}">
-            <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ en.worksMeta.artistLabels[w.artist] }}, INGART Beauty Budapest" loading="lazy">
-            <figcaption>
-              <span class="work__title">{{ w.title }}</span>
-              <span class="work__meta">{{ en.worksMeta.artistLabels[w.artist] }} · {% for c in w.cats %}{{ en.worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
-            </figcaption>
-          </figure>
+        <div class="kat-cards">
+          {%- set galKeys = {"eltavolitas": "sminktetovalas-eltavolitas-budapest", "lifting": "szempilla-lifting-budapest", "arc": "green-peel-budapest"} %}
+          {%- for k in en.worksMeta.kats %}
+          {%- set gi = en.galleries[galKeys[k.key]].items if galKeys[k.key] else [] %}
+          {%- set n = (en.worksAll.length if k.key == "pmu" else gi.length) + (feltoltott | where("kat", k.key)).length %}
+          {%- set cover = en.worksAll[0].img if k.key == "pmu" else (gi[0].img if gi.length else "") %}
+          <a class="kat-card reveal" href="{{ k.page }}">
+            <span class="kat-card__img">{% if cover %}<img src="{{ cover }}" alt="" loading="lazy">{% endif %}</span>
+            <strong>{{ k.label }}</strong>
+            <span class="kat-card__text">{{ k.text }}</span>
+            <span class="kat-card__count">{% if n %}{{ n }} images{% else %}Images coming soon{% endif %}</span>
+          </a>
           {%- endfor %}
-          {%- for pair in [["sminktetovalas-eltavolitas-budapest", "eltavolitas"], ["szempilla-lifting-budapest", "lifting"], ["green-peel-budapest", "arc"]] %}
-          {%- for x in en.galleries[pair[0]].items %}
-          {%- set xt = x.alt | replace(" – INGART Budapest", "") %}
-          <figure class="work" tabindex="0"
-                  data-kat="{{ pair[1] }}"
-                  data-artist="ingart"
-                  data-cats="{{ pair[1] }}"
-                  data-text="{{ xt | lower }} {{ en.worksMeta.catLabels[pair[1]] | lower }} before after"
-                  data-title="{{ xt }}"
-                  data-meta="{{ en.worksMeta.catLabels[pair[1]] }}">
-            <img src="{{ x.img }}" data-full="{{ x.full }}" alt="{{ x.alt }}" loading="lazy">
-            <figcaption>
-              <span class="work__title">{{ xt }}</span>
-              <span class="work__meta">{{ en.worksMeta.catLabels[pair[1]] }}</span>
-            </figcaption>
-          </figure>
-          {%- endfor %}
-          {%- endfor %}
-          {#- Non-PMU images uploaded through the admin -#}
-          {%- for u in feltoltott %}
-          {%- set ul = en.worksMeta.catLabels[u.kat] %}
-          <figure class="work" tabindex="0"
-                  data-kat="{{ u.kat }}"
-                  data-artist="{{ u.artist }}"
-                  data-cats="{{ u.kat }}"
-                  data-text="{{ u.title | lower }} {{ u.tags | lower }} {{ ul | lower }} {{ en.worksMeta.artistLabels[u.artist] | lower }}"
-                  data-title="{{ u.title }}"
-                  data-meta="{{ en.worksMeta.artistLabels[u.artist] }} · {{ ul }}">
-            <img src="{{ u.img }}" data-full="{{ u.full }}" alt="{{ u.title }} – {{ ul }}, INGART Beauty Budapest" loading="lazy">
-            <figcaption>
-              <span class="work__title">{{ u.title }}</span>
-              <span class="work__meta">{{ en.worksMeta.artistLabels[u.artist] }} · {{ ul }}</span>
-            </figcaption>
-          </figure>
-          {%- endfor %}
-          <div class="works-empty" id="works-empty" hidden>
-            <h3 id="works-empty-title">No images uploaded for this filter yet</h3>
-            <p>You can also find our latest work on Instagram.</p>
-            <button class="btn btn--outline" type="button" id="works-reset">Back to the permanent makeup images</button>
-          </div>
         </div>
       </div>
+    </section>
+
+    {#- ===== Gyógyult munkák: a „gyógyult” / „healed” jelzésű sminktetoválás képek lapozható sávban ===== -#}
+    <section class="section section--strip section--champagne" id="gyogyult">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">Permanent makeup</p>
+          <h2 class="h2">Healed <em>results</em></h2>
+        </div>
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+      </div>
+      <div class="strip" data-strip tabindex="0" aria-label="Healed results – images, swipe sideways">
+        {%- for w in en.worksAll %}
+        {%- set wt = (w.title ~ " " ~ w.tags) | lower %}
+        {%- if "gyógyult" in wt or "healed" in wt %}
+        <figure class="work" data-title="{{ w.title }}" data-meta="{{ en.worksMeta.artistLabels[w.artist] }}">
+          <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ en.worksMeta.artistLabels[w.artist] }}" loading="lazy">
+          <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{{ en.worksMeta.artistLabels[w.artist] }}</span></figcaption>
+        </figure>
+        {%- endif %}
+        {%- endfor %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Swipe sideways for more images, or click an image to enlarge it.</span><a class="link-arrow" href="{{ en.worksMeta.kats[0].page }}?gyogyult=1">All on one page</a></p>
     </section>
 
     {% include "en/lightbox.njk" %}
 
-    <section class="section section--champagne" id="szakemberek">
+    <section class="section" id="szakemberek">
       <div class="container">
         <div class="section-head reveal">
           <p class="eyebrow">Our artists</p>
           <h2 class="h2">Our artists <em>and their work</em></h2>
           <p class="section-head__lead">See separately who created what.</p>
         </div>
-        <div class="people people--works people--onchamp">
+        <div class="people people--works">
           {%- for m in en.team %}
           {%- set n = (en.worksAll | where("artist", m.works)).length %}
           <article class="person reveal">

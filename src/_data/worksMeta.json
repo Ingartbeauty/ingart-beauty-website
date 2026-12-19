@@ -69,31 +69,66 @@
       "key": "pmu",
       "label": "Sminktetoválás",
       "url": "/sminktetovalas-budapest/",
-      "text": "Szemöldök, ajak, szemhéj és szempillasűrítés"
+      "text": "Szemöldök, ajak, szemhéj és szempillasűrítés",
+      "path": "sminktetovalas",
+      "h1": "Sminktetoválás képek",
+      "em": "friss és gyógyult eredmények",
+      "metaTitle": "Sminktetoválás képek – előtte-utána munkáink | INGART",
+      "metaDesc": "Szemöldök-, ajak- és szemhéjtetoválás, szempillasűrítés képek Budapestről. Szűrj terület és szakember szerint, vagy nézd meg a gyógyult eredményeket.",
+      "lead": "Szűrj terület és szakember szerint, vagy nézd meg külön a gyógyult eredményeket. A képre kattintva nagyban is megnézheted.",
+      "page": "/munkaink/sminktetovalas/"
     },
     {
       "key": "eltavolitas",
       "label": "Tetováláseltávolítás",
       "url": "/sminktetovalas-eltavolitas-budapest/",
-      "text": "Lézeres és enzimes eltávolítás, előtte és utána"
+      "text": "Lézeres és enzimes eltávolítás, előtte és utána",
+      "path": "tetovalaseltavolitas",
+      "h1": "Tetováláseltávolítás képek",
+      "em": "előtte és utána",
+      "metaTitle": "Tetováláseltávolítás képek – előtte és utána | INGART",
+      "metaDesc": "Sminktetoválás-eltávolítás előtte-utána képek az INGART Beauty budapesti szalonjából: így halványul a régi, elszíneződött vagy nem tetsző tetoválás.",
+      "lead": "Régi, elszíneződött vagy nem tetsző sminktetoválások eltávolítása, előtte és utána. A képre kattintva nagyban is megnézheted.",
+      "page": "/munkaink/tetovalaseltavolitas/"
     },
     {
       "key": "lifting",
       "label": "Szempilla lifting",
       "url": "/szempilla-lifting-budapest/",
-      "text": "Megemelt, ívelt saját pillák"
+      "text": "Megemelt, ívelt saját pillák",
+      "path": "szempilla-lifting",
+      "h1": "Szempilla lifting képek",
+      "em": "valódi eredmények",
+      "metaTitle": "Szempilla lifting képek – valódi eredmények | INGART",
+      "metaDesc": "Szempilla lifting képek az INGART Beauty budapesti szalonjából: megemelt, ívelt saját pillák műszempilla nélkül. Nézd meg vendégeink eredményeit.",
+      "lead": "Megemelt, ívelt saját pillák műszempilla nélkül. A képre kattintva nagyban is megnézheted.",
+      "page": "/munkaink/szempilla-lifting/"
     },
     {
       "key": "styling",
       "label": "Szemöldök styling",
       "url": "/szemoldoklaminalas-budapest/",
-      "text": "Szemöldöklaminálás, festés és formázás"
+      "text": "Szemöldöklaminálás, festés és formázás",
+      "path": "szemoldok-styling",
+      "h1": "Szemöldök styling képek",
+      "em": "laminálás, festés, formázás",
+      "metaTitle": "Szemöldök styling képek – laminálás, formázás | INGART",
+      "metaDesc": "Szemöldök styling képek az INGART Beauty budapesti szalonjából: szemöldöklaminálás, festés és formázás. A képeket folyamatosan töltjük fel az oldalra.",
+      "lead": "Szemöldöklaminálás, festés és formázás. A képeket folyamatosan töltjük fel.",
+      "page": "/munkaink/szemoldok-styling/"
     },
     {
       "key": "arc",
       "label": "Arckezelések",
       "url": "/arckezelesek-budapest/",
-      "text": "Koreai mikrotűs kezelések és Green Peel"
+      "text": "Koreai mikrotűs kezelések és Green Peel",
+      "path": "arckezelesek",
+      "h1": "Arckezelések képei",
+      "em": "előtte és utána",
+      "metaTitle": "Arckezelések képei – előtte és utána | INGART Beauty",
+      "metaDesc": "Arckezelések előtte-utána képei az INGART Beauty budapesti szalonjából: Green Peel gyógynövényes bőrmegújítás eredményei, szakember szerint szűrhetően.",
+      "lead": "Green Peel és koreai mikrotűs kezelések eredményei. Szakember szerint is szűrhetsz, a képre kattintva nagyban is megnézheted.",
+      "page": "/munkaink/arckezelesek/"
     }
   ],
   "pmuCats": [

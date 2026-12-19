@@ -78,20 +78,28 @@
     "url": "/munkaink/",
     "children": [
       {
-        "label": "Szologhjan Inga",
-        "url": "/munkaink/szologhjan-inga/"
+        "label": "Sminktetoválás",
+        "url": "/munkaink/sminktetovalas/"
       },
       {
-        "label": "Niki",
-        "url": "/munkaink/niki/"
+        "label": "Tetováláseltávolítás",
+        "url": "/munkaink/tetovalaseltavolitas/"
       },
       {
-        "label": "Noémi",
-        "url": "/munkaink/noemi/"
+        "label": "Szempilla lifting",
+        "url": "/munkaink/szempilla-lifting/"
       },
       {
-        "label": "Összes munka",
-        "url": "/munkaink/"
+        "label": "Szemöldök styling",
+        "url": "/munkaink/szemoldok-styling/"
+      },
+      {
+        "label": "Arckezelések",
+        "url": "/munkaink/arckezelesek/"
+      },
+      {
+        "label": "Gyógyult munkák",
+        "url": "/munkaink/sminktetovalas/?gyogyult=1"
       }
     ]
   },

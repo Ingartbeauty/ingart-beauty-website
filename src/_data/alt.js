@@ -9,6 +9,7 @@ const pairs = [
   ["/kapcsolat/", "/en/contact/"],
 ];
 for (const s of require("./en/services.js")) pairs.push([`/${s.huSlug}/`, `/en/${s.slug}/`]);
+for (const k of require("./en/worksMeta.js").kats) pairs.push([require("./worksMeta.json").kats.find((x) => x.key === k.key).page, k.page]);
 for (const m of require("./en/team.js")) pairs.push([`/munkaink/${m.huSlug}/`, `/en/portfolio/${m.slug}/`]);
 
 const map = {};

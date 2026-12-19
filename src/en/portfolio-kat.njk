@@ -1,0 +1,25 @@
+---
+pagination:
+  data: en.worksMeta.kats
+  size: 1
+  alias: kat
+  addAllPagesToCollections: true
+permalink: "{{ kat.page }}"
+layout: base.njk
+scripts:
+  - /js/works.js
+  - /js/lightbox.js
+---
+{#- Portfolio sub-pages (/en/portfolio/permanent-makeup/ etc.). Titles and descriptions: src/_data/en/worksMeta.js → katPages. Template: _includes/works-kat.njk -#}
+{%- set M = en.worksMeta %}{% set W = en.worksAll %}{% set G = en.galleries %}
+{%- set L = {
+  home: "/en/", homeLabel: "Home", hub: "/en/portfolio/", hubLabel: "Portfolio", crumbsAria: "Breadcrumb",
+  kat: "Category", area: "Area", areaAria: "Filter by area", all: "All",
+  artist: "Artist", artistAria: "Filter by artist", everyone: "Everyone",
+  state: "Stage", healed: "Healed results",
+  search: "Search", searchAria: "Search the portfolio", searchPh: "e.g. powder, before and after",
+  empty: "No images uploaded for this filter yet", emptyText: "You can also find our latest work on Instagram.", reset: "Clear filters",
+  about: "About the treatment, details and prices", lightbox: "en/lightbox.njk",
+  ctaEyebrow: "Book an appointment", ctaTitle: "Our next result <em>could be you</em>", bookUrl: "/en/contact/#foglalas", allKats: "All categories"
+} %}
+{% include "works-kat.njk" %}

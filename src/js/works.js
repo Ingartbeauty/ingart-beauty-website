@@ -4,6 +4,20 @@
    így más oldalakról közvetlenül egy szűrt nézetre lehet hivatkozni. */
 (function () {
   'use strict';
+  // Munkáink főoldal: a régi szűrős linkek (?kategoria=, ?terulet=, ?szakember=) a megfelelő aloldalra visznek.
+  var hub = document.querySelector('[data-works-hub]');
+  if (hub) {
+    try {
+      var map = JSON.parse(hub.getAttribute('data-works-hub'));
+      var hp = new URLSearchParams(location.search);
+      var hk = hp.get('kategoria') || '';
+      var ht = hp.get('terulet') || '';
+      if (ht === 'eltavolitas' || ht === 'lifting') { hk = ht; hp.delete('terulet'); }
+      if (!hk && (ht || hp.get('szakember') || hp.get('gyogyult') || hp.get('q'))) hk = 'pmu';
+      if (map[hk]) { hp.delete('kategoria'); var hq = hp.toString(); location.replace(map[hk] + (hq ? '?' + hq : '')); }
+    } catch (e) { /* marad a főoldal */ }
+    return;
+  }
   var grid = document.getElementById('works-grid');
   if (!grid) return;
 
@@ -16,7 +30,7 @@
   var emptyEl = document.getElementById('works-empty');
   var emptyTitle = document.getElementById('works-empty-title');
   var resetBtn = document.getElementById('works-reset');
-  var DEFAULT = 'pmu';
+  var DEFAULT = grid.getAttribute('data-kat') || 'pmu'; // az aloldal kategóriája
   var fresh = function () { return { kategoria: DEFAULT, szakember: '', terulet: '', gyogyult: '', q: '' }; };
   var state = fresh();
 
@@ -60,8 +74,8 @@
     });
     emptyEl.hidden = shown !== 0;
     if (emptyTitle) emptyTitle.textContent = inKat === 0 ? (EN ? 'Images for this category are coming soon' : 'Ehhez a kategóriához a képek feltöltés alatt vannak') : (EN ? 'No images uploaded for this filter yet' : 'Ehhez a szűréshez még nincs feltöltött kép');
-    resetBtn.hidden = state.kategoria === DEFAULT && inKat !== 0 && !state.szakember && !state.terulet && !state.gyogyult && !state.q;
-    countEl.textContent = shown + (EN ? (shown === 1 ? ' image' : ' images') : ' munka');
+    resetBtn.hidden = !state.szakember && !state.terulet && !state.gyogyult && !state.q;
+    countEl.textContent = inKat === 0 ? '' : shown + (EN ? (shown === 1 ? ' image' : ' images') : ' kép');
 
     rows.forEach(function (row) {
       row.hidden = (' ' + row.getAttribute('data-for') + ' ').indexOf(' ' + state.kategoria + ' ') === -1;
@@ -108,13 +122,13 @@
     });
   });
   var t;
-  input.addEventListener('input', function () {
+  if (input) input.addEventListener('input', function () {
     clearTimeout(t);
     t = setTimeout(function () { state.q = input.value.trim(); render(true); }, 120);
   });
   resetBtn.addEventListener('click', function () {
     state = fresh();
-    input.value = '';
+    if (input) input.value = '';
     render(true);
   });
 
@@ -124,16 +138,13 @@
     var valid = function (group, v) {
       return chips.some(function (c) { return c.getAttribute('data-group') === group && c.getAttribute('data-value') === v; });
     };
-    var k = params.get('kategoria') || '';
     var a = params.get('szakember') || '';
     var c = params.get('terulet') || '';
-    if (c === 'eltavolitas' || c === 'lifting') { k = c; c = ''; }
-    if (valid('kategoria', k)) state.kategoria = k;
     if (valid('szakember', a)) state.szakember = a;
     if (valid('terulet', c)) state.terulet = c;
     if (params.get('gyogyult') === '1') state.gyogyult = '1';
     state.q = (params.get('q') || '').slice(0, 60);
-    input.value = state.q;
+    if (input) input.value = state.q; else state.q = '';
   } catch (e) { /* régi böngésző: marad a sminktetoválás nézet */ }
   render(false);
 

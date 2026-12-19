@@ -151,3 +151,10 @@ Ezután a böngészőben: http://localhost:8765
 - Az angol kezelésoldalakon a `slug` az angol cím, a `huSlug` a magyar oldalé (ez köti össze a galériákkal és a kérdőívvel).
 - Új képcím vagy új kérdőív-válasz magyarul marad az angol oldalon, amíg a fordítása nem kerül be az `en/worksAll.js`, illetve `en/quiz.js` listájába.
 - **Green Peel képek:** az oldal képsávja a `galleries.json` `green-peel-budapest` blokkjából jön (`src/images/gallery/greenpeel-NN.jpg` + `t/`), ugyanezek a képek a Munkáink „Arckezelések” kategóriájában is megjelennek. Angol felirat: `en/galleries.js`.
+
+## 2026-12-19: Munkáink aloldalak
+- `/munkaink/` = áttekintő: öt kategóriakártya, alatta „Gyógyult munkák” képsáv, majd a szakemberek (`src/munkaink.njk`).
+- Kategória-aloldalak: `/munkaink/sminktetovalas/`, `/tetovalaseltavolitas/`, `/szempilla-lifting/`, `/szemoldok-styling/`, `/arckezelesek/`. Sablon: `src/munkaink-kat.njk` + `src/_includes/works-kat.njk` (közös az angollal: `src/en/portfolio-kat.njk`). Címek, Google-leírások: `worksMeta.json` → `kats` (angolul `en/worksMeta.js` → `katPages`).
+- Szűrők: sminktetoválás = terület + szakember + gyógyult + keresés; arckezelések = szakember; a többinél nincs szűrő. Működés: `src/js/works.js`.
+- Menü (`nav.json`): a Munkáink alatt az öt kategória és a „Gyógyult munkák” (`/munkaink/sminktetovalas/?gyogyult=1`) van; a szakemberek oldala a Rólunk oldalról és a Munkáink áttekintő aljáról érhető el.
+- A régi `/munkaink/?kategoria=…`, `?terulet=…`, `?szakember=…` linkek automatikusan a megfelelő aloldalra visznek.

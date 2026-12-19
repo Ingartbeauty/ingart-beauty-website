@@ -75,7 +75,11 @@ module.exports = {
       ]) ||
       data.crumbs ||
       (data.service && data.service.crumbs) ||
-      (data.member && data.member.crumbs);
+      (data.member && data.member.crumbs) ||
+      (data.kat && data.kat.page && [
+        { label: isEn ? "Portfolio" : "Munkáink", url: isEn ? "/en/portfolio/" : "/munkaink/" },
+        { label: data.kat.label, url: data.kat.page },
+      ]);
     if (Array.isArray(crumbs) && crumbs.length) {
       graph.push({
         "@type": "BreadcrumbList",

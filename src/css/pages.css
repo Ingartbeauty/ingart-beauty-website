@@ -864,3 +864,18 @@ a.hero__portrait { display: block; cursor: pointer; }
 @media (max-width: 1024px) {
   .nav .nav__lang { display: inline-block; margin-top: 18px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--s-muted); }
 }
+
+/* ===== 2026-12-19: Munkáink főoldal – kategóriakártyák; aloldalak – kategóriaváltó linkek ===== */
+.kat-cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.kat-card { display: flex; flex-direction: column; gap: 6px; padding-bottom: 18px; border: 1px solid rgba(23, 23, 23, .14); background: var(--ivory); color: inherit; text-align: center; transition: border-color .25s, transform .4s var(--ease); }
+.kat-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.kat-card__img { display: block; aspect-ratio: 4 / 5; background: var(--champagne); overflow: hidden; margin-bottom: 10px; }
+.kat-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.kat-card strong { font-family: var(--serif); font-weight: 500; font-size: 21px; line-height: 1.2; padding: 0 12px; }
+.kat-card__text { font-size: 12.5px; color: var(--muted); line-height: 1.45; padding: 0 12px; }
+.kat-card__count { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-top: auto; padding-top: 6px; }
+@media (max-width: 1024px) { .kat-cards { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 640px) { .kat-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; } .kat-card strong { font-size: 18px; } }
+a.chip { display: inline-flex; align-items: center; text-decoration: none; }
+.works-more { margin-top: 34px; text-align: center; }
+#works-reset[hidden] { display: none; }

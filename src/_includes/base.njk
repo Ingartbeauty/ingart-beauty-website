@@ -6,8 +6,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {%- set pageTitle = (service.metaTitle if service) or (member.metaTitle if member) or metaTitle or title or site.name %}
-  {%- set pageDesc = (service.metaDesc if service) or (member.metaDesc if member) or metaDesc or description or (en.site.description if isEn else site.description) %}
+  {%- set pageTitle = (service.metaTitle if service) or (member.metaTitle if member) or (kat.metaTitle if kat) or metaTitle or title or site.name %}
+  {%- set pageDesc = (service.metaDesc if service) or (member.metaDesc if member) or (kat.metaDesc if kat) or metaDesc or description or (en.site.description if isEn else site.description) %}
   {%- set canonical = site.url + page.url %}
   {%- set shareImage = site.url + ((service.heroImage if service) or (member.photo if member) or image or site.ogImage) %}
   <title>{{ pageTitle }}</title>

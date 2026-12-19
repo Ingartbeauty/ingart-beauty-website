@@ -213,7 +213,7 @@ scripts:
           <p class="eyebrow">Our work by category</p>
           <ul>
             {%- for k in en.worksMeta.kats %}
-            <li><a href="/en/portfolio/{% if not loop.first %}?kategoria={{ k.key }}{% endif %}"><strong>{{ k.label }}</strong><span>{{ k.text }}</span></a></li>
+            <li><a href="{{ k.page }}"><strong>{{ k.label }}</strong><span>{{ k.text }}</span></a></li>
             {%- endfor %}
           </ul>
         </div>

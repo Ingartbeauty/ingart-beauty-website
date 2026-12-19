@@ -20,10 +20,12 @@
   ] },
   { "label": "Training", "url": "/en/pmu-training-budapest/" },
   { "label": "Portfolio", "url": "/en/portfolio/", "children": [
-    { "label": "Inga Szologhjan", "url": "/en/portfolio/inga-szologhjan/" },
-    { "label": "Niki", "url": "/en/portfolio/niki/" },
-    { "label": "Noémi", "url": "/en/portfolio/noemi/" },
-    { "label": "All work", "url": "/en/portfolio/" }
+    { "label": "Permanent makeup", "url": "/en/portfolio/permanent-makeup/" },
+    { "label": "PMU removal", "url": "/en/portfolio/pmu-removal/" },
+    { "label": "Lash lift", "url": "/en/portfolio/lash-lift/" },
+    { "label": "Brow styling", "url": "/en/portfolio/brow-styling/" },
+    { "label": "Facial treatments", "url": "/en/portfolio/facial-treatments/" },
+    { "label": "Healed results", "url": "/en/portfolio/permanent-makeup/?gyogyult=1" }
   ] },
   { "label": "Contact", "url": "/en/contact/" }
 ]

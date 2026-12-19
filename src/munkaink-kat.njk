@@ -1,0 +1,25 @@
+---
+pagination:
+  data: worksMeta.kats
+  size: 1
+  alias: kat
+  addAllPagesToCollections: true
+permalink: "{{ kat.page }}"
+layout: base.njk
+scripts:
+  - /js/works.js
+  - /js/lightbox.js
+---
+{#- Munkáink aloldalak (/munkaink/sminktetovalas/ stb.). Címek és leírások: src/_data/worksMeta.json → kats. Sablon: _includes/works-kat.njk -#}
+{%- set M = worksMeta %}{% set W = worksAll %}{% set G = galleries %}
+{%- set L = {
+  home: "/", homeLabel: "Főoldal", hub: "/munkaink/", hubLabel: "Munkáink", crumbsAria: "Morzsamenü",
+  kat: "Kategória", area: "Terület", areaAria: "Szűrés terület szerint", all: "Összes",
+  artist: "Szakember", artistAria: "Szűrés szakember szerint", everyone: "Mindenki",
+  state: "Állapot", healed: "Gyógyult eredmények",
+  search: "Keresés", searchAria: "Keresés a munkák között", searchPh: "pl. púderes, előtte-utána",
+  empty: "Ehhez a szűréshez még nincs feltöltött kép", emptyText: "A legfrissebb munkáinkat az Instagramon is megtalálod.", reset: "Szűrők törlése",
+  about: "A kezelésről, részletek és árak", lightbox: "lightbox.njk",
+  ctaEyebrow: "Időpontfoglalás", ctaTitle: "A következő munkánk <em>lehetsz te</em>", bookUrl: "/kapcsolat/#foglalas", allKats: "Minden kategória"
+} %}
+{% include "works-kat.njk" %}

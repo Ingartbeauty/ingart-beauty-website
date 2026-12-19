@@ -51,7 +51,7 @@ scripts:
         </figure>
         {%- endfor %}
       </div>
-      <p class="container strip-foot"><span class="strip-hint">Húzd oldalra a többi képért, vagy kattints egy képre a nagyításhoz.</span><a class="link-arrow" href="/munkaink/?szakember={{ member.works }}">Mind egy oldalon</a></p>
+      <p class="container strip-foot"><span class="strip-hint">Húzd oldalra a többi képért, vagy kattints egy képre a nagyításhoz.</span><a class="link-arrow" href="/munkaink/sminktetovalas/?szakember={{ member.works }}">Mind egy oldalon</a></p>
       {%- else %}
       <div class="container"><div class="works-empty">
         <h3>{{ member.name }} munkái hamarosan</h3>
@@ -88,7 +88,7 @@ scripts:
             {%- else %}
             <a class="btn btn--solid" href="{{ site.booking }}" target="_blank" rel="noopener">Időpont {{ member.name }} naptárába</a>
             {%- endif %}
-            <a class="btn btn--outline" href="/munkaink/?szakember={{ member.works }}">{{ member.name }} összes munkája</a>
+            <a class="btn btn--outline" href="/munkaink/sminktetovalas/?szakember={{ member.works }}">{{ member.name }} összes munkája</a>
           </div>
         </div>
         <div class="page-hero__media">
