@@ -76,7 +76,7 @@ scripts:
           <h2 class="h2">Szakembereink <em>és munkáik</em></h2>
           <p class="section-head__lead">Nézd meg külön is, ki mit készített.</p>
         </div>
-        <div class="people people--works">
+        <div class="people people--works people--thumbs">
           {%- for m in team %}
           {%- set n = (worksAll | where("artist", m.works)).length %}
           <article class="person reveal">

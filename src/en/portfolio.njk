@@ -75,7 +75,7 @@ scripts:
           <h2 class="h2">Our artists <em>and their work</em></h2>
           <p class="section-head__lead">See separately who created what.</p>
         </div>
-        <div class="people people--works">
+        <div class="people people--works people--thumbs">
           {%- for m in en.team %}
           {%- set n = (en.worksAll | where("artist", m.works)).length %}
           <article class="person reveal">
