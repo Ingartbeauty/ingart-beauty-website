@@ -141,3 +141,12 @@ Ezután a böngészőben: http://localhost:8765
 - A sablonok a `worksAll` listát használják (works.json + feltöltött sminktetoválás képek), nem közvetlenül a `works`-öt. A többi kategória feltöltései: `feltoltott`.
 - Új kategória vagy szakember esetén a `src/admin/config.yml` választólistáit és a `worksMeta.json` címkéit is bővíteni kell.
 - A főoldali Szolgáltatásaink képei: `src/images/szolg-*.jpg` (4:3, 1200×900).
+
+## 2026-12-19: angol változat (/en/)
+- Az angol oldalak az `/en/` alatt vannak, saját angol címmel (pl. `/en/powder-brows-budapest/`, `/en/prices/`, `/en/portfolio/`). Blog és jogi oldalak csak magyarul vannak.
+- **Sablonok:** `src/en/*.njk` (a magyar sablonok tükrei). Ha egy magyar sablon szerkezete változik, az angol párját is módosítani kell.
+- **Szövegek:** `src/_data/en/` – `services.js` (kezelésoldalak), `team.js`, `quiz.js`, `nav.json`, `worksMeta.js`, `worksAll.js` (képcímek fordítása), `galleries.js`, `salon.js`, `site.js`. A fejléc, lábléc és sütiablak szövege mindkét nyelven: `src/_data/ui.js`.
+- **Ár vagy tény változása:** a magyar ÉS az angol fájlban is át kell írni (`services.js` ↔ `en/services.js`, `arlista.njk` ↔ `en/prices.njk`, `team.js` ↔ `en/team.js`).
+- **Nyelvi párok:** `src/_data/alt.js`. Ebből készül a `hreflang` jelölés és a felső sáv HU | EN váltója. Új oldalpárnál ide kell felvenni.
+- Az angol kezelésoldalakon a `slug` az angol cím, a `huSlug` a magyar oldalé (ez köti össze a galériákkal és a kérdőívvel).
+- Új képcím vagy új kérdőív-válasz magyarul marad az angol oldalon, amíg a fordítása nem kerül be az `en/worksAll.js`, illetve `en/quiz.js` listájába.

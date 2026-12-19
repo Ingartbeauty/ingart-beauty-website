@@ -8,6 +8,7 @@
   try { data = JSON.parse(root.getAttribute('data-quiz')); } catch (e) { return; }
   if (!data || !data.questions || !data.questions[data.start]) return;
 
+  var EN = document.documentElement.lang === 'en'; // angol oldal (/en/)
   var stage = root.querySelector('.quiz__stage');
   var stepEl = root.querySelector('.quiz__step');
   var backBtn = root.querySelector('.quiz__back');
@@ -23,7 +24,7 @@
     var q = data.questions[key];
     hideResults();
     stage.hidden = false;
-    stepEl.textContent = (path.length + 1) + '. kérdés';
+    stepEl.textContent = EN ? 'Question ' + (path.length + 1) : (path.length + 1) + '. kérdés';
     backBtn.hidden = path.length === 0;
     qEl.textContent = q.text;
     optsEl.textContent = '';
@@ -64,9 +65,10 @@
         var name = other.querySelector('.quiz__title').textContent;
         var pick = other.querySelector('.quiz__pick[data-menu="' + o.also.menu + '"]');
         var strong = document.createElement('strong');
-        strong.textContent = 'Emellett ajánljuk: ';
+        strong.textContent = EN ? 'We also recommend: ' : 'Emellett ajánljuk: ';
         var link = document.createElement('a');
-        link.href = '/' + o.also.result + '/';
+        var more = other.querySelector('.quiz__actions a'); // a kezelés oldala (nyelvenként más cím)
+        link.href = more ? more.getAttribute('href') : '/' + o.also.result + '/';
         link.textContent = pick ? pick.getAttribute('data-name') : name;
         also.appendChild(strong);
         also.appendChild(link);

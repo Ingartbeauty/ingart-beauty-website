@@ -1,0 +1,73 @@
+---
+layout: base.njk
+permalink: "/en/about/"
+metaTitle: "About us – INGART Beauty salon and team, Budapest"
+metaDesc: "Meet the INGART Beauty team: master PMU artist Inga Szologhjan, Niki and Noémi. A premium beauty salon in the heart of Budapest, in District VI."
+scripts:
+  - /js/lightbox.js
+crumbs:
+  - { label: "About us", url: "/en/about/" }
+---
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span>About us</span></nav>
+          <p class="eyebrow">About us</p>
+          <h1>More than a <em>beauty salon in Budapest</em></h1>
+          <p class="page-hero__lead">The philosophy of INGART Beauty is simple: beauty is not transformation, but bringing out natural harmony. Three of us work in the salon, with the same approach, in the heart of Budapest.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Our team</p>
+          <h2 class="h2">The people who <em>look after you</em></h2>
+        </div>
+        {#- Inga in the middle: Niki, Inga, Noémi (Inga first on phones). -#}
+        <div class="people people--center">
+          {%- for m in [en.team[1], en.team[0], en.team[2]] %}
+          <article class="person reveal{% if m.huSlug == "szologhjan-inga" %} person--lead{% endif %}">
+            <a class="person__photo frame frame--arch-sm" href="{{ m.url }}"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
+            <h3><a href="{{ m.url }}">{{ m.fullName }}</a></h3>
+            <p class="person__role">{{ m.role }}</p>
+            <p>{{ m.short }}</p>
+            <a class="link-arrow" href="{{ m.url }}">Profile and work</a>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section class="about section section--champagne">
+      <div class="container">
+        <div class="about__text reveal">
+          <p class="eyebrow">The salon</p>
+          <h2 class="h2">An exclusive space <em>in District VI</em></h2>
+          <p>At INGART Beauty, luxury, harmony and natural beauty await you. The salon is at Rózsa utca 64., in the heart of Budapest, in a modern, clean-lined setting.</p>
+          <p>Every treatment is personalised and created with artistic precision. We work with the proportions of your face, your character and your style.</p>
+          <div class="about__values">
+            <div><span class="about__value-num">01</span><h3>Harmony</h3><p>Design matched to the proportions and character of your face.</p></div>
+            <div><span class="about__value-num">02</span><h3>Elegance</h3><p>Clean techniques, a subtle and refined result.</p></div>
+            <div><span class="about__value-num">03</span><h3>Naturalness</h3><p>As if it had always been yours, with a timeless effect.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {% include "en/salon-strip.njk" %}
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Booking</p>
+        <h2 class="h2">Let us meet <em>at the salon</em></h2>
+        <p>Book online, choose the treatment and the professional, and the confirmation arrives straight away.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="/en/contact/#foglalas">Book an appointment</a>
+          <a class="btn btn--outline" href="/en/portfolio/">Portfolio</a>
+        </div>
+      </div>
+    </section>
+
+    {% include "en/lightbox.njk" %}

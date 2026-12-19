@@ -8,14 +8,19 @@ module.exports = {
     if (!site || !data.page || !data.page.url) return "{}";
     const url = site.url + data.page.url;
     const salonId = site.url + "/#szalon";
+    // Angol oldalak (/en/): a leírás, a főoldal és a foglalási link angol.
+    const isEn = data.lang === "en";
+    const enSite = (data.en && data.en.site) || {};
+    const home = isEn ? "/en/" : "/";
+    const booking = (isEn && enSite.booking) || site.booking;
 
     const salon = {
       "@type": "BeautySalon",
       "@id": salonId,
       name: site.name,
       legalName: site.legalName,
-      description: site.description,
-      url: site.url + "/",
+      description: (isEn && enSite.description) || site.description,
+      url: site.url + home,
       telephone: site.phone,
       email: site.email,
       image: ["/images/salon-1.jpg", "/images/salon-2.jpg", "/images/inga-hero.jpg"].map((i) => site.url + i),
@@ -39,12 +44,14 @@ module.exports = {
           closes: site.hours.closes,
         },
       ],
-      founder: { "@type": "Person", name: "Szologhjan Inga", url: site.url + "/munkaink/szologhjan-inga/" },
+      founder: isEn
+        ? { "@type": "Person", name: "Inga Szologhjan", url: site.url + "/en/portfolio/inga-szologhjan/" }
+        : { "@type": "Person", name: "Szologhjan Inga", url: site.url + "/munkaink/szologhjan-inga/" },
       sameAs: [site.instagram, site.instagramPmu, site.facebook, site.booking].filter(Boolean),
       potentialAction: {
         "@type": "ReserveAction",
-        target: { "@type": "EntryPoint", urlTemplate: site.booking, inLanguage: "hu" },
-        result: { "@type": "Reservation", name: "Időpontfoglalás" },
+        target: { "@type": "EntryPoint", urlTemplate: booking, inLanguage: isEn ? "en" : "hu" },
+        result: { "@type": "Reservation", name: isEn ? "Appointment booking" : "Időpontfoglalás" },
       },
     };
 
@@ -52,10 +59,10 @@ module.exports = {
       salon,
       {
         "@type": "WebSite",
-        "@id": site.url + "/#weboldal",
-        url: site.url + "/",
+        "@id": site.url + (isEn ? "/en/#website" : "/#weboldal"),
+        url: site.url + home,
         name: site.shortName,
-        inLanguage: "hu-HU",
+        inLanguage: isEn ? "en" : "hu-HU",
         publisher: { "@id": salonId },
       },
     ];
@@ -72,7 +79,7 @@ module.exports = {
     if (Array.isArray(crumbs) && crumbs.length) {
       graph.push({
         "@type": "BreadcrumbList",
-        itemListElement: [{ label: "Főoldal", url: "/" }, ...crumbs].map((c, i) => ({
+        itemListElement: [{ label: isEn ? "Home" : "Főoldal", url: home }, ...crumbs].map((c, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: c.label,
@@ -87,7 +94,7 @@ module.exports = {
       const svc = {
         "@type": "Service",
         "@id": url + "#szolgaltatas",
-        name: s.schemaName || s.h1,
+        name: s.schemaName || strip(s.h1),
         serviceType: s.serviceType || s.navLabel,
         description: s.metaDesc,
         url,
@@ -100,7 +107,7 @@ module.exports = {
           "@type": "Offer",
           priceCurrency: "HUF",
           price: s.priceFromHuf,
-          url: site.booking,
+          url: booking,
           availability: "https://schema.org/InStock",
         };
       }

@@ -7,6 +7,7 @@
   var grid = document.getElementById('works-grid');
   if (!grid) return;
 
+  var EN = document.documentElement.lang === 'en'; // angol oldal (/en/)
   var items = Array.prototype.slice.call(grid.querySelectorAll('.work'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-group]'));
   var rows = Array.prototype.slice.call(document.querySelectorAll('.works-bar__row[data-for]'));
@@ -58,9 +59,9 @@
       if (el.getAttribute('data-kat') === state.kategoria) inKat++;
     });
     emptyEl.hidden = shown !== 0;
-    if (emptyTitle) emptyTitle.textContent = inKat === 0 ? 'Ehhez a kategóriához a képek feltöltés alatt vannak' : 'Ehhez a szűréshez még nincs feltöltött kép';
+    if (emptyTitle) emptyTitle.textContent = inKat === 0 ? (EN ? 'Images for this category are coming soon' : 'Ehhez a kategóriához a képek feltöltés alatt vannak') : (EN ? 'No images uploaded for this filter yet' : 'Ehhez a szűréshez még nincs feltöltött kép');
     resetBtn.hidden = state.kategoria === DEFAULT && inKat !== 0 && !state.szakember && !state.terulet && !state.gyogyult && !state.q;
-    countEl.textContent = shown + ' munka';
+    countEl.textContent = shown + (EN ? (shown === 1 ? ' image' : ' images') : ' munka');
 
     rows.forEach(function (row) {
       row.hidden = (' ' + row.getAttribute('data-for') + ' ').indexOf(' ' + state.kategoria + ' ') === -1;
@@ -81,7 +82,7 @@
       var small = chip.querySelector('small');
       if (!small) { small = document.createElement('small'); chip.appendChild(small); }
       small.textContent = n;
-      if (toggle) chip.title = active ? 'Kattints újra az összes kép mutatásához' : '';
+      if (toggle) chip.title = active ? (EN ? 'Click again to show all images' : 'Kattints újra az összes kép mutatásához') : '';
     });
 
     if (push && window.history && history.replaceState) {

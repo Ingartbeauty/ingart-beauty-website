@@ -1,0 +1,184 @@
+---
+pagination:
+  data: en.team
+  size: 1
+  alias: member
+  addAllPagesToCollections: true
+permalink: "/en/portfolio/{{ member.slug }}/"
+layout: base.njk
+ogType: profile
+scripts:
+  - /js/lightbox.js
+---
+    {#- ===== English team member page (mirror of ../team.njk). Text: src/_data/en/team.js ===== -#}
+    {%- if not member.introFirst %}
+    <section class="page-hero page-hero--plain page-hero--compact surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/portfolio/">Portfolio</a><span aria-hidden="true">/</span><span>{{ member.fullName }}</span>
+          </nav>
+          <img class="member-avatar" src="{{ member.photo }}" alt="{{ member.photoAlt }}" width="96" height="96">
+          <p class="eyebrow">{{ member.tagline }}</p>
+          <h1>{{ member.fullName }} <em>– {{ member.role }}</em></h1>
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- set worksStrip %}
+    {#- ===== Images: the member's work in a swipeable strip. ===== -#}
+    {%- set mine = en.worksAll | where("artist", member.works) %}
+    <section class="section section--strip section--champagne" id="munkai">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">Portfolio{% if mine.length %} · {{ mine.length }} images{% endif %}</p>
+          <h2 class="h2">Work by <em>{{ member.name }}</em></h2>
+        </div>
+        {%- if mine.length %}
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+        {%- endif %}
+      </div>
+      {%- if mine.length %}
+      <div class="strip" data-strip tabindex="0" aria-label="Work by {{ member.name }} – images, swipe sideways">
+        {%- for w in mine %}
+        <figure class="work" data-title="{{ w.title }}" data-meta="{{ member.fullName }} · {% for c in w.cats %}{{ en.worksMeta.catLabels[c] }}{% if not loop.last %}, {% endif %}{% endfor %}">
+          <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ member.fullName }}, INGART Beauty Budapest" loading="lazy">
+          <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{% for c in w.cats %}{{ en.worksMeta.catLabels[c] }}{% if not loop.last %} · {% endif %}{% endfor %}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Swipe sideways for more images, or click an image to enlarge it.</span><a class="link-arrow" href="/en/portfolio/?szakember={{ member.works }}">All on one page</a></p>
+      {%- else %}
+      <div class="container"><div class="works-empty">
+        <h3>Work by {{ member.name }} coming soon</h3>
+        <p>The images are being uploaded. In the meantime, have a look at the rest of the salon's work.</p>
+        <a class="btn btn--outline" href="/en/portfolio/">View all work</a>
+      </div></div>
+      {%- endif %}
+    </section>
+    {%- endset %}
+    {%- if not member.introFirst %}{{ worksStrip | safe }}{% endif %}
+
+    <section class="page-hero surface-mocha member-intro" id="bemutatkozas">
+      <div class="container page-hero__grid">
+        <div>
+          {%- if member.introFirst %}
+          {#- Merged header: full name and subtitle here, no separate name band. -#}
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/en/">Home</a><span aria-hidden="true">/</span><a href="/en/portfolio/">Portfolio</a><span aria-hidden="true">/</span><span>{{ member.fullName }}</span>
+          </nav>
+          <p class="eyebrow">{{ member.tagline }}</p>
+          <h1 class="member-intro__title">{{ member.fullName }} <em>– {{ member.role }}</em></h1>
+          {%- else %}
+          <p class="eyebrow">About</p>
+          <h2 class="h2 member-intro__name">{{ member.name }}</h2>
+          {%- endif %}
+          <p class="page-hero__lead">{{ member.short }}</p>
+          <ul class="member-hero__badges">
+            {%- for b in member.badges %}<li>{{ b }}</li>{% endfor %}
+          </ul>
+          <div class="page-hero__actions">
+            {%- if member.bookingDirect %}
+            <a class="btn btn--solid" href="tel:{{ site.phone }}">Book by phone: {{ site.phoneDisplay }}</a>
+            <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Message on Instagram</a>
+            {%- else %}
+            <a class="btn btn--solid" href="{{ en.site.booking }}" target="_blank" rel="noopener">Book with {{ member.name }}</a>
+            {%- endif %}
+            <a class="btn btn--outline" href="/en/portfolio/?szakember={{ member.works }}">All work by {{ member.name }}</a>
+          </div>
+        </div>
+        <div class="page-hero__media">
+          <div class="frame frame--arch"><img src="{{ member.introPhoto or member.photo }}" alt="{{ member.introPhotoAlt or member.photoAlt }}" width="600" height="800" {% if not member.introFirst %}loading="lazy"{% else %}fetchpriority="high"{% endif %}></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container content-grid">
+        <div class="prose reveal">
+{{ member.bio | safe }}
+          {%- if member.quote %}
+          <blockquote><p>“{{ member.quote.text }}”</p></blockquote>
+          <p><small>{{ member.quote.by }}</small></p>
+          {%- endif %}
+          {%- if member.awards and not member.awardGroups %}
+          <h2>{{ member.awardsTitle }}</h2>
+          <ul>
+            {%- for a in member.awards %}<li>{{ a }}</li>{% endfor %}
+          </ul>
+          {%- endif %}
+        </div>
+        <aside class="aside-card reveal">
+          <h2>Treatments by {{ member.name }}</h2>
+          <dl>
+            {%- for s in en.services | bySlugs(member.services) %}
+            <div><dt><a href="/en/{{ s.slug }}/">{{ s.navLabel }}</a></dt><dd>→</dd></div>
+            {%- endfor %}
+          </dl>
+          {%- if member.bookingDirect %}
+          <a class="btn btn--solid" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          <p class="aside-card__note"><strong>Please note:</strong> appointments with {{ member.name }} cannot be booked on Fresha. You can only request one by phone or message.</p>
+          {%- else %}
+          <a class="btn btn--solid" href="{{ en.site.booking }}" target="_blank" rel="noopener">Book an appointment</a>
+          <p class="aside-card__note">On the booking page you can choose {{ member.name }} at the “Professional” step.</p>
+          {%- endif %}
+        </aside>
+      </div>
+    </section>
+
+    {%- if member.awardGroups %}
+    <section class="section surface-dark" id="eredmenyek">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Achievements</p>
+          <h2 class="h2">{{ member.awardsTitle }}</h2>
+        </div>
+        {%- if member.gallery %}
+        <div class="strip strip--inset award-strip" data-strip tabindex="0" aria-label="Photos, swipe sideways">
+          {%- for g in member.gallery %}
+          <figure class="work" data-title="{{ g.alt }}" data-meta="{{ member.fullName }}"><img src="{{ g.img }}"{% if g.full %} data-full="{{ g.full }}"{% endif %} alt="{{ g.alt }}" loading="lazy"></figure>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        <div class="award-groups">
+          {%- for g in member.awardGroups %}
+          <div class="award-group reveal">
+            <h3>{{ g.title }}</h3>
+            <ul class="awards" style="grid-template-columns:1fr">
+              {%- for a in g.items %}<li>{{ a }}</li>{% endfor %}
+            </ul>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if member.introFirst %}{{ worksStrip | safe }}{% endif %}
+
+    {% include "en/lightbox.njk" %}
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Booking</p>
+        {%- if member.bookingDirect %}
+        <h2 class="h2">Book with {{ member.name }} <em>by phone or message</em></h2>
+        <p>Appointments with {{ member.name }} cannot be booked on Fresha. Call or send a message and we will find a time together.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Message on Instagram</a>
+        </div>
+        {%- else %}
+        <h2 class="h2">Book an appointment <em>with {{ member.name }}</em></h2>
+        <p>When booking online you can choose the treatment and the professional, and the confirmation arrives straight away.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="{{ en.site.booking }}" target="_blank" rel="noopener">Book on Fresha</a>
+          <a class="btn btn--outline" href="/en/portfolio/">Back to the portfolio</a>
+        </div>
+        {%- endif %}
+      </div>
+    </section>

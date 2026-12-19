@@ -1,0 +1,76 @@
+---
+layout: base.njk
+permalink: "/en/prices/"
+metaTitle: "Permanent makeup prices in Budapest – price list | INGART"
+metaDesc: "Permanent makeup prices in Budapest: powder brows, lip blush, permanent eyeliner, lash line enhancement, touch-up, colour refresh and PMU removal in HUF."
+crumbs:
+  - { label: "Prices", url: "/en/prices/" }
+---
+    {#- ===== English price list (mirror of ../arlista.njk). When a price changes, change it in BOTH files and in the services data. ===== -#}
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span>Prices</span></nav>
+          <p class="eyebrow">Price list</p>
+          <h1>Permanent makeup prices <em>in Budapest</em></h1>
+          <p class="page-hero__lead">The price depends on which of our artists you choose. The touch-up, the colour refresh and the consultation cost the same with everyone. All prices are in Hungarian forints (HUF).</p>
+          <p class="quiz-link"><a class="link-arrow" href="/en/#melyik-kezeles">Not sure which treatment you need? Two questions and we will show you</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="price-grid">
+          <article class="price-card reveal">
+            <p class="tile__label">Founder, master PMU artist</p>
+            <h2>Inga Szologhjan</h2>
+            <dl class="price-list">
+              <div><dt><a href="/en/powder-brows-budapest/">Powder brows</a></dt><dd>155,000 HUF</dd></div>
+              <div><dt><a href="/en/lip-blush-budapest/">Lip blush</a></dt><dd>165,000 HUF</dd></div>
+              <div><dt><a href="/en/permanent-eyeliner-budapest/">Permanent eyeliner</a></dt><dd>145,000 HUF</dd></div>
+              <div><dt><a href="/en/lash-line-enhancement-budapest/">Lash line enhancement</a></dt><dd>95,000 HUF</dd></div>
+            </dl>
+            <p class="price-card__note">The treatment usually takes about 1.5 hours. <strong>Appointments can only be requested by phone or message</strong>, not on Fresha.</p>
+            <a class="btn btn--solid" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          </article>
+
+          <article class="price-card reveal">
+            <p class="tile__label">Beautician, PMU artist</p>
+            <h2>Niki and Noémi</h2>
+            <dl class="price-list">
+              <div><dt><a href="/en/powder-brows-budapest/">Powder brows</a></dt><dd>115,000 HUF</dd></div>
+              <div><dt><a href="/en/lip-blush-budapest/">Lip blush</a></dt><dd>120,000 HUF</dd></div>
+              <div><dt><a href="/en/lash-line-enhancement-budapest/">Lash line enhancement</a></dt><dd>65,000 HUF</dd></div>
+            </dl>
+            <p class="price-card__note">The treatment usually takes about 2–2.5 hours. Appointments can be booked online, with instant confirmation.</p>
+            <a class="btn btn--solid" href="{{ en.site.booking }}" target="_blank" rel="noopener">Book on Fresha</a>
+          </article>
+        </div>
+
+        <div class="price-card price-card--wide reveal">
+          <h2>Touch-up, colour refresh, consultation</h2>
+          <dl class="price-list">
+            <div><dt>Touch-up – within 2 months</dt><dd>10,000 HUF</dd></div>
+            <div><dt>Touch-up – after 2 months</dt><dd>25,000 HUF</dd></div>
+            <div><dt>Colour refresh – within 2 years</dt><dd>−25%</dd></div>
+            <div><dt>Consultation</dt><dd>10,000 HUF</dd></div>
+            <div><dt><a href="/en/permanent-makeup-removal-budapest/">PMU removal</a> – laser, enzyme, carbon</dt><dd>25,000 HUF</dd></div>
+          </dl>
+          <p class="price-card__note">For current prices of facial treatments, Green Peel and lash lifts, see our <a href="{{ en.site.booking }}" target="_blank" rel="noopener">Fresha booking page</a>.</p>
+          <p class="price-card__note">Prices are for information only and are subject to change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Booking</p>
+        <h2 class="h2">Who would you like <em>to book with?</em></h2>
+        <p>Request an appointment with Inga by phone or message, and book Niki and Noémi online.</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="/en/contact/#foglalas">Book an appointment</a>
+          <a class="btn btn--outline" href="/en/portfolio/">Portfolio</a>
+        </div>
+      </div>
+    </section>

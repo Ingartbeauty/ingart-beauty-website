@@ -1,0 +1,29 @@
+[
+  { "label": "Permanent makeup", "url": "/en/permanent-makeup-budapest/", "children": [
+    { "label": "Powder brows", "url": "/en/powder-brows-budapest/" },
+    { "label": "Lip blush", "url": "/en/lip-blush-budapest/" },
+    { "label": "Permanent eyeliner", "url": "/en/permanent-eyeliner-budapest/" },
+    { "label": "Lash line enhancement", "url": "/en/lash-line-enhancement-budapest/" }
+  ] },
+  { "label": "Aesthetic treatments", "url": "/en/facial-treatments-budapest/", "children": [
+    { "label": "Korean microneedling facials", "url": "/en/korean-microneedling-facial-budapest/" },
+    { "label": "Green Peel", "url": "/en/green-peel-budapest/" },
+    { "label": "Lash lift", "url": "/en/lash-lift-budapest/" },
+    { "label": "Brow lamination", "url": "/en/brow-lamination-budapest/" }
+  ] },
+  { "label": "PMU removal", "url": "/en/permanent-makeup-removal-budapest/" },
+  { "label": "Prices", "url": "/en/prices/" },
+  { "label": "About", "url": "/en/about/", "children": [
+    { "label": "About the founder", "url": "/en/portfolio/inga-szologhjan/" },
+    { "label": "The salon and the team", "url": "/en/about/" },
+    { "label": "FAQ", "url": "/en/faq/" }
+  ] },
+  { "label": "Training", "url": "/en/pmu-training-budapest/" },
+  { "label": "Portfolio", "url": "/en/portfolio/", "children": [
+    { "label": "Inga Szologhjan", "url": "/en/portfolio/inga-szologhjan/" },
+    { "label": "Niki", "url": "/en/portfolio/niki/" },
+    { "label": "Noémi", "url": "/en/portfolio/noemi/" },
+    { "label": "All work", "url": "/en/portfolio/" }
+  ] },
+  { "label": "Contact", "url": "/en/contact/" }
+]

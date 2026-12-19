@@ -1,17 +1,27 @@
 <!DOCTYPE html>
-<html lang="hu">
+{%- set isEn = lang == "en" %}
+{%- set T = ui.en if isEn else ui.hu %}
+{%- set pair = alt[page.url] %}
+<html lang="{{ T.lang }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {%- set pageTitle = (service.metaTitle if service) or (member.metaTitle if member) or metaTitle or title or site.name %}
-  {%- set pageDesc = (service.metaDesc if service) or (member.metaDesc if member) or metaDesc or description or site.description %}
+  {%- set pageDesc = (service.metaDesc if service) or (member.metaDesc if member) or metaDesc or description or (en.site.description if isEn else site.description) %}
   {%- set canonical = site.url + page.url %}
   {%- set shareImage = site.url + ((service.heroImage if service) or (member.photo if member) or image or site.ogImage) %}
   <title>{{ pageTitle }}</title>
   <meta name="description" content="{{ pageDesc }}">
   <link rel="canonical" href="{{ canonical }}">
+  {#- Nyelvi párok (src/_data/alt.js): a keresők ebből tudják, melyik oldal melyik nyelvű változata. -#}
+  {%- if pair and not noindex %}
+  <link rel="alternate" hreflang="hu" href="{{ site.url }}{{ pair.hu }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ pair.en }}">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ pair.hu }}">
+  {%- endif %}
   {% if noindex %}<meta name="robots" content="noindex, follow">{% else %}<meta name="robots" content="index, follow, max-image-preview:large">{% endif %}
-  <meta property="og:locale" content="hu_HU">
+  <meta property="og:locale" content="{{ T.locale }}">
+  {% if pair %}<meta property="og:locale:alternate" content="{{ ui.hu.locale if isEn else ui.en.locale }}">{% endif %}
   <meta property="og:type" content="{{ ogType or 'website' }}">
   <meta property="og:site_name" content="{{ site.shortName }}">
   <meta property="og:title" content="{{ pageTitle }}">
@@ -33,9 +43,14 @@
 
   <div class="topbar">
     <div class="container topbar__inner">
-      <span>{{ site.hours.text }}</span>
+      <span>{{ en.site.hoursText if isEn else site.hours.text }}</span>
       <span class="topbar__sep">|</span>
       <span>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}</span>
+      {#- Nyelvváltó: az oldal másik nyelvű párjára visz; ha nincs párja, a másik nyelv főoldalára. -#}
+      <span class="lang" role="group" aria-label="{{ T.switchLabel }}">
+        <a href="{{ pair.hu if pair else '/' }}" hreflang="hu" lang="hu"{% if not isEn %} aria-current="true"{% endif %} title="Magyar">HU</a>
+        <a href="{{ pair.en if pair else '/en/' }}" hreflang="en" lang="en"{% if isEn %} aria-current="true"{% endif %} title="English">EN</a>
+      </span>
     </div>
   </div>
 
@@ -44,22 +59,22 @@
       <div class="header__row">
         <div class="header__left"><a class="header__phone" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a></div>
 
-        <a href="/" class="logo" aria-label="INGART – főoldal">
+        <a href="{{ T.home }}" class="logo" aria-label="{{ T.homeAria }}">
           <img class="logo__mark" src="/images/logo-ingart-mark.png" alt="INGART by Inga Szologhjan" width="584" height="500">
           <span class="logo__sub">PMU &amp; Aesthetics</span>
         </a>
 
         <div class="header__right">
-          <a class="btn btn--outline header__works" href="/munkaink/"{% if page.url.startsWith("/munkaink/") and page.url != "/munkaink/szologhjan-inga/" %} aria-current="page"{% endif %}>Munkáink</a>
-          <a class="btn btn--solid header__cta" href="/kapcsolat/#foglalas">Időpontfoglalás</a>
-          <button class="burger" id="burger" aria-label="Menü" aria-expanded="false" aria-controls="nav">
+          <a class="btn btn--outline header__works" href="{{ T.works.url }}"{% if page.url.startsWith(T.works.url) and page.url != T.founderUrl %} aria-current="page"{% endif %}>{{ T.works.label }}</a>
+          <a class="btn btn--solid header__cta" href="{{ T.book.url }}">{{ T.book.label }}</a>
+          <button class="burger" id="burger" aria-label="{{ T.menu }}" aria-expanded="false" aria-controls="nav">
             <span></span><span></span><span></span>
           </button>
         </div>
       </div>
 
-      <nav class="nav" id="nav" aria-label="Főmenü">
-        {%- for item in nav %}
+      <nav class="nav" id="nav" aria-label="{{ T.mainNav }}">
+        {%- for item in (en.nav if isEn else nav) %}
         <div class="nav__item{% if item.children %} has-sub{% endif %}">
           <a class="nav__link" href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
           {%- if item.children %}
@@ -71,7 +86,8 @@
           {%- endif %}
         </div>
         {%- endfor %}
-        <a class="btn btn--solid nav__cta" href="/kapcsolat/#foglalas">Időpontfoglalás</a>
+        <a class="nav__lang" href="{{ (pair.hu if pair else '/') if isEn else (pair.en if pair else '/en/') }}" hreflang="{{ 'hu' if isEn else 'en' }}" lang="{{ 'hu' if isEn else 'en' }}">{{ 'Magyar' if isEn else 'English' }}</a>
+        <a class="btn btn--solid nav__cta" href="{{ T.book.url }}">{{ T.book.label }}</a>
       </nav>
     </div>
   </header>
@@ -89,69 +105,51 @@
         <p class="footer__addr">{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}<br>
           <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a> · <a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
       </div>
-      <nav class="footer__col" aria-label="Sminktetoválás">
-        <h2>Sminktetoválás</h2>
-        <a href="/sminktetovalas-budapest/">Sminktetoválás Budapest</a>
-        <a href="/szemoldoktetovalas-budapest/">Szemöldöktetoválás</a>
-        <a href="/ajaktetovalas-budapest/">Ajaktetoválás</a>
-        <a href="/szemhejtetovalas-budapest/">Szemhéjtetoválás</a>
-        <a href="/szempillasurites-budapest/">Szempillasűrítés</a>
-      </nav>
-      <nav class="footer__col" aria-label="Kezelések">
-        <h2>Kezelések</h2>
-        <a href="/koreai-mikrotus-arckezeles-budapest/">Koreai mikrotűs arckezelés</a>
-        <a href="/green-peel-budapest/">Green Peel</a>
-        <a href="/szempilla-lifting-budapest/">Szempilla lifting</a>
-        <a href="/szemoldoklaminalas-budapest/">Szemöldöklaminálás</a>
-        <a href="/sminktetovalas-eltavolitas-budapest/">Tetováláseltávolítás</a>
-        <a href="/arlista/">Árlista</a>
-      </nav>
-      <nav class="footer__col" aria-label="INGART">
-        <h2>INGART</h2>
-        <a href="/munkaink/">Munkáink</a>
-        <a href="/munkaink/szologhjan-inga/">Az alapítóról</a>
-        <a href="/csapat/">Rólunk</a>
-        <a href="/ingart-academy/">Oktatás – INGART Academy</a>
-        <a href="/blog/">Blog</a>
-        <a href="/gyik/">Gyakori kérdések</a>
-        <a href="/kapcsolat/">Kapcsolat</a>
+      {%- for col in T.footer %}
+      <nav class="footer__col" aria-label="{{ col.title }}">
+        <h2>{{ col.title }}</h2>
+        {%- for l in col.links %}
+        <a href="{{ l[1] }}">{{ l[0] }}</a>
+        {%- endfor %}
+        {%- if loop.last %}
         <a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
         {%- if site.facebook %}
         <a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a>
         {%- endif %}
+        {%- endif %}
       </nav>
+      {%- endfor %}
     </div>
     <div class="container footer__legal">
-      <p>© {{ site.year }} {{ site.legalName }} · Minden jog fenntartva.</p>
-      <p><a href="/adatkezeles/">Adatkezelési tájékoztató</a> · <a href="/sutik/">Sütik</a> · <a href="/sutik/" data-cookie-open>Sütibeállítások</a> · <a href="/impresszum/">Impresszum</a> · <a href="/admin/" rel="nofollow">Belépés</a></p>
+      <p>© {{ site.year }} {{ site.legalName }} · {{ T.rights }}</p>
+      <p><a href="/adatkezeles/">{{ T.legal.privacy }}</a> · <a href="/sutik/">{{ T.legal.cookies }}</a> · <a href="/sutik/" data-cookie-open>{{ T.legal.cookieSettings }}</a> · <a href="/impresszum/">{{ T.legal.imprint }}</a> · <a href="/admin/" rel="nofollow">{{ T.legal.login }}</a></p>
     </div>
   </footer>
   {#- Fekete sáv a képernyő alján: ide kerül a Netlify jelvénye, hogy ne takarja az időpontfoglaló gombot. -#}
   <div class="bottom-bar" aria-hidden="true"></div>
 
-  <a class="float-cta" id="float-cta" href="/kapcsolat/#foglalas" aria-label="Időpontfoglalás">
+  <a class="float-cta" id="float-cta" href="{{ T.book.url }}" aria-label="{{ T.book.label }}">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M4 6.5h16v13H4zM4 10.5h16M8.5 4v4M15.5 4v4"/></svg>
-    <span>Időpontfoglalás</span>
+    <span>{{ T.book.label }}</span>
   </a>
 
   {#- Sütiablak. Szöveg itt, működés: src/js/consent.js. -#}
   <div class="cookie" id="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" hidden>
     <div class="cookie__inner">
       <div class="cookie__text">
-        <h2 id="cookie-title">Sütik és adatvédelem</h2>
-        <p>A működéshez szükséges beállításokon túl csak a hozzájárulásoddal használunk statisztikai és marketing sütiket, illetve töltünk be külső tartalmat (például Google-térképet). A döntésedet bármikor módosíthatod a lábléc „Sütibeállítások” pontjában. <a href="/sutik/">Részletek</a></p>
+        <h2 id="cookie-title">{{ T.cookie.title }}</h2>
+        <p>{{ T.cookie.text }} <a href="/sutik/">{{ T.cookie.more }}</a></p>
         <div class="cookie__panel" hidden>
-          <label class="cookie__opt"><input type="checkbox" checked disabled><span><strong>Szükséges</strong> A választásod megjegyzése. Mindig aktív.</span></label>
-          <label class="cookie__opt"><input type="checkbox" name="stats"><span><strong>Statisztika</strong> Névtelen látogatottságmérés, hogy lássuk, mely oldalak hasznosak.</span></label>
-          <label class="cookie__opt"><input type="checkbox" name="marketing"><span><strong>Marketing</strong> Hirdetések mérése és személyre szabása (pl. Meta, Google).</span></label>
-          <label class="cookie__opt"><input type="checkbox" name="external"><span><strong>Külső tartalom</strong> Beágyazott Google-térkép a Kapcsolat oldalon.</span></label>
+          {%- for o in T.cookie.opts %}
+          <label class="cookie__opt"><input type="checkbox"{% if loop.first %} checked disabled{% else %} name="{{ ['', 'stats', 'marketing', 'external'][loop.index0] }}"{% endif %}><span><strong>{{ o[0] }}</strong> {{ o[1] }}</span></label>
+          {%- endfor %}
         </div>
       </div>
       <div class="cookie__actions">
-        <button class="btn btn--gold" type="button" data-cookie="accept">Mindet elfogadom</button>
-        <button class="btn btn--outline" type="button" data-cookie="reject">Csak a szükségesek</button>
-        <button class="cookie__link cookie__link--settings" type="button" data-cookie="settings">Beállítások</button>
-        <button class="cookie__link cookie__link--save" type="button" data-cookie="save">Kiválasztottak mentése</button>
+        <button class="btn btn--gold" type="button" data-cookie="accept">{{ T.cookie.accept }}</button>
+        <button class="btn btn--outline" type="button" data-cookie="reject">{{ T.cookie.reject }}</button>
+        <button class="cookie__link cookie__link--settings" type="button" data-cookie="settings">{{ T.cookie.settings }}</button>
+        <button class="cookie__link cookie__link--save" type="button" data-cookie="save">{{ T.cookie.save }}</button>
       </div>
     </div>
   </div>

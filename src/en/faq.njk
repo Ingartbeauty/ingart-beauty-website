@@ -1,0 +1,52 @@
+---
+layout: base.njk
+permalink: "/en/faq/"
+metaTitle: "FAQ – permanent makeup and facial treatments | INGART"
+metaDesc: "Common questions by treatment: powder brows, lip blush, permanent eyeliner, lash line enhancement, facials, lash lift and PMU removal in Budapest."
+crumbs:
+  - { label: "FAQ", url: "/en/faq/" }
+---
+    {#- ===== English FAQ page. The questions come from src/_data/en/services.js (each treatment's "faq" list). ===== -#}
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span>FAQ</span></nav>
+          <p class="eyebrow">FAQ</p>
+          <h1>Frequently asked <em>questions</em></h1>
+          <p class="page-hero__lead">The most common questions about permanent makeup and our treatments in Budapest, grouped by treatment. Under each group you will find the treatment's own page with details and prices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container gyik">
+        <nav class="gyik__jump reveal" aria-label="Jump to a treatment">
+          {%- for s in en.services %}{% if s.faq and s.faq.length %}
+          <a href="#{{ s.slug }}">{{ s.navLabel }}</a>
+          {%- endif %}{% endfor %}
+        </nav>
+
+        {%- for s in en.services %}{% if s.faq and s.faq.length %}
+        <section class="gyik__group faq faq--page" id="{{ s.slug }}">
+          <div class="gyik__head reveal">
+            <h2 class="h2"><a href="/en/{{ s.slug }}/">{{ s.navLabel }}</a></h2>
+            <a class="link-arrow" href="/en/{{ s.slug }}/">Treatment page</a>
+          </div>
+          <div class="faq__list">
+            {%- for f in s.faq %}
+            <details class="faq__item reveal">
+              <summary>{{ f.q }}</summary>
+              <div class="faq__answer"><p>{{ f.a | safe }}</p>
+                <p class="gyik__back"><a href="/en/{{ s.slug }}/">More: {{ s.navLabel }} →</a></p></div>
+            </details>
+            {%- endfor %}
+          </div>
+        </section>
+        {%- endif %}{% endfor %}
+
+        <div class="gyik__cta reveal">
+          <p>Did not find your answer? Write to us, we are happy to help.</p>
+          <a class="btn btn--solid" href="/en/contact/">Contact</a>
+        </div>
+      </div>
+    </section>

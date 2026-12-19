@@ -1,0 +1,247 @@
+---
+pagination:
+  data: en.services
+  size: 1
+  alias: service
+  addAllPagesToCollections: true
+permalink: "/en/{{ service.slug }}/"
+layout: base.njk
+scripts:
+  - /js/lightbox.js
+---
+    {%- set bookExt = service.group != "pmu" %}
+    {%- set bookUrl = en.site.booking if bookExt else "/en/contact/#foglalas" %}
+    {#- ===== English treatment page template (mirror of ../services.njk). Text: src/_data/en/services.js. ===== -#}
+    <section class="page-hero surface-mocha{% if service.worksCat or en.galleries[service.huSlug] %} page-hero--has-strip{% endif %}">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/en/">Home</a>
+            {%- for c in service.crumbs %}
+            <span aria-hidden="true">/</span>
+            {%- if loop.last %}<span>{{ c.label }}</span>{% else %}<a href="{{ c.url }}">{{ c.label }}</a>{% endif %}
+            {%- endfor %}
+          </nav>
+          <p class="eyebrow">{{ service.eyebrow }}</p>
+          <h1>{{ service.h1 | safe }}</h1>
+          <p class="page-hero__lead">{{ service.lead }}</p>
+          <div class="page-hero__actions">
+            {%- if service.cta.mailto %}
+            <a class="btn btn--solid" href="mailto:{{ site.email }}?subject=INGART%20Academy%20application">Apply by e-mail</a>
+            {%- else %}
+            <a class="btn btn--solid" href="{{ bookUrl }}"{% if bookExt %} target="_blank" rel="noopener"{% endif %}>Book an appointment</a>
+            {%- endif %}
+            <a class="btn btn--outline" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          </div>
+          {%- if service.children %}
+          <p class="quiz-link"><a class="link-arrow" href="/en/#melyik-kezeles">Not sure which treatment you need? Two questions and we will show you</a></p>
+          {%- endif %}
+          {%- if service.facts %}
+          <div class="page-hero__facts">
+            {%- for f in service.facts %}
+            <div><strong>{{ f.value }}</strong>{{ f.label }}</div>
+            {%- endfor %}
+          </div>
+          {%- endif %}
+        </div>
+        <div class="page-hero__media page-hero__media--zoom" data-gallery-open role="button" tabindex="0" aria-label="Open the images full size" data-title="{{ service.heroAlt }}">
+          <div class="frame frame--arch"><img src="{{ service.heroImage }}" alt="{{ service.heroAlt }}" width="600" height="800"></div>
+          <span class="page-hero__zoom" aria-hidden="true">{% if service.worksCat or en.galleries[service.huSlug] %}View images{% else %}Enlarge image{% endif %}</span>
+        </div>
+      </div>
+    </section>
+
+    {#- ===== Images first: swipeable strip, then the description. ===== -#}
+    {%- set ws = en.worksAll | where("cats", service.worksCat) if service.worksCat else [] %}
+    {%- if ws.length %}
+    <section class="section section--strip section--champagne" id="kepek">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">Our work · {{ ws.length }} images</p>
+          <h2 class="h2">{{ en.worksMeta.catTitles[service.worksCat] or en.worksMeta.catLabels[service.worksCat] }} <em>– real results</em></h2>
+        </div>
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+      </div>
+      <div class="strip" data-strip tabindex="0" aria-label="{{ en.worksMeta.catLabels[service.worksCat] }} – images, swipe sideways">
+        {%- for w in ws %}
+        <figure class="work" data-title="{{ w.title }}" data-meta="{{ en.worksMeta.artistLabels[w.artist] }}">
+          <img src="{{ w.img }}"{% if w.full %} data-full="{{ w.full }}"{% endif %} alt="{{ w.title }} – {{ en.worksMeta.artistLabels[w.artist] }}" loading="lazy">
+          <figcaption><span class="work__title">{{ w.title }}</span><span class="work__meta">{{ en.worksMeta.artistLabels[w.artist] }}</span></figcaption>
+        </figure>
+        {%- endfor %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Swipe sideways for more images, or click an image to enlarge it.</span><a class="link-arrow" href="/en/portfolio/?terulet={{ service.worksCat }}">All on one page</a></p>
+    </section>
+    {%- endif %}
+
+    {%- set gal = en.galleries[service.huSlug] %}
+    {%- if gal %}
+    <section class="section section--strip section--champagne" id="kepek">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">{{ gal.eyebrow }} · {{ gal.items.length }} images</p>
+          <h2 class="h2">{{ gal.title }} <em>{{ gal.em }}</em></h2>
+        </div>
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+      </div>
+      <div class="strip" data-strip tabindex="0" aria-label="{{ gal.title }} – images, swipe sideways">
+        {%- for g in gal.items %}
+        <figure class="work" data-title="{{ g.alt }}"><img src="{{ g.img }}" data-full="{{ g.full }}" alt="{{ g.alt }}" loading="lazy"></figure>
+        {%- endfor %}
+        {%- set ukat = {"sminktetovalas-eltavolitas-budapest": "eltavolitas", "szempilla-lifting-budapest": "lifting"}[service.huSlug] %}
+        {%- if ukat %}{% for u in feltoltott | where("kat", ukat) %}
+        <figure class="work" data-title="{{ u.title }}"><img src="{{ u.img }}" data-full="{{ u.full }}" alt="{{ u.title }} – INGART Budapest" loading="lazy"></figure>
+        {%- endfor %}{% endif %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Swipe sideways for more images, or click an image to enlarge it.</span></p>
+    </section>
+    {%- endif %}
+
+    {%- if service.children %}
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">{{ service.navLabel }}</p>
+          <h2 class="h2">{{ service.childrenTitle | safe }}</h2>
+        </div>
+        <div class="tiles{% if service.children.length == 3 %} tiles--3{% endif %}">
+          {%- for c in en.services | bySlugs(service.children) %}
+          <a class="tile reveal" href="/en/{{ c.slug }}/">
+            <div class="tile__img"><img src="{{ c.heroImage }}" alt="{{ c.heroAlt }}" loading="lazy"></div>
+            <div class="tile__body">
+              <span class="tile__label">{{ c.eyebrow }}</span>
+              <h3>{{ c.navLabel }}</h3>
+              <p>{{ c.lead | truncate(150) }}</p>
+              <span class="link-arrow">Details</span>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="section{% if service.children %} section--champagne{% endif %}">
+      <div class="container {% if service.aside %}content-grid{% endif %}">
+        <div class="prose reveal">
+{{ service.body | safe }}
+        </div>
+        {%- if service.aside %}
+        <aside class="aside-card reveal">
+          <h2>{{ service.aside.title }}</h2>
+          <dl>
+            {%- for r in service.aside.rows %}
+            <div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>
+            {%- endfor %}
+          </dl>
+          {%- if service.aside.mailto %}
+          <a class="btn btn--solid" href="mailto:{{ site.email }}?subject=INGART%20Academy%20application">Apply by e-mail</a>
+          {%- else %}
+          <a class="btn btn--solid" href="{{ bookUrl }}"{% if bookExt %} target="_blank" rel="noopener"{% endif %}>Book an appointment</a>
+          {%- endif %}
+          <p class="aside-card__note">{{ service.aside.note }}</p>
+        </aside>
+        {%- endif %}
+      </div>
+    </section>
+
+    {%- if service.menu %}
+    <section class="section surface-dark">
+      <div class="container">
+        <div class="section-head section-head--left reveal">
+          <p class="eyebrow">{{ service.navLabel }}</p>
+          <h2 class="h2">{{ service.menuTitle }}</h2>
+        </div>
+        <dl class="menu-list reveal">
+          {%- for m in service.menu %}
+          <div>
+            <dt>{{ m.name }}</dt>
+            <dd>{{ m.text }}<span class="menu-list__for">{{ m.for }}</span></dd>
+          </div>
+          {%- endfor %}
+        </dl>
+      </div>
+    </section>
+    {%- endif %}
+
+    {%- if service.steps %}
+    <section class="section surface-mocha">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">The process</p>
+          <h2 class="h2">{{ service.stepsTitle | safe }}</h2>
+        </div>
+        <div class="steps">
+          {%- for s in service.steps %}
+          <div class="step reveal"><h3>{{ s.t }}</h3><p>{{ s.p }}</p></div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="faq faq--page section" id="gyik">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="h2">Frequently asked <em>questions</em></h2>
+        </div>
+        <div class="faq__list">
+          {%- for f in service.faq %}
+          <details class="faq__item reveal">
+            <summary>{{ f.q }}</summary>
+            <div class="faq__answer"><p>{{ f.a | safe }}</p></div>
+          </details>
+          {%- endfor %}
+        </div>
+        <p class="faq__all reveal"><a class="link-arrow" href="/en/faq/#{{ service.slug }}">All frequently asked questions</a></p>
+      </div>
+    </section>
+
+    {%- set rel = en.services | bySlugs(service.related) %}
+    {%- if rel.length %}
+    <section class="section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Related treatments</p>
+          <h2 class="h2">You may also <em>like</em></h2>
+        </div>
+        <div class="tiles tiles--3">
+          {%- for c in rel %}
+          <a class="tile reveal" href="/en/{{ c.slug }}/">
+            <div class="tile__img"><img src="{{ c.heroImage }}" alt="{{ c.heroAlt }}" loading="lazy"></div>
+            <div class="tile__body">
+              <span class="tile__label">{{ c.eyebrow }}</span>
+              <h3>{{ c.navLabel }}</h3>
+              <p>{{ c.lead | truncate(130) }}</p>
+              <span class="link-arrow">Details</span>
+            </div>
+          </a>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
+    <section class="section surface-dark cta-band">
+      <div class="container reveal">
+        <p class="eyebrow">Booking</p>
+        <h2 class="h2">{{ service.cta.title | safe }}</h2>
+        <p>{{ service.cta.text }}</p>
+        <div class="cta-band__actions">
+          {%- if service.cta.mailto %}
+          <a class="btn btn--gold" href="mailto:{{ site.email }}?subject=INGART%20Academy%20application">Send an e-mail</a>
+          {%- else %}
+          <a class="btn btn--gold" href="{{ bookUrl }}"{% if bookExt %} target="_blank" rel="noopener"{% endif %}>{% if bookExt %}Book on Fresha{% else %}Book an appointment{% endif %}</a>
+          {%- endif %}
+          <a class="btn btn--outline" href="/en/contact/">Contact and map</a>
+        </div>
+      </div>
+    </section>
+    {% include "en/lightbox.njk" %}

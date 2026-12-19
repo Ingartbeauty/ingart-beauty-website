@@ -1,0 +1,294 @@
+---
+layout: base.njk
+permalink: "/en/"
+metaTitle: "Permanent Makeup & Facials in Budapest | INGART Beauty"
+metaDesc: "Premium permanent makeup, Korean microneedling facials, Green Peel and PMU removal in central Budapest. The salon of master PMU artist Inga Szologhjan."
+bodyClass: home
+scripts:
+  - /js/hero.js
+  - /js/quiz.js
+  - /js/lightbox.js
+---
+    {#- ===== English home page (mirror of ../index.njk). Treatment and team texts: src/_data/en/. ===== -#}
+    <!-- ===== 01 HERO ===== -->
+    <section class="hero">
+      <span class="watermark watermark--left" aria-hidden="true">HARMONY</span>
+      <span class="watermark watermark--right" aria-hidden="true">ELEGANCE</span>
+      <div class="container hero__grid">
+        <div class="hero__image reveal">
+          <a class="frame frame--arch hero__portrait" href="/en/portfolio/inga-szologhjan/" aria-label="About Inga Szologhjan">
+            <img src="/images/inga-hero.jpg" srcset="/images/inga-hero-720.jpg 720w, /images/inga-hero.jpg 1200w" sizes="(max-width: 700px) 100vw, 480px" alt="Inga Szologhjan, master permanent makeup artist – INGART Beauty, permanent makeup and facial treatments in Budapest" width="480" height="640" fetchpriority="high">
+          </a>
+          <div class="hero__badge">
+            <span class="hero__badge-num">5.0</span>
+            <span class="hero__badge-txt">★★★★★<br>from 380+ reviews</span>
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <h1 class="hero__title hero__title--simple hero__title--brand reveal">
+            <span class="eyebrow">Permanent makeup and aesthetics · Budapest</span>
+            <span class="hero__brand">INGART</span>
+            <span class="hero__slogan">Where Beauty Meets Art</span>
+          </h1>
+          <p class="hero__lead reveal">
+            Permanent makeup and aesthetic treatments in Budapest – with natural, harmonious, timeless results.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--solid" href="/en/contact/#foglalas">Book an appointment</a>
+            <a class="btn btn--outline" href="#melyik-kezeles">Which treatment is right for me?</a>
+            <a class="btn btn--outline hero__btn-works" href="/en/portfolio/">Portfolio</a>
+          </div>
+          <ul class="hero__facts reveal">
+            <li class="hero__fact-rating"><strong>{{ en.site.ratingValue }} ★</strong> from {{ site.rating.count }} reviews</li>
+            <li><strong>Hungarian champion</strong> EtalonMix 2024, 2025</li>
+            <li><strong>Multiple award winner</strong> internationally</li>
+            <li><strong>EtalonMix</strong> ambassador</li>
+            <li><strong>International</strong> educator and speaker</li>
+            <li><strong>100+</strong> students</li>
+          </ul>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down"><span>Scroll</span></a>
+    </section>
+
+    <!-- ===== 02 ABOUT ===== -->
+    <section class="about section" id="about">
+      <div class="container about__grid">
+        <div class="about__text reveal">
+          <p class="eyebrow">About us</p>
+          <h2 class="h2">More than a <em>beauty studio.</em></h2>
+          <p>
+            Step into the exclusive world of INGART Beauty, where luxury, harmony and natural beauty meet.
+            Our salon in the heart of Budapest, in District VI, is here to bring out your individual features and make your look radiant.
+          </p>
+          <p>
+            Our philosophy is simple: beauty is not transformation, but bringing out natural harmony.
+            Every treatment is personalised and created with artistic precision – in a premium setting, with a premium guest experience. We welcome English-speaking guests.
+          </p>
+          <p><a class="link-arrow" href="/en/about/">About the salon and the team</a></p>
+          <div class="about__values">
+            <div><span class="about__value-num">01</span><h3>Harmony</h3><p>Design matched to the proportions and character of your face.</p></div>
+            <div><span class="about__value-num">02</span><h3>Elegance</h3><p>Clean techniques, a subtle and refined result.</p></div>
+            <div><span class="about__value-num">03</span><h3>Naturalness</h3><p>As if it had always been yours – with a timeless effect.</p></div>
+          </div>
+        </div>
+        <div class="about__media reveal">
+          <div class="frame frame--tall">
+            <img src="/images/salon-1.jpg" alt="INGART Beauty salon in Budapest, reception area" loading="lazy">
+          </div>
+          <div class="about__quote">
+            <p>“Beauty is not transformation, but bringing out natural harmony.”</p>
+            <span>— The INGART philosophy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TREATMENT FINDER ===== -->
+    <section class="section guide" id="melyik-kezeles">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">First time with us?</p>
+          <h2 class="h2">Which treatment <em>is right for you?</em></h2>
+          <p class="section-head__lead">Two questions, and we will show you the treatment that suits you.</p>
+        </div>
+        {#- Interactive quiz. Questions: src/_data/en/quiz.js (structure from quiz.json), logic: src/js/quiz.js. -#}
+        <div class="quiz reveal" id="quiz" data-quiz='{{ en.quiz | dump | replace("'", "&#39;") | safe }}'>
+          <div class="quiz__stage" hidden>
+            <div class="quiz__top">
+              <span class="quiz__step" aria-live="polite"></span>
+              <button class="quiz__back" type="button" hidden>← Back</button>
+            </div>
+            <h3 class="quiz__q" tabindex="-1"></h3>
+            <div class="quiz__opts"></div>
+          </div>
+          {%- for r in en.services %}
+          {%- if r.huSlug != "ingart-academy" and r.huSlug != "sminktetovalas-budapest" and r.huSlug != "arckezelesek-budapest" %}
+          <article class="quiz__result" data-result="{{ r.huSlug }}" hidden>
+            <p class="eyebrow">We recommend</p>
+            <h3 class="quiz__title" tabindex="-1">{{ r.navLabel }}</h3>
+            {%- for m in r.menu %}
+            <p class="quiz__pick" data-menu="{{ loop.index0 }}" data-name="{{ m.name }}" data-text="{{ m.text }}" hidden><strong>{{ m.name }}</strong> {{ m.for }}</p>
+            {%- endfor %}
+            <p class="quiz__lead">{{ r.lead }}</p>
+            <p class="quiz__also" hidden></p>
+            <ul class="quiz__facts">
+              {%- for f in r.facts %}<li><strong>{{ f.value }}</strong> {{ f.label }}</li>{% endfor %}
+            </ul>
+            {%- set who = [] %}
+            {%- for m in en.team %}{% if r.slug in m.services %}{% set who = (who.push(m), who) %}{% endif %}{% endfor %}
+            {%- if who.length %}
+            <p class="quiz__who">Performed by: {% for m in who %}<a href="{{ m.url }}">{{ m.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+            {%- endif %}
+            <div class="quiz__actions">
+              <a class="btn btn--solid" href="/en/{{ r.slug }}/">Details and images</a>
+              <a class="btn btn--outline" href="/en/contact/#foglalas">Book an appointment</a>
+              <button class="quiz__again" type="button">Start again</button>
+            </div>
+            <p class="quiz__note">This suggestion is for guidance only. The final treatment is chosen at the personal consultation, based on your skin and features.</p>
+          </article>
+          {%- endif %}
+          {%- endfor %}
+          {#- Plain links shown when JavaScript is not available. -#}
+          <div class="quiz__fallback">
+          <div class="guide__grid">
+          <a class="guide__item reveal" href="/en/powder-brows-budapest/"><span class="guide__want">I would like neat, well-shaped brows even without makeup</span><span class="guide__to">Powder brows</span></a>
+          <a class="guide__item reveal" href="/en/lip-blush-budapest/"><span class="guide__want">I would like a brighter lip colour and a nicer contour</span><span class="guide__to">Lip blush</span></a>
+          <a class="guide__item reveal" href="/en/permanent-eyeliner-budapest/"><span class="guide__want">I would like more defined eyes without daily makeup</span><span class="guide__to">Permanent eyeliner</span></a>
+          <a class="guide__item reveal" href="/en/lash-lift-budapest/"><span class="guide__want">I would like curled, fuller-looking lashes without extensions</span><span class="guide__to">Lash lift</span></a>
+          <a class="guide__item reveal" href="/en/facial-treatments-budapest/"><span class="guide__want">I would like fresher, more even skin</span><span class="guide__to">Aesthetic treatments</span></a>
+          <a class="guide__item reveal" href="/en/permanent-makeup-removal-budapest/"><span class="guide__want">I would like to get rid of an old permanent makeup</span><span class="guide__to">PMU removal</span></a>
+        </div>
+          </div>
+        </div>
+        <div class="guide__steps reveal">
+          <div><span class="about__value-num">01</span><h3>Choose a treatment</h3><p>Look at the treatment's page and <a href="/en/portfolio/">our portfolio</a>.</p></div>
+          <div><span class="about__value-num">02</span><h3>Choose your artist</h3><p>The <a href="/en/prices/">price list</a> shows what each of us charges.</p></div>
+          <div><span class="about__value-num">03</span><h3>Book an appointment</h3><p>Online, by phone or by message – <a href="/en/contact/#foglalas">see the options here</a>.</p></div>
+        </div>
+        <p class="section-foot reveal">Cannot decide? <a class="link-arrow" href="/en/contact/">Write to us and we will help you choose</a></p>
+      </div>
+    </section>
+
+    <!-- ===== 03 SERVICES ===== -->
+    <section class="pillars pillars--compact section section--champagne" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <h2 class="h2">Our services</h2>
+        </div>
+        <div class="pillars__grid">
+          <a href="/en/permanent-makeup-budapest/" class="pillar reveal">
+            <div class="pillar__img"><img src="/images/szolg-sminktetovalas.jpg" alt="Golden Eyeshadow permanent eyeliner – INGART permanent makeup Budapest" loading="lazy"></div>
+            <span class="pillar__num">01</span>
+            <h3>Permanent makeup</h3>
+            <p>The art of natural beauty. Fluffy Brows, Shik Lips, Golden Eyeshadow, Baby Liner.</p>
+            <span class="link-arrow">Details</span>
+          </a>
+          <a href="/en/facial-treatments-budapest/" class="pillar reveal">
+            <div class="pillar__img"><img src="/images/szolg-esztetikai.jpg" alt="Korean microneedling facial at the INGART Beauty salon in Budapest" loading="lazy"></div>
+            <span class="pillar__num">02</span>
+            <h3>Aesthetic treatments</h3>
+            <p>High-tech skincare: Korean microneedling facials, Green Peel, lash lift.</p>
+            <span class="link-arrow">Details</span>
+          </a>
+          <a href="/en/permanent-makeup-removal-budapest/" class="pillar reveal">
+            <div class="pillar__img"><img src="/images/szolg-eltavolitas.jpg" alt="Laser permanent makeup removal – before and after" loading="lazy"></div>
+            <span class="pillar__num">03</span>
+            <h3>PMU removal</h3>
+            <p>Without the pigments of the past. Laser, enzyme and carbon removal.</p>
+            <span class="link-arrow">Details</span>
+          </a>
+          <a href="/en/pmu-training-budapest/" class="pillar reveal">
+            <div class="pillar__img"><img src="/images/szolg-oktatas.jpg" alt="INGART Academy masterclass – live demonstration with students" loading="lazy"></div>
+            <span class="pillar__num">04</span>
+            <h3>Training</h3>
+            <p>INGART Academy: masterclasses for practising PMU artists.</p>
+            <span class="link-arrow">Details</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PORTFOLIO – the three artists ===== -->
+    <section class="section" id="munkaink">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Portfolio</p>
+          <h2 class="h2">Our artists <em>and their work</em></h2>
+          <p class="section-head__lead">See the work of Inga, Niki and Noémi separately, or choose a category on the Portfolio page.</p>
+        </div>
+        <div class="people people--works people--thumbs">
+          {%- for m in en.team %}
+          <article class="person reveal">
+            <a class="person__photo frame frame--arch-sm" href="{{ m.url }}"><img src="{{ m.photo }}" alt="{{ m.photoAlt }}" loading="lazy"></a>
+            <h3 class="person__name"><a href="{{ m.url }}">{{ m.fullName }}</a></h3>
+            <p class="person__role">{{ m.role }}</p>
+            <p>{{ m.short }}</p>
+            <div class="person__actions"><a class="btn btn--solid" href="{{ m.url }}">Work by {{ m.name }}</a></div>
+          </article>
+          {%- endfor %}
+        </div>
+        <div class="kat-list reveal">
+          <p class="eyebrow">Our work by category</p>
+          <ul>
+            {%- for k in en.worksMeta.kats %}
+            <li><a href="/en/portfolio/{% if not loop.first %}?kategoria={{ k.key }}{% endif %}"><strong>{{ k.label }}</strong><span>{{ k.text }}</span></a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {% include "en/salon-strip.njk" %}
+
+    <!-- ===== TESTIMONIALS ===== -->
+    <section class="testimonials section section--champagne">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">What our guests say</p>
+          <h2 class="h2">5.0 <em>★★★★★</em></h2>
+          <p class="section-head__lead">Based on 380+ reviews on Facebook and Fresha. Reviews translated from Hungarian.</p>
+        </div>
+        <div class="cards-3">
+          <blockquote class="testimonial reveal">
+            <p>“I was in the best possible hands, the result speaks for itself and everything was perfect. The girls work very precisely – quality work and a lovely setting.”</p>
+            <footer>Eszter V. · Powder brows</footer>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <p>“Niki is an incredibly kind girl, and the treatment went by in a great atmosphere. She answered my questions professionally and explained everything. I am very satisfied.”</p>
+            <footer>Henriett P. · Enzyme PMU removal</footer>
+          </blockquote>
+          <blockquote class="testimonial reveal">
+            <p>“Very kind, very talented, and the salon is beautiful and clean.”</p>
+            <footer>Noémi P. · Laser PMU removal</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ (first questions of the permanent makeup page; edit in src/_data/en/services.js) ===== -->
+    {%- set homeFaq = (en.services | bySlugs(["permanent-makeup-budapest"]))[0].faq | limit(4) %}
+    <section class="faq faq--page section" id="gyik">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="h2">Frequently asked <em>questions</em></h2>
+        </div>
+        <div class="faq__list">
+          {%- for f in homeFaq %}
+          <details class="faq__item reveal">
+            <summary>{{ f.q }}</summary>
+            <div class="faq__answer"><p>{{ f.a | safe }}</p></div>
+          </details>
+          {%- endfor %}
+        </div>
+        <p class="faq__all reveal"><a class="link-arrow" href="/en/faq/">All frequently asked questions</a></p>
+      </div>
+    </section>
+
+    <!-- ===== FOLLOW US ===== -->
+    <section class="section follow section--champagne">
+      <div class="container reveal">
+        <p class="eyebrow">Follow us</p>
+        <h2 class="h2">Our latest work <em>on social media</em></h2>
+        <div class="follow__links">
+          {% include "social.njk" %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOOKING / CONTACT ===== -->
+    <section class="section surface-dark cta-band" id="contact">
+      <div class="container reveal">
+        <p class="eyebrow">Contact &amp; booking</p>
+        <h2 class="h2">Book an appointment <em>and take some time for yourself</em></h2>
+        <p>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }} · <a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a><br>{{ en.site.hoursText }}</p>
+        <div class="cta-band__actions">
+          <a class="btn btn--gold" href="/en/contact/#foglalas">Book an appointment</a>
+          <a class="btn btn--outline" href="/en/contact/">Contact and map</a>
+        </div>
+      </div>
+    </section>
+
+    {% include "en/lightbox.njk" %}

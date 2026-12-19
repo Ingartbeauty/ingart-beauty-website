@@ -1,0 +1,19 @@
+    {#- English salon strip. Image texts: src/_data/en/salon.js. -#}
+    <section class="section section--strip salon-strip" aria-label="INGART Beauty salon">
+      <div class="container strip-head">
+        <div>
+          <p class="eyebrow">The salon</p>
+          <h2 class="h2">Take a look <em>around</em></h2>
+        </div>
+        <div class="strip-nav" aria-hidden="true">
+            <button class="strip-nav__btn" type="button" data-strip-prev tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <button class="strip-nav__btn" type="button" data-strip-next tabindex="-1"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          </div>
+      </div>
+      <div class="strip strip--salon" data-strip tabindex="0" aria-label="Salon photos, swipe sideways">
+        {%- for s in en.salon %}
+        <figure class="work" data-title="{{ s.alt }}" data-meta="INGART Beauty · Budapest, Rózsa utca 64."><img src="{{ s.img }}" alt="{{ s.alt }}" width="1600" height="900" loading="lazy"></figure>
+        {%- endfor %}
+      </div>
+      <p class="container strip-foot"><span class="strip-hint">Swipe sideways for more images, or click an image to enlarge it.</span></p>
+    </section>

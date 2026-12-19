@@ -1,0 +1,91 @@
+---
+layout: base.njk
+permalink: "/en/contact/"
+metaTitle: "Contact & booking – Rózsa utca 64., Budapest | INGART"
+metaDesc: "INGART – 1064 Budapest, Rózsa utca 64. Phone: +36 30 359 3332. By appointment, every day 8:00–20:00. Book by phone, by message or online in English."
+crumbs:
+  - { label: "Contact", url: "/en/contact/" }
+---
+    <section class="page-hero page-hero--plain surface-mocha">
+      <div class="container page-hero__grid">
+        <div>
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">Home</a><span aria-hidden="true">/</span><span>Contact</span></nav>
+          <p class="eyebrow">Contact and booking</p>
+          <h1>Book an appointment <em>at our Budapest salon</em></h1>
+          <p class="page-hero__lead">You can request an appointment with Inga by phone or message, and book Niki and Noémi online on Fresha. We are open by appointment, every day between 8:00 and 20:00.</p>
+          <div class="page-hero__actions">
+            <a class="btn btn--solid" href="#foglalas">How can I book?</a>
+            <a class="btn btn--outline" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+          </div>
+          <p class="quiz-link"><a class="link-arrow" href="/en/#melyik-kezeles">Not sure which treatment you need? Two questions and we will show you</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--champagne" id="foglalas">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Booking</p>
+          <h2 class="h2">Who would you like <em>to book with?</em></h2>
+        </div>
+        <div class="book-grid">
+          <article class="book-card reveal">
+            <p class="tile__label">Inga Szologhjan</p>
+            <h3>By phone or message</h3>
+            <p><strong>Please note:</strong> appointments with Inga cannot be booked on Fresha. You can only request one by phone or message.</p>
+            <div class="book-card__actions">
+              <a class="btn btn--solid" href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a>
+              <a class="btn btn--outline" href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Message on Instagram</a>
+            </div>
+          </article>
+          <article class="book-card reveal">
+            <p class="tile__label">Niki · Noémi · facial treatments</p>
+            <h3>Online, on Fresha</h3>
+            <p>Permanent makeup with Niki and Noémi, facial treatments, lash lifts and removal can be booked online, with instant confirmation.</p>
+            <div class="book-card__actions">
+              <a class="btn btn--solid" href="{{ en.site.booking }}" target="_blank" rel="noopener">Book on Fresha</a>
+              <a class="btn btn--outline" href="/en/prices/">Prices</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-page">
+        <div class="reveal">
+          <p class="eyebrow">Contact details</p>
+          <h2 class="h2">INGART Beauty <em>in District VI</em></h2>
+          <dl class="contact__details">
+            <div><dt>Address</dt><dd>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}<br><a class="link-arrow" href="{{ site.mapsLink }}" target="_blank" rel="noopener">Get directions</a></dd></div>
+            <div><dt>Phone</dt><dd><a href="tel:{{ site.phone }}">{{ site.phoneDisplay }}</a></dd></div>
+            <div><dt>E-mail</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+            <div><dt>Opening hours</dt><dd>By appointment<br>Every day 8:00–20:00</dd></div>
+            <div><dt>Follow us</dt><dd><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram · @ingart_beauty</a><br><a href="{{ site.instagramPmu }}" target="_blank" rel="noopener">Instagram · @ingart_pmu</a>{% if site.facebook %}<br><a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a>{% endif %}</dd></div>
+            <div><dt>Company</dt><dd>{{ site.legalName }}</dd></div>
+          </dl>
+        </div>
+        {#- The Google map only loads after consent (or pressing the button). -#}
+        <div class="contact__map reveal" data-consent-embed>
+          <div class="embed-ph">
+            <p class="eyebrow">Map</p>
+            <p><strong>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}</strong></p>
+            <p>The map is provided by Google. When it loads, your browser connects to Google's servers, which may set cookies.</p>
+            <div class="embed-ph__actions">
+              <button class="btn btn--solid" type="button" data-embed-load>Load map</button>
+              <a class="btn btn--outline" href="{{ site.mapsLink }}" target="_blank" rel="noopener">Open in Google Maps</a>
+            </div>
+          </div>
+          <iframe title="INGART Beauty map" data-src="{{ site.mapsEmbed }}" referrerpolicy="no-referrer-when-downgrade" allowfullscreen hidden></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="salon" aria-label="INGART Beauty salon">
+      <div class="salon__grid">
+        <figure class="salon__item salon__item--wide reveal"><img src="/images/salon-2.jpg" alt="INGART Beauty – reception and staircase" loading="lazy"></figure>
+        <figure class="salon__item reveal"><img src="/images/salon-brand.jpg" alt="INGART Beauty – Budapest, Rózsa utca 64." loading="lazy"></figure>
+        <figure class="salon__item reveal"><img src="/images/salon-3.jpg" alt="INGART Beauty – treatment room" loading="lazy"></figure>
+        <figure class="salon__item salon__item--wide reveal"><img src="/images/salon-1.jpg" alt="INGART Beauty – waiting area" loading="lazy"></figure>
+      </div>
+    </section>
