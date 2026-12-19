@@ -3,9 +3,12 @@ const hu = require("../galleries.json");
 const heads = {
   "szempilla-lifting-budapest": { eyebrow: "Our work", title: "Lash lift", em: "– real results" },
   "sminktetovalas-eltavolitas-budapest": { eyebrow: "Results", title: "Permanent makeup removal", em: "– before and after" },
+  "green-peel-budapest": { eyebrow: "Results", title: "Green Peel", em: "– before and after" },
   "ingart-academy": { eyebrow: "INGART Academy", title: "Our students", em: "after the courses" },
 };
 const alts = [
+  ["Green Peel kezelés, előtte és utána – INGART Budapest", "Green Peel treatment, before and after – INGART Budapest"],
+  ["Green Peel gyógynövényes pakolás felvitele – INGART Budapest", "Green Peel herbal mask being applied – INGART Budapest"],
   ["Lézeres sminktetoválás-eltávolítás, előtte és utána – INGART Budapest", "Laser permanent makeup removal, before and after – INGART Budapest"],
   ["INGART Academy – tanulók a képzés után oklevéllel", "INGART Academy – students with their certificates after the course"],
   ["Szempilla lifting eredmény – INGART Budapest", "Lash lift result – INGART Budapest"],

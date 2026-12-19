@@ -291,5 +291,42 @@
     "alt": "INGART Academy – tanulók a képzés után oklevéllel"
    }
   ]
+ },
+ "green-peel-budapest": {
+  "eyebrow": "Eredmények",
+  "title": "Green Peel",
+  "em": "– előtte és utána",
+  "items": [
+   {
+    "img": "/images/gallery/t/greenpeel-01.jpg",
+    "full": "/images/gallery/greenpeel-01.jpg",
+    "alt": "Green Peel kezelés, előtte és utána – INGART Budapest"
+   },
+   {
+    "img": "/images/gallery/t/greenpeel-02.jpg",
+    "full": "/images/gallery/greenpeel-02.jpg",
+    "alt": "Green Peel kezelés, előtte és utána – INGART Budapest"
+   },
+   {
+    "img": "/images/gallery/t/greenpeel-03.jpg",
+    "full": "/images/gallery/greenpeel-03.jpg",
+    "alt": "Green Peel kezelés, előtte és utána – INGART Budapest"
+   },
+   {
+    "img": "/images/gallery/t/greenpeel-04.jpg",
+    "full": "/images/gallery/greenpeel-04.jpg",
+    "alt": "Green Peel kezelés, előtte és utána – INGART Budapest"
+   },
+   {
+    "img": "/images/gallery/t/greenpeel-05.jpg",
+    "full": "/images/gallery/greenpeel-05.jpg",
+    "alt": "Green Peel kezelés, előtte és utána – INGART Budapest"
+   },
+   {
+    "img": "/images/gallery/t/greenpeel-06.jpg",
+    "full": "/images/gallery/greenpeel-06.jpg",
+    "alt": "Green Peel gyógynövényes pakolás felvitele – INGART Budapest"
+   }
+  ]
  }
 }

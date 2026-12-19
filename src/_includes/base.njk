@@ -46,11 +46,6 @@
       <span>{{ en.site.hoursText if isEn else site.hours.text }}</span>
       <span class="topbar__sep">|</span>
       <span>{{ site.address.zip }} {{ site.address.city }}, {{ site.address.street }}</span>
-      {#- Nyelvváltó: az oldal másik nyelvű párjára visz; ha nincs párja, a másik nyelv főoldalára. -#}
-      <span class="lang" role="group" aria-label="{{ T.switchLabel }}">
-        <a href="{{ pair.hu if pair else '/' }}" hreflang="hu" lang="hu"{% if not isEn %} aria-current="true"{% endif %} title="Magyar">HU</a>
-        <a href="{{ pair.en if pair else '/en/' }}" hreflang="en" lang="en"{% if isEn %} aria-current="true"{% endif %} title="English">EN</a>
-      </span>
     </div>
   </div>
 
@@ -65,6 +60,11 @@
         </a>
 
         <div class="header__right">
+          {#- Nyelvváltó: az oldal másik nyelvű párjára visz; ha nincs párja, a másik nyelv főoldalára. -#}
+          <span class="lang-switch" role="group" aria-label="{{ T.switchLabel }}">
+            <a href="{{ pair.hu if pair else '/' }}" hreflang="hu" lang="hu"{% if not isEn %} aria-current="true"{% endif %} title="Magyar">HU</a>
+            <a href="{{ pair.en if pair else '/en/' }}" hreflang="en" lang="en"{% if isEn %} aria-current="true"{% endif %} title="English">EN</a>
+          </span>
           <a class="btn btn--outline header__works" href="{{ T.works.url }}"{% if page.url.startsWith(T.works.url) and page.url != T.founderUrl %} aria-current="page"{% endif %}>{{ T.works.label }}</a>
           <a class="btn btn--solid header__cta" href="{{ T.book.url }}">{{ T.book.label }}</a>
           <button class="burger" id="burger" aria-label="{{ T.menu }}" aria-expanded="false" aria-controls="nav">

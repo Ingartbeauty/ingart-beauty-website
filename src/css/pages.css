@@ -854,12 +854,12 @@ a.hero__portrait { display: block; cursor: pointer; }
 .member-intro__title { font-size: clamp(34px, 4vw, 56px); line-height: 1.08; margin-bottom: 18px; }
 .member-intro__title em { display: block; font-size: .56em; margin-top: 8px; }
 
-/* ===== 2026-12-19: nyelvváltó (HU | EN) a felső sávban és a mobilmenü alján ===== */
-.topbar .lang { display: inline-flex; gap: 2px; margin-left: 6px; }
-.topbar .lang a { display: inline-block !important; padding: 0 6px; letter-spacing: .14em; opacity: .55; }
-.topbar .lang a + a { border-left: 1px solid rgba(255, 255, 255, .25); }
-.topbar .lang a[aria-current] { opacity: 1; color: var(--gold-light); }
-.topbar .lang a:hover { opacity: 1; }
+/* ===== 2026-12-19: nyelvváltó (HU | EN) a fejlécben, a gombok mellett; telefonon a menügomb előtt ===== */
+.lang-switch { display: inline-flex; border: 1px solid var(--s-head); border-radius: 999px; padding: 3px; font-size: 12px; letter-spacing: .12em; line-height: 1; }
+.lang-switch a { padding: 9px 12px; border-radius: 999px; color: var(--s-head); }
+.lang-switch a[aria-current] { background: var(--s-head); color: var(--s-bg, var(--ivory)); }
+.lang-switch a:not([aria-current]):hover { color: var(--s-accent); }
+@media (max-width: 480px) { .lang-switch a { padding: 8px 9px; font-size: 11px; } }
 .nav__lang { display: none; }
 @media (max-width: 1024px) {
   .nav .nav__lang { display: inline-block; margin-top: 18px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--s-muted); }

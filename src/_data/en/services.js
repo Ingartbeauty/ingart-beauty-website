@@ -634,8 +634,8 @@ const services = [
       "Green Peel in Budapest: 100% natural herbal blend with no acids. Fresh and Energy treatments for breakouts, pigmentation spots and dull skin. Book online.",
     lead:
       "Green Peel refreshes the skin with a natural blend of herbs, stimulates cell renewal and brings back radiance. It contains no acids or chemical ingredients. You can book Green Peel in Budapest at the INGART Beauty salon.",
-    heroImage: "/images/salon-3.jpg",
-    heroAlt: "Treatment room at the INGART Beauty salon, where Green Peel treatments take place",
+    heroImage: "/images/szolg-green-peel.jpg",
+    heroAlt: "Green Peel herbal mask being applied at the INGART Beauty salon",
     facts: [
       { value: "100%", label: "natural herbs" },
       { value: "0", label: "acids or chemical ingredients" },

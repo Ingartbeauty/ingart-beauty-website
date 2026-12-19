@@ -624,8 +624,8 @@ const services = [
       "Green Peel kezelés Budapesten: 100% természetes gyógynövénykeverék savak nélkül. Fresh és Energy kezelés pattanásokra, pigmentfoltokra, fakó bőrre.",
     lead:
       "A Green Peel természetes gyógynövénykeverékkel frissíti fel a bőrt, serkenti a sejtmegújulást, és visszaadja a ragyogást. Nem tartalmaz savakat vagy kémiai összetevőket.",
-    heroImage: "/images/salon-3.jpg",
-    heroAlt: "Kezelőszoba az INGART Beauty szalonban, ahol a Green Peel kezelések készülnek",
+    heroImage: "/images/szolg-green-peel.jpg",
+    heroAlt: "Green Peel gyógynövényes pakolás felvitele az INGART Beauty szalonban",
     facts: [
       { value: "100%", label: "természetes gyógynövény" },
       { value: "0", label: "sav és kémiai összetevő" },
