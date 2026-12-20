@@ -28,7 +28,6 @@ const services = [
     heroImage: "/images/works/inga-szemoldok-28.jpg",
     heroAlt: "Powder brows permanent makeup at the INGART Beauty salon in Budapest",
     facts: [
-      { value: "5 years", label: "of experience" },
       { value: "6–8 weeks", label: "until the touch-up" },
       { value: "1.5–2 years", label: "until the colour refresh" },
     ],
@@ -693,13 +692,13 @@ const services = [
     h1: "Lash lift in Budapest – <em>curled lashes without extensions</em>",
     metaTitle: "Lash Lift Budapest – Korean Lash Lift & Tint | INGART",
     metaDesc:
-      "Lash lift in Budapest: we lift and shape your own lashes, and the effect lasts 5–6 weeks. Korean lash lift, brow lamination and combo. Book online.",
+      "Lash lift in Budapest: we lift and shape your own lashes, and the effect lasts 4–6 weeks. Korean lash lift, brow lamination and combo. Book online.",
     lead:
       "A lash lift in Budapest at INGART lifts and shapes your own lashes, so your eyes look more open and fresher. It is an especially good choice for straight or downward-pointing lashes, because it gives a striking curl without lash extensions.",
     heroImage: "/images/gallery/lifting-03.jpg",
     heroAlt: "Lifted, curled lashes after a lash lift",
     facts: [
-      { value: "5–6 weeks", label: "lasting result" },
+      { value: "4–6 weeks", label: "lasting result" },
       { value: "3 treatments", label: "for lashes, combo included" },
       { value: "0", label: "lash extensions" },
     ],
@@ -708,12 +707,12 @@ const services = [
       {
         name: "Korean Lash Lift",
         text: "More than a traditional lash lift. The special technique lifts right from the roots of the lashes, giving a more striking, longer-lasting curl. Nourishing and strengthening active ingredients help the lashes keep their flexibility.",
-        for: "Effect lasts up to 6 weeks",
+        for: "Effect lasts 5–6 weeks",
       },
       {
         name: "Lash Lifting",
         text: "Gently lifts the curl of your own lashes, so they look longer and more open even without mascara. A lash tint is included in the price.",
-        for: "Effect lasts 4–5 weeks",
+        for: "Effect lasts about 4 weeks",
       },
       {
         name: "Brow and lash combo",
@@ -733,14 +732,14 @@ const services = [
 <p>The classic Lash Lifting lifts the curl of the lashes, and the price is for a lash lift and tint together. The Korean technique lifts right from the root, so the curl is more striking and lasts longer, while the nourishing active ingredients also support the flexibility of the lashes. If you are trying it for the first time, we will help you choose at the consultation.</p>
 
 <h2>How long does the result last?</h2>
-<p>A lash lift usually keeps its shape for 5–6 weeks. Meanwhile the lashes stay healthy, well cared for and naturally curled.</p>
+<p>The Korean lash lift keeps its shape for 5–6 weeks, the classic Lash Lifting for about 4 weeks. Meanwhile the lashes stay healthy, well cared for and naturally curled.</p>
 
 <h2>Would you like your brows done too?</h2>
 <p>A lash lift pairs well with brow lamination: in the combo treatment the two are done in one appointment. You can read about lamination and brow styling on the <a href="/en/brow-lamination-budapest/">brow lamination</a> page.</p>`,
     faq: [
       {
         q: "How long does a lash lift last?",
-        a: "A lash lift usually keeps its shape for 5–6 weeks. The classic Lash Lifting lasts 4–5 weeks, the Korean technique up to 6 weeks.",
+        a: "The Korean lash lift keeps its shape for 5–6 weeks, the classic Lash Lifting for about 4 weeks.",
       },
       {
         q: "Who is a lash lift recommended for?",
@@ -849,14 +848,14 @@ const services = [
     heroImage: "/images/gallery/eltavolitas-fokep.jpg",
     heroAlt: "Laser permanent makeup removal on eyebrows: before and immediately after the treatment",
     facts: [
-      { value: "25,000 HUF", label: "laser, enzyme, carbon" },
+      { value: "25,000 HUF", label: "laser or enzyme" },
       { value: "Individual", label: "number of sessions" },
       { value: "By photo", label: "assessment in advance" },
     ],
     aside: {
       title: "Removal",
       rows: [
-        ["Method", "Laser, enzyme, carbon"],
+        ["Method", "Laser (incl. carbon), enzyme"],
         ["Area", "Brows, lips, eyelids"],
         ["Number of sessions", "individual"],
         ["Price", "25,000 HUF"],
@@ -888,6 +887,7 @@ const services = [
 <h2>Laser tattoo removal for eyebrows, lips and eyelids</h2>
 <p>During the treatments we pay particular attention to keeping the skin intact and preserving the natural colour of the hairs. Our aim is not only to remove the pigment gradually but also to treat the skin as gently as possible.</p>
 <p>We place great emphasis on the right technology, precise settings and the individual characteristics of the skin.</p>
+<p>Carbon treatment is part of laser removal. It cannot be booked separately: we decide on the spot, once we have seen the tattoo in person, exactly which laser procedure is needed.</p>
 <p>You can also see the results of our work in the before-and-after photos of our own guests.</p>
 
 <h2>Laser or enzyme PMU removal?</h2>

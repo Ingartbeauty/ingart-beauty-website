@@ -25,7 +25,6 @@ const services = [
     heroImage: "/images/works/inga-szemoldok-28.jpg",
     heroAlt: "Púderes szemöldöktetoválás az INGART Beauty szalonban, Budapesten",
     facts: [
-      { value: "5 év", label: "tapasztalat" },
       { value: "6–8 hét", label: "múlva korrekció" },
       { value: "1,5–2 év", label: "a frissítésig" },
     ],
@@ -320,7 +319,7 @@ const services = [
     h1: "Szemhéjtetoválás Budapesten – <em>Golden Eyeshadow és Baby Liner</em>",
     metaTitle: "Szemhéjtetoválás Budapest – Golden Eyeshadow | INGART",
     metaDesc:
-      "Szemhéjtetoválás Budapesten: barna, átmenetes Golden Eyeshadow, finom Baby Liner és vékony tusvonal. Nem kékül, nem mosódik el. Foglalj időpontot online!",
+      "Szemhéjtetoválás Budapesten: barna, átmenetes Golden Eyeshadow, finom Baby Liner és vékony tusvonal. Nem kékül, nem mosódik el. Időpontkérés telefonon.",
     lead:
       "A szemhéjtetoválás finoman vagy hangsúlyosabban emeli ki a szem természetes szépségét, mindig a viselője stílusához igazítva. Elsősorban lágy, elegáns megoldásokkal dolgozunk.",
     heroImage: "/images/works/inga-szemhej-06.jpg",
@@ -682,13 +681,13 @@ const services = [
     h1: "Szempilla lifting Budapesten – <em>ívelt pillák műszempilla nélkül</em>",
     metaTitle: "Szempilla lifting Budapest – koreai lash lift | INGART",
     metaDesc:
-      "Szempilla lifting Budapesten: a saját pilláidat emeljük és formázzuk, a hatás 5–6 hétig tart. Koreai lash lift, szemöldöklaminálás és combo kezelés.",
+      "Szempilla lifting Budapesten: a saját pilláidat emeljük és formázzuk, a hatás 4–6 hétig tart. Koreai lash lift, szemöldöklaminálás és combo kezelés.",
     lead:
       "A szempilla lifting a saját pilláidat emeli meg és formázza, így a tekintet nyitottabb és frissebb lesz. Különösen jó választás egyenes vagy lefelé ívelő pillákra, mert műszempilla nélkül ad látványos ívet.",
     heroImage: "/images/gallery/lifting-03.jpg",
     heroAlt: "Megemelt, ívelt szempillák szempilla lifting után",
     facts: [
-      { value: "5–6 hét", label: "tartós eredmény" },
+      { value: "4–6 hét", label: "tartós eredmény" },
       { value: "3 kezelés", label: "pillára, combo is" },
       { value: "0", label: "műszempilla" },
     ],
@@ -697,12 +696,12 @@ const services = [
       {
         name: "Koreai Szempilla Lifting",
         text: "Több mint egy hagyományos szempillaemelés. A speciális technika egészen a pillák tövétől emel, így látványosabb, tartósabb ívet ad. Az ápoló és erősítő hatóanyagok segítenek megőrizni a pillák rugalmasságát.",
-        for: "Akár 6 hétig tartó hatás",
+        for: "5–6 hétig tartó hatás",
       },
       {
         name: "Lash Lifting",
         text: "Finoman megemeli a saját pilláid ívét, így hosszabbnak és nyitottabbnak tűnnek szempillaspirál nélkül is. Az árban a szempillafestés is benne van.",
-        for: "4–5 hétig tartó hatás",
+        for: "Körülbelül 4 hétig tartó hatás",
       },
       {
         name: "Szemöldök és szempilla combo",
@@ -722,14 +721,14 @@ const services = [
 <p>A klasszikus lash lifting megemeli a pillák ívét, és az ár a festést is tartalmazza. A koreai technika egészen a tőtől emel, ezért az ív látványosabb és tovább tart, az ápoló hatóanyagok pedig a pillák rugalmasságát is támogatják. Ha először próbálod, a konzultáción segítünk választani.</p>
 
 <h2>Meddig tart az eredmény?</h2>
-<p>A szempilla lifting általában 5–6 héten át megőrzi a formáját. A pillák közben egészségesek, ápoltak és természetesen íveltek maradnak.</p>
+<p>A koreai szempilla lifting 5–6 héten át, a klasszikus lash lifting körülbelül 4 hétig őrzi meg a formáját. A pillák közben egészségesek, ápoltak és természetesen íveltek maradnak.</p>
 
 <h2>Szemöldököt is rendeznél?</h2>
 <p>A szempilla lifting jól párosítható szemöldöklaminálással: a combo kezelésnél a kettő egy alkalommal készül el. A laminálásról és a szemöldökstylingról a <a href="/szemoldoklaminalas-budapest/">szemöldöklaminálás</a> oldalon olvashatsz.</p>`,
     faq: [
       {
         q: "Meddig tart a szempilla lifting?",
-        a: "A szempilla lifting általában 5–6 hétig őrzi meg a formáját. A klasszikus lash lifting 4–5 hétig, a koreai technika akár 6 hétig tart.",
+        a: "A koreai szempilla lifting 5–6 hétig, a klasszikus lash lifting körülbelül 4 hétig őrzi meg a formáját.",
       },
       {
         q: "Kinek ajánlott a szempilla lifting?",
@@ -836,14 +835,14 @@ const services = [
     heroImage: "/images/gallery/eltavolitas-fokep.jpg",
     heroAlt: "Lézeres sminktetoválás-eltávolítás szemöldökön: kezelés előtt és közvetlenül a kezelés után",
     facts: [
-      { value: "25 000 Ft", label: "lézer, enzim, carbon" },
+      { value: "25 000 Ft", label: "lézeres vagy enzimes" },
       { value: "Egyéni", label: "kezelésszám" },
       { value: "Fotó alapján", label: "előzetes felmérés" },
     ],
     aside: {
       title: "Eltávolítás",
       rows: [
-        ["Módszer", "Lézer, enzim, carbon"],
+        ["Módszer", "Lézer (carbon is), enzim"],
         ["Terület", "Szemöldök, ajak, szemhéj"],
         ["Kezelésszám", "egyéni"],
         ["Ár", "25 000 Ft"],
@@ -875,6 +874,7 @@ const services = [
 <h2>Lézeres tetováláseltávolítás</h2>
 <p>A kezelések során kiemelt figyelmet fordítunk a bőr épségének megőrzésére és a szőrszálak természetes színének megtartására. Célunk nem csupán a pigment fokozatos eltávolítása, hanem a bőr lehető legkíméletesebb kezelése is.</p>
 <p>Nagy hangsúlyt fektetünk a megfelelő technológiára, a precíz beállításokra és a bőr egyéni adottságaira.</p>
+<p>A lézeres eltávolítás része a carbon kezelés is. Erre külön nem lehet időpontot foglalni: a helyszínen, a tetoválást élőben látva döntjük el, pontosan melyik lézeres eljárásra van szükség.</p>
 <p>A munkánk eredményét saját vendégeink előtte–utána fotóin is megtekintheted.</p>
 
 <h2>Lézeres vagy enzimes?</h2>
