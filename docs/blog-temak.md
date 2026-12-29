@@ -8,7 +8,6 @@ A heti blogíró innen választ témát (lásd `docs/blog-iro.md`). A sorrend a 
 
 | # | Munkacím | Fő kulcsszó | Kapcsolódó oldal |
 |---|---|---|---|
-| 2 | Korrekció vagy frissítés: mi a különbség, és mikor kell? | sminktetoválás korrekció | sminktetovalas-budapest |
 | 3 | Púderes vagy szálas szemöldök: melyik való neked? | púderes szemöldök vagy szálas | szemoldoktetovalas-budapest |
 | 4 | Miért lesz pirosas vagy szürkés a régi sminktetoválás? | sminktetoválás elszíneződés | sminktetovalas-eltavolitas-budapest |
 | 5 | Lézeres vagy enzimes eltávolítás: melyik mire jó? | sminktetoválás eltávolítás | sminktetovalas-eltavolitas-budapest |
@@ -37,3 +36,4 @@ A heti blogíró innen választ témát (lásd `docs/blog-iro.md`). A sorrend a 
 |---|---|---|---|
 | 2026-12-01 | Sminktetoválás 2027: trendek, és ami kiment a divatból | sminktetoválás trendek 2027 | `src/blog/sminktetovalas-trendek-2027.md` |
 | 2026-12-11 | Szemöldöktetoválás gyógyulása: mire számíts hétről hétre | szemöldöktetoválás gyógyulása | `src/blog/szemoldoktetovalas-gyogyulasa-hetrol-hetre.md` |
+| 2026-12-31 | Sminktetoválás korrekció vagy frissítés: melyik kell neked? | sminktetoválás korrekció | `src/blog/sminktetovalas-korrekcio-vagy-frissites.md` |
